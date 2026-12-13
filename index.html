@@ -2251,6 +2251,21 @@ html{-webkit-text-size-adjust:100%;touch-action:manipulation}
 @media(max-width:600px){.cs-row{grid-template-columns:minmax(0,1fr)}}
 .cl-btn .cl-n{background:#c084fc;color:#fff;border-radius:999px;padding:0 6px;font-size:11px;font-weight:700}
 .cl-btn.busy svg{animation:arSpin 1.4s linear infinite}
+.ds-badge{display:inline-flex;align-items:center;gap:3px;border:none;cursor:pointer;font:700 11px/1 var(--font,inherit);padding:4px 8px;border-radius:99px;background:rgba(245,180,0,.18);color:#B98A00;white-space:nowrap}
+.ds-badge.hot{background:#E5484D;color:#fff}
+.ds-warn{grid-column:1/-1;margin-top:8px;font-size:12.5px;line-height:1.4;padding:8px 10px;border-radius:10px;background:rgba(229,72,77,.12);color:var(--text);border:1px solid rgba(229,72,77,.35)}
+.ds-more{border:none;background:none;color:var(--accent,#5B8DEF);font:inherit;font-weight:700;cursor:pointer;padding:0;text-decoration:underline}
+.ds-body{overflow:auto}
+.ds-note{font-size:12.5px;padding:9px 11px;border-radius:10px;background:rgba(229,72,77,.12);margin-bottom:10px;line-height:1.4}
+.ds-h,.ds-r{display:grid;grid-template-columns:1.3fr 1.4fr auto;gap:8px;align-items:center;padding:8px 10px;font-size:13px}
+.ds-h{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding-top:0;padding-bottom:4px}
+.ds-r{border-radius:10px;background:var(--surface)}.ds-r+.ds-r{margin-top:3px}
+.ds-r span{color:var(--muted)}
+.ds-r em{font-style:normal;font-weight:700;font-size:11.5px;padding:3px 8px;border-radius:99px;background:rgba(48,164,108,.15);color:#30A46C;white-space:nowrap}
+.ds-r.warn em{background:rgba(229,72,77,.15);color:#E5484D}
+.ds-r.on{background:rgba(245,180,0,.14);box-shadow:inset 0 0 0 1px rgba(245,180,0,.5)}
+.ds-houses{margin-top:12px;font-size:12.5px;display:grid;gap:5px;line-height:1.4}
+.ds-tip{margin-top:10px;font-size:12px;color:var(--muted);line-height:1.45}
 .cl-list{overflow:auto;display:flex;flex-direction:column;gap:10px;min-height:60px}
 .cl-empty{font-size:13px;color:var(--muted);padding:14px 4px;text-align:center}.cl-empty small{font-size:11.5px;color:var(--faint)}
 .cl-card{background:var(--raised);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:7px}
@@ -3326,7 +3341,7 @@ body.np .ni[data-page="profit"],body.np .tab[data-tab="profit"],body.np .today-s
             <div id="nf-pick-w"><label class="fl">Market / line <span style="font-weight:400;color:var(--faint)">(optional)</span></label><input type="text" id="nf-pick" placeholder="E.g. Mbappé 1.5+ shots · Corners O9.5" autocomplete="off"></div>
             <div class="two-col">
               <div><label class="fl">Bookmaker</label><select id="nf-house"><option value="">Choose bookmaker…</option></select></div>
-              <div id="nf-cat-w"><label class="fl">Category (optional)</label><select id="nf-category"><option value="">No category</option></select><div class="cat2-w"><button type="button" class="cat2-add" data-cat2add="nf-category">+ Second category</button><select id="nf-category2" class="cat2-sel" data-cat2sel="nf-category" hidden><option value="">No second category</option></select></div></div>
+              <div id="nf-cat-w"><label class="fl">Category (optional)</label><select id="nf-category"><option value="">No category</option></select><div class="cat2-w"><button type="button" class="cat2-add" data-cat2add="nf-category">+ Second category</button><select id="nf-category2" class="cat2-sel" data-cat2sel="nf-category" hidden><option value="">No second category</option></select></div></div><div class="ds-warn" id="nf-ds" hidden></div>
             </div>
             <label class="cb-sw fun-sw" id="nf-fun-sw"><input type="checkbox" id="nf-fun"><span class="cb-sw-k"></span><span class="cb-sw-t"><b>Funbet</b><small>a bet you place just because — kept apart from your opportunity bets</small></span></label>
             <label class="cb-sw" id="nf-combi-sw"><input type="checkbox" id="nf-combi"><span class="cb-sw-k"></span><span class="cb-sw-t"><b>Combi</b><small>several selections in one bet — type each one's odds, or just the total</small></span></label>
@@ -3379,7 +3394,7 @@ body.np .ni[data-page="profit"],body.np .tab[data-tab="profit"],body.np .today-s
               <div class="q-mk"><label class="fl">Market / line</label><input type="text" id="q-market" placeholder="Optional · Vinicius 1.5+ shots" autocomplete="off"></div>
               <div><label class="fl">Date</label><input type="date" id="q-date"></div>
               <div><label class="fl">Ends ~</label><select id="q-hour" class="hour-sel"><option value="">--</option><option value="00:00">00h</option><option value="01:00">01h</option><option value="02:00">02h</option><option value="03:00">03h</option><option value="04:00">04h</option><option value="05:00">05h</option><option value="06:00">06h</option><option value="07:00">07h</option><option value="08:00">08h</option><option value="09:00">09h</option><option value="10:00">10h</option><option value="11:00">11h</option><option value="12:00">12h</option><option value="13:00">13h</option><option value="14:00">14h</option><option value="15:00">15h</option><option value="16:00">16h</option><option value="17:00">17h</option><option value="18:00">18h</option><option value="19:00">19h</option><option value="20:00">20h</option><option value="21:00">21h</option><option value="22:00">22h</option><option value="23:00">23h</option></select></div>
-              <div id="q-cat-w"><label class="fl">Category</label><select id="q-cat"><option value="">No category</option></select><div class="cat2-w"><button type="button" class="cat2-add" data-cat2add="q-cat">+ Second category</button><select id="q-cat2" class="cat2-sel" data-cat2sel="q-cat" hidden><option value="">No second category</option></select></div></div>
+              <div id="q-cat-w"><label class="fl">Category</label><select id="q-cat"><option value="">No category</option></select><div class="cat2-w"><button type="button" class="cat2-add" data-cat2add="q-cat">+ Second category</button><select id="q-cat2" class="cat2-sel" data-cat2sel="q-cat" hidden><option value="">No second category</option></select></div></div><div class="ds-warn" id="q-ds" hidden></div>
               <div class="mpick" id="q-mpick"></div>
             </div>
 
@@ -3872,7 +3887,7 @@ body.np .ni[data-page="profit"],body.np .tab[data-tab="profit"],body.np .today-s
 <div id="claimModal" class="modal-ov" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;align-items:center;justify-content:center">
   <div class="modal-inner" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;width:100%;max-width:560px;margin:16px;max-height:88vh;display:flex;flex-direction:column">
     <div style="font-size:15px;font-weight:700;margin-bottom:4px">Claims</div>
-    <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Stats bets (shots, shots on target, fouls, corners, cards) where the bookmaker's data source says lost and another one says won. Bet365 settles with Opta, Winamax with the official website (UEFA, LaLiga, Premier, Serie A, Bundesliga, Ligue 1).</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Stats bets (shots, shots on target, fouls, corners, cards) where the bookmaker's data source says lost and another one says won. Bet365 settles with Opta, Winamax with the official website (UEFA, LaLiga, Premier, Serie A, Bundesliga, Ligue 1). <button type="button" class="ds-more" data-ds="">Who uses what</button></div>
     <div class="cl-list" id="cl-list"></div>
     <div style="display:flex;gap:9px;margin-top:12px"><button class="btn-s" id="cl-recheck" style="flex:1">Check again</button><button class="btn-s" id="cl-close" style="flex:1">Close</button></div>
   </div>
@@ -3895,6 +3910,15 @@ body.np .ni[data-page="profit"],body.np .tab[data-tab="profit"],body.np .today-s
     <div style="font-size:12px;color:var(--muted);margin-bottom:12px" id="adj-sub">Every Set balance you made. Delete one that was a mistake: its bookmaker balance goes back and Profit stops counting it.</div>
     <div class="adj-list" id="adj-list"></div>
     <div style="display:flex;gap:9px;margin-top:12px"><button class="btn-s" id="adj-close" style="flex:1">Close</button></div>
+  </div>
+</div>
+
+<div id="dsModal" class="modal-ov" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;align-items:center;justify-content:center">
+  <div class="modal-inner" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;width:100%;max-width:520px;margin:16px;max-height:88vh;display:flex;flex-direction:column">
+    <div style="font-size:15px;font-weight:700;margin-bottom:4px">Who counts the stats</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:12px">The data each league's official website shows, and which one each bookmaker settles with</div>
+    <div class="ds-body" id="ds-body"></div>
+    <div style="display:flex;gap:9px;margin-top:12px"><button class="btn-s" id="ds-close" style="flex:1">Close</button></div>
   </div>
 </div>
 
@@ -7916,7 +7940,7 @@ function pendBoardMatch(group,tw,withDate){
     <header class="pb-head">
       <span class="pb-time${ended?' done':''}" title="${ended?'Should have ended — ready to settle':st&&st.real?'Kick-off (ESPN)':'Estimated kick-off'}">${ended?PEND_IC.check:''}${[d,t].filter(Boolean).join(' ')||'—'}</span>
       <b class="pb-ev" title="${esc(first.event||'')}">${esc(first.event||'(No event)')}</b>
-      <span class="pb-live" data-lv="${lk}" data-lvp="score"${mxk?` data-mx="${mxk}"`:''}>${lvScoreHtml(lk)}</span>
+      <span class="pb-live" data-lv="${lk}" data-lvp="score"${mxk?` data-mx="${mxk}"`:''}>${lvScoreHtml(lk)}</span>${dsBadge(group)}
       <span class="pb-hsp"></span>
       ${group.length>1?`<span class="pb-n">${group.length} bets</span>`:''}
       ${mxk?`<button type="button" class="pb-hb" data-mx="${mxk}" title="Score, stats, goals and cards of this match">${MX_IC}<span>Match</span></button>`:''}
@@ -8254,7 +8278,7 @@ function renderPendientesInner(){
       return`<div class="pend-item sb${lvIsLive(b)?' lv-on':''}${b.pendMark!=null?' marked':''}${pendTw.has(b.id)?' twin':''}${pr?' promo':''}"${pr?` style="--hl:${pr.color}"`:''}>
         <div class="pend-top">
           <div>
-            <div class="pend-ev">${sbTagHtml(b,pendTw)}${esc(b.event)} <span class="type-badge-kind">${b.mid?'Middle':'Surebet'}</span>${promoTag(pr)}${lvSlot('sb',b)}${mxBtn('sb',b)}${lkChip('sb',b)}${arLine(b)}</div>${sbSubHtml(b,pendTw)}
+            <div class="pend-ev">${sbTagHtml(b,pendTw)}${esc(b.event)} <span class="type-badge-kind">${b.mid?'Middle':'Surebet'}</span>${promoTag(pr)}${dsBadge([{kind:'sb',item:b}])}${lvSlot('sb',b)}${mxBtn('sb',b)}${lkChip('sb',b)}${arLine(b)}</div>${sbSubHtml(b,pendTw)}
             <div class="pend-meta">${pendHouseChip([...new Set((b.legs||[]).map(l=>l.house))])}<span>${fmtWhen(b.date,b.time)}${b.resolveDate?' → '+fmtDate(b.resolveDate):''}</span>${b.totalStake?`<span>Staked: ${fmt(b.totalStake)} €</span>`:''}</div>
             ${pendOpen.has('sb:'+b.id)?pendNoteEdit('sb',b):pendNoteLine('sb',b)}${flagTag('sb',b)}
           </div>
@@ -8271,7 +8295,7 @@ function renderPendientesInner(){
     const loss=n.potentialLoss!=null?n.potentialLoss:(n.type==='Freebet'?0:-(n.stake||0));
     return`<div class="pend-item${lvIsLive(n)?' lv-on':''}${n.pendMark!=null?' marked':''}${pr?' promo':''}"${pr?` style="--hl:${pr.color}"`:''}>
       <div class="pend-left">
-        <div class="pend-ev">${esc(n.event)} ${nmPill(n)}${promoTag(pr)}${lvSlot('nm',n)}${mxBtn('nm',n)}${lkChip('nm',n)}${arLine(n)}</div>${n.pick?`<div class="sb-sub">${mktChip(n.pick)}</div>`:''}${selsCheck(n,'sb-sub')}
+        <div class="pend-ev">${esc(n.event)} ${nmPill(n)}${promoTag(pr)}${dsBadge([{kind:'nm',item:n}])}${lvSlot('nm',n)}${mxBtn('nm',n)}${lkChip('nm',n)}${arLine(n)}</div>${n.pick?`<div class="sb-sub">${mktChip(n.pick)}</div>`:''}${selsCheck(n,'sb-sub')}
         <div class="pend-meta">${pendHouseChip([n.house])}<span>${fmtWhen(n.date,n.time)}${n.resolveDate?' → '+fmtDate(n.resolveDate):''}</span><span class="pc-nmh${pr?' promo':''}">Odds <mark>${nmOddHtml(n)}</mark></span><span>Staked: ${fmt(n.stake||0)} €</span></div>
         ${pendOpen.has('nm:'+n.id)?pendNoteEdit('nm',n):pendNoteLine('nm',n)}${flagTag('nm',n)}
       </div>
@@ -11703,6 +11727,88 @@ setInterval(()=>{if(document.visibilityState==='visible'&&Array.isArray(D.bets))
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Array.isArray(D.bets))setTimeout(()=>pendAutoResults(false),1500);});
 
 // ══════════════════════════════════════════
+//  DATA SOURCES — which stats each league's official website shows. Winamax settles stats markets
+//  (shots, shots on target, corners, cards, fouls) with the competition's official website; Bet365, Paf
+//  and Speedybet with Opta. Where the website isn't Opta (Serie A = Genius Sports, Bundesliga = DFL,
+//  UEFA = its own), the two can count a shot differently: a badge on the match in Pending and a line in
+//  New bet remind you, and tapping it shows the whole table.
+// ══════════════════════════════════════════
+const DS_LEAGUES=[
+  {k:'seriea',name:'Serie A',web:'Genius Sports',tag:'Genius',warn:1,feed:/^ita\.1$/,re:/\bserie a\b/,not:/brazil|brasil|brasileir|ecuador|women|femminile/,
+    note:'Since 2025/26 legaseriea.it shows Genius Sports data, not Opta. Como–Bologna (12/12): Opta 12 Bologna shots, Lega/Genius 11.'},
+  {k:'bundesliga',name:'Bundesliga',web:'DFL (own data)',tag:'DFL',warn:1,feed:/^ger\.1$/,re:/\bbundesliga\b/,not:/\b2\.?\s*bundesliga|austria|osterreich|women|frauen/,
+    note:'bundesliga.com shows the league\'s own data (DFL), not Opta.'},
+  {k:'uefa',name:'UEFA cups',web:'UEFA (own data)',tag:'UEFA',warn:1,feed:/^uefa\.(champions|europa)/,re:/champions league|europa league|conference league/,not:/afc|caf|concacaf|women|youth|uefa youth/,
+    note:'uefa.com match stats are UEFA\'s own. Roma–Sporting (08/12): UEFA 12 Sporting shots, Opta 13.'},
+  {k:'laliga',name:'LaLiga',web:'Opta (Stats Perform)',tag:'Opta',feed:/^esp\.1$/,re:/\blaliga\b|\bla liga\b|primera division/,not:/laliga 2|hypermotion|segunda|women|femenin/},
+  {k:'premier',name:'Premier League',web:'Opta',tag:'Opta',feed:/^eng\.1$/,re:/\bpremier league\b/,not:/scotland|russia|ukrain|egypt|kenya|ghana|israel|wales|ireland|bangladesh|nigeria|hong kong|kuwait|syria|lebanon|jordan|uganda|zambia|tanzania|malawi|ethiopia|bahrain|armenia|belarus|kazakh|azerbai|canad|malta|south africa|premier league 2|u21|u23|women/},
+  {k:'ligue1',name:'Ligue 1',web:'Opta',tag:'Opta',feed:/^fra\.1$/,re:/\bligue 1\b/,not:/cameroon|ivory|cote d|senegal|algeria|tunisia|benin|women/}
+];
+const DS_BY=Object.fromEntries(DS_LEAGUES.map(l=>[l.k,l]));
+const DS_STAT=new Set(['shots','sot','corners','fouls','yellow','cards','offsides']);
+function dsFromComp(c){c=arNorm(c);if(!c)return null;const l=DS_LEAGUES.find(l=>l.re.test(c)&&!l.not.test(c));return l?l.k:null;}
+function dsFromFeed(w){const f=w&&w.f&&w.f[1]?String(w.f[1]).replace(/^soccer\//,''):'';if(!f)return null;const l=DS_LEAGUES.find(l=>l.feed.test(f));return l?l.k:null;}
+function dsSides(ev){const p=String(ev||'').split(AR_VS);return p.length===2?p.map(s=>matchName(s)).filter(Boolean):[];}
+// team → league, learned from your bets that carry a competition (Telegram) or were found on ESPN
+let dsTeams=null,dsTeamsSig='';
+function dsTeamMap(){
+  const all=[...(D.bets||[]),...(D.normals||[])],sig=all.length+'|'+arWhere.size+'|'+lvWhere.size;
+  if(dsTeams&&dsTeamsSig===sig)return dsTeams;
+  const m=new Map();
+  const nb=(D.bets||[]).length;
+  all.forEach((it,i)=>{
+    const k=dsFromComp(it.comp)||dsFromFeed(arWhere.get(it.id))||dsFromFeed(lvWhere.get((i<nb?'sb:':'nm:')+it.id));if(!k||k==='uefa')return;
+    dsSides(it.event).forEach(s=>{const o=m.get(s)||{};o[k]=(o[k]||0)+1;m.set(s,o);});
+  });
+  dsTeams=new Map([...m].map(([s,o])=>[s,Object.entries(o).sort((a,b)=>b[1]-a[1])[0][0]]));dsTeamsSig=sig;return dsTeams;
+}
+// the league of a bet: its competition line, a sibling bet's on the same match, where ESPN found it, or its teams
+function dsLeagueOf(kind,item,comp){
+  let k=dsFromComp(comp||item.comp);if(k)return k;
+  if(item.id!=null)k=dsFromFeed(lvWhere.get(kind+':'+item.id))||(kind==='sb'?dsFromFeed(arWhere.get(item.id)):null);if(k)return k;
+  const mn=matchName(item.event||'');if(!mn)return null;
+  const sib=[...(D.bets||[]),...(D.normals||[])].find(o=>o!==item&&o.comp&&matchName(o.event||'')===mn&&(!item.date||!o.date||Math.abs(Date.parse(o.date)-Date.parse(item.date))<=2*864e5)&&dsFromComp(o.comp));
+  if(sib)return dsFromComp(sib.comp);
+  const tm=dsTeamMap(),ls=dsSides(item.event).map(s=>tm.get(s)).filter(Boolean);
+  return ls.length&&ls.every(x=>x===ls[0])?ls[0]:null;
+}
+function dsIsStat(txt,market){const s=arLegSpec({market:market||'',event:''},{result:txt||''});return !!(s&&s.kind==='stat'&&DS_STAT.has(s.stat));}
+function dsItemStat(kind,item){
+  if(kind==='sb')return (item.legs||[]).some(l=>{const s=arLegSpec(item,l);return s&&s.kind==='stat'&&DS_STAT.has(s.stat);});
+  return dsIsStat(item.pick)||(item.selections||[]).some(x=>dsIsStat(x.name||''));
+}
+function dsHouses(kind,item){return kind==='sb'?(item.legs||[]).map(l=>l.house):[item.house];}
+// the badge for a match (a group of bets): only for stats bets in a league whose website isn't Opta
+function dsBadge(list){
+  let k=null,wx=false,any=false;
+  list.forEach(({kind,item})=>{if(!dsItemStat(kind,item))return;const lk=dsLeagueOf(kind,item);if(!lk||!DS_BY[lk].warn)return;k=lk;any=true;if(dsHouses(kind,item).some(h=>/winamax/i.test(h||'')))wx=true;});
+  if(!any)return '';
+  const L=DS_BY[k];
+  return `<button type="button" class="ds-badge${wx?' hot':''}" data-ds="${k}" title="${esc(L.name)}: the official website counts stats with ${esc(L.web)}, not Opta${wx?'. Winamax settles with those numbers, Bet365 / Paf / Speedybet with Opta':''} — tap for the table">⚠ ${esc(L.tag)}</button>`;
+}
+function dsOpen(k){
+  const row=l=>`<div class="ds-r${l.k===k?' on':''}${l.warn?' warn':''}"><b>${esc(l.name)}</b><span>${esc(l.web)}</span><em>${l.warn?'≠ Opta':'= Opta'}</em></div>`;
+  const L=k&&DS_BY[k];
+  document.getElementById('ds-body').innerHTML=`${L&&L.note?`<div class="ds-note"><b>${esc(L.name)}</b> · ${esc(L.note)}</div>`:''}
+    <div class="ds-h"><span>League</span><span>Official website's data</span><span></span></div>${DS_LEAGUES.map(row).join('')}
+    <div class="ds-houses"><div><b>Winamax</b> settles stats with the official website (UEFA's in UEFA cups)</div><div><b>Bet365 · Paf · Speedybet</b> settle with Opta (what ESPN shows)</div></div>
+    <div class="ds-tip">Shots, shots on target, corners, cards and fouls in a <b>≠ Opta</b> league: a surebet with Winamax on one side and an Opta bookmaker on the other can lose both legs when the two count differently.</div>`;
+  document.getElementById('dsModal').style.display='flex';
+}
+// New bet: one line under the category when the bet loaded is a stats bet in such a league
+function dsFormWarn(id,comp,ev,picks,market,houses){
+  const el=document.getElementById(id);if(!el)return;
+  const k=ev&&picks.some(p=>dsIsStat(p,market))?dsLeagueOf('nm',{event:ev},comp):null,L=k&&DS_BY[k];
+  if(!L||!L.warn){el.hidden=true;el.innerHTML='';return;}
+  const wx=houses.some(h=>/winamax/i.test(h||''));
+  el.innerHTML=`⚠ <b>${esc(L.name)}</b>: its website uses <b>${esc(L.web)}</b>, not Opta${wx?' — Winamax settles with those numbers':''}. <button type="button" class="ds-more" data-ds="${k}">See table</button>`;el.hidden=false;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-ds]');if(b){e.preventDefault();e.stopPropagation();dsOpen(b.dataset.ds);return;}
+  if(e.target.id==='ds-close'||e.target.id==='dsModal')document.getElementById('dsModal').style.display='none';
+},true);
+
+// ══════════════════════════════════════════
 //  CLAIMS — stats bets (shots, shots on target, fouls, corners, cards…) the data sources disagree on.
 //  Bookmakers settle these with different providers: Bet365 with Opta (what ESPN shows), Winamax with UEFA's
 //  official stats in UEFA competitions. When one source says the leg lost and another says it won (or was a
@@ -12510,6 +12616,7 @@ function autoCategory(comp,txt){
 let qComp=null; // {ev, comp} — kept with the bet only while the event is still that one
 function qAutoCat(p){
   qComp=p.comp?{ev:(p.ev||'').trim(),comp:p.comp}:null;
+  dsFormWarn('q-ds',p.comp,p.ev,(p.legs||[]).map(l=>l.result||''),p.market,(p.legs||[]).map(l=>l.house));
   document.getElementById('q-cat').dataset.manual='';
   if(newBetCat!=null)return; // you came from a category's "Add bet"
   if(!p.comp){qGuessCat(p);return;}
@@ -12706,6 +12813,7 @@ function loadEvNormal(p,type){
   document.getElementById('nf-notes').value=p.evPct!=null?`+EV ${fmt(p.evPct)}%`:'+EV';
   document.getElementById('nf-stake').value='';nfCredKey='';nfCredAuto=null;
   nfTg={ev:p.ev,comp:p.comp||'',pick:p.pick||'',evPct:p.evPct,fair:p.fair};
+  dsFormWarn('nf-ds',p.comp,p.ev,[p.pick||''],'',[l.house]);
   const nc=document.getElementById('nf-category');nc.dataset.manual='';
   if(newBetCat==null){if(p.comp){const id=autoCategory(p.comp,p.pick);fillCategorySelect(nc,id);document.getElementById('nf-cat-w').classList.toggle('auto',id!=null);}else nfGuessCat();}
   renderNfResult();
