@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Surebets → Telegram (canales: fútbol, tenis, basket y 🦫 Circustancial)
 // @namespace    adrian.surebets.telegram
-// @version      3.15.1
+// @version      3.16.0
 // @description  Lee las surebets de BetHero Sports y las reparte por Telegram en 12 canales: fútbol (F1/F2/F3, principales y secundarios), tenis (T1 principales/secundarios, T2 ATP 250), basket (NBA + Euroliga y ⭐️NBA: apuestas de jugador de las estrellas), 🦫 Circustancial (el filtro especial del día), ROI bajo, menos de 1 hora y CONTROL (todo).
 // @author       Adrian
 // @match        https://betherosports.com/es/arbitrage*
@@ -28,7 +28,7 @@
      y recarga la pestaña (cuando la cola está vacía): al arrancar se ejecuta la versión descargada en vez de esta.
      Además Tampermonkey instala la nueva versión por su cuenta (@updateURL) en su próxima comprobación.
      Los tokens de los bots NO están en este código: se guardan en Tampermonkey (ver SECRETOS_SEMILLA). */
-  const AUTO = { url: 'https://raw.githubusercontent.com/amiralles01/bankroll/main/userscripts/surebets-telegram.user.js', version: '3.15.1', clave: 'auto_codigo_v1', fallo: 'auto_fallo_v1', vista: 'auto_version_vista_v1', cadaMin: 2, global: '__sbtgAuto_surebets-telegram' };
+  const AUTO = { url: 'https://raw.githubusercontent.com/amiralles01/bankroll/main/userscripts/surebets-telegram.user.js', version: '3.16.0', clave: 'auto_codigo_v1', fallo: 'auto_fallo_v1', vista: 'auto_version_vista_v1', cadaMin: 2, global: '__sbtgAuto_surebets-telegram' };
   const autoVersionDe = (txt) => { const m = /\/\/ @version\s+([\d.]+)/.exec(String(txt || '').slice(0, 4000)); return m ? m[1] : ''; };
   const autoMasNueva = (a, b) => {
     const x = String(a || '').split('.').map(Number), y = String(b || '').split('.').map(Number);
@@ -85,7 +85,7 @@
   setInterval(autoComprobar, AUTO.cadaMin * 60000);
   // v3.9.1 · Aviso por Telegram en CADA actualización («actualizado de X a Y» + novedades). Se reintenta cada 30 s hasta que
   // de verdad se manda (antes se perdía si la pestaña aún no era la principal o si ya había salido otro aviso en los últimos 30 min).
-  const AUTO_NOVEDADES = 'La app ahora se llama Bankroll: el script se actualiza desde el repo nuevo (github.com/amiralles01/bankroll). No cambia nada más';
+  const AUTO_NOVEDADES = 'Menos de 1 hora: ahora sale TODA la NBA que empieza en menos de 1 h (también jugadores que no son estrellas, cuartos y mitades). Lo demás igual';
   function autoAvisar() {
     const antes = autoGet(AUTO.vista, '');
     if (antes === AUTO.version) return;
@@ -227,6 +227,9 @@
     // cuartosYMitades: true = 1er cuarto, 1ª mitad… también al canal. G League, Summer League, ACB, NCAA, etc.: solo CONTROL.
     NBA: {
       activo: true, euroliga: true, canal: 'BK', totales: true, cuartosYMitades: false,
+      // v3.16.0 · ⏰ TODO lo de la NBA que empieza en menos de 1 hora sale en «Menos de 1 hora» (jugadores no estrella, cuartos, mitades…),
+      // aunque normalmente solo iría al CONTROL. ROI mínimo el de H1. false = como antes.
+      todoEnH1: true,
       // v3.5.0 · Las apuestas de jugador de las estrellas salen SOLO en este canal (🏀 Basket · ⭐️NBA), no en el de Basket. '' = como antes (Basket).
       canalEstrellas: 'BKE',
       // Apuestas de jugador de la NBA: solo salen (al canal ⭐️NBA, canalEstrellas) las de estas estrellas. Las de cualquier otro jugador → solo CONTROL.
@@ -603,7 +606,7 @@
 
   /* ═══════════════════ A partir de aquí no hace falta tocar nada ═══════════════════ */
 
-  const VERSION = '3.15.1';
+  const VERSION = '3.16.0';
   const MODO_CODIGO = CONFIG.MODO;
   const ZONAS = {
     segura: { num: '1', emoji: '🟢', nombre: 'NIVEL 1' },
@@ -1819,11 +1822,12 @@
     if (comp.soloPrincipales) {
       // NBA: de jugadores solo las estrellas (CONFIG.NBA.estrellas); Euroliga: ninguna de jugadores
       const estrella = merc.prop && comp.comp === 'NBA' && CONFIG.NBA && CONFIG.NBA.jugadoresEstrella !== false ? estrellaNBA(a) : null;
-      if (merc.prop && !estrella) return descartar(`${comp.comp}: apuestas de jugadores / estadísticas → solo CONTROL${comp.comp === 'NBA' ? ' (solo salen las de las estrellas)' : ''}`, canal);
+      const nbaH1 = comp.comp === 'NBA' && !!(CONFIG.NBA && CONFIG.NBA.todoEnH1); // v3.16.0 · si empieza en <1 h, igualmente a H1
+      if (merc.prop && !estrella) return Object.assign(descartar(`${comp.comp}: apuestas de jugadores / estadísticas → solo CONTROL${comp.comp === 'NBA' ? ' (solo salen las de las estrellas)' : ''}`, canal), { nbaH1 });
       if (estrella) comp.comp += ' · ⭐ ' + estrella;
       if (estrella && CONFIG.NBA.canalEstrellas && CONFIG.CANALES[CONFIG.NBA.canalEstrellas]) canal = CONFIG.NBA.canalEstrellas; // v3.5.0 · estrellas → 🏀 Basket · ⭐️NBA
-      if (merc.parcial && !(CONFIG.NBA && CONFIG.NBA.cuartosYMitades)) return descartar(`${comp.comp}: cuartos / mitades → solo CONTROL`, canal);
-      if (!estrella && !(CONFIG.NBA && CONFIG.NBA.totales) && a.patas.some((p) => TOTAL_RE.test(norm(p.mercado)) && !HANDICAP_RE.test(norm(p.mercado)))) return descartar(`${comp.comp}: totales de puntos → solo CONTROL`, canal);
+      if (merc.parcial && !(CONFIG.NBA && CONFIG.NBA.cuartosYMitades)) return Object.assign(descartar(`${comp.comp}: cuartos / mitades → solo CONTROL`, canal), { nbaH1 });
+      if (!estrella && !(CONFIG.NBA && CONFIG.NBA.totales) && a.patas.some((p) => TOTAL_RE.test(norm(p.mercado)) && !HANDICAP_RE.test(norm(p.mercado)))) return Object.assign(descartar(`${comp.comp}: totales de puntos → solo CONTROL`, canal), { nbaH1 });
     }
     const minutos = minutosHastaInicio(a);
     // ROI altísimo: posible error de cuota
@@ -1873,11 +1877,11 @@
     let canal = null, nota = '';
     if (min >= -5 && min < m1) {
       // H1: lo que sale en su canal y también lo que pasa todos los filtros con ROI desde el mínimo de H1 (0.75 %) aunque su canal pida más
-      if (!vaACanal && r.accion !== 'roi_bajo') return out;
+      if (!vaACanal && r.accion !== 'roi_bajo' && !r.nbaH1) return out; // v3.16.0 · NBA: todo a H1
       if (!permitidoEnH1(a, r.comp)) return out;
       if (!CONFIG.TARJETAS_CORNERS_TODOS_NIVELES && r.comp.deporte === 'futbol' && CORNERS_RE.test(textoPatas(a)) && /\b(europa league|conference league|uefa europa|uefa conference|uel|uecl)\b/.test(norm(a.torneo))) return out;
       canal = 'H1';
-      nota = `⏰ Empieza en ${fmtFalta(min)} · ${r.comp.comp}` + (vaACanal ? ` · también en ${enCanal}` : ` · ROI por debajo del mínimo de ${rotulo(r.canal)}`);
+      nota = `⏰ Empieza en ${fmtFalta(min)} · ${r.comp.comp}` + (vaACanal ? ` · también en ${enCanal}` : r.nbaH1 ? ' · toda la NBA de menos de 1 h sale aquí (en su canal no sale)' : ` · ROI por debajo del mínimo de ${rotulo(r.canal)}`);
     } else if (min >= m1 && min < m4) {
       if (!vaACanal) return out; // H4 = solo copia de lo que sale en algún canal
       if (roiAlto(a) && CONFIG.ROI_ALTO_A.sinH4) return out; // v3.6.0 · ROI alto: a «Menos de 4 horas» no
