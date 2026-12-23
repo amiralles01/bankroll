@@ -1304,6 +1304,8 @@ input[type=checkbox]{accent-color:var(--accent)}
 .tp-fun{background:rgba(232,93,160,.12);color:#E85DA0;border:1px solid rgba(232,93,160,.35)}
 .cb-sw.fun-sw input:checked+.cb-sw-k{background:rgba(232,93,160,.14);border-color:#E85DA0}.cb-sw.fun-sw input:checked+.cb-sw-k::after{background:#E85DA0}.cb-sw.fun-sw:has(input:checked){border-color:rgba(232,93,160,.5)}
 .pd-chip.fun.active{border-color:#E85DA0;color:#E85DA0}
+.tp-boost{background:rgba(124,92,250,.12);color:#7C5CFA;border:1px solid rgba(124,92,250,.38)}
+.cb-sw.boost-sw input:checked+.cb-sw-k{background:rgba(124,92,250,.14);border-color:#7C5CFA}.cb-sw.boost-sw input:checked+.cb-sw-k::after{background:#7C5CFA}.cb-sw.boost-sw:has(input:checked){border-color:rgba(124,92,250,.5)}
 .type-badge-kind{background:var(--raised);color:var(--muted);border-color:var(--border2)}
 .ss,.ns{-webkit-appearance:none;appearance:none;border-radius:99px;padding:5px 28px 5px 12px;font-size:12.5px;font-weight:600;min-height:30px;
   background-color:var(--raised);border:1px solid var(--border2);color:var(--text);background-position:right 10px center}
@@ -3344,6 +3346,7 @@ body.np .ni[data-page="profit"],body.np .tab[data-tab="profit"],body.np .today-s
               <div id="nf-cat-w"><label class="fl">Category (optional)</label><select id="nf-category"><option value="">No category</option></select><div class="cat2-w"><button type="button" class="cat2-add" data-cat2add="nf-category">+ Second category</button><select id="nf-category2" class="cat2-sel" data-cat2sel="nf-category" hidden><option value="">No second category</option></select></div></div><div class="ds-warn" id="nf-ds" hidden></div>
             </div>
             <label class="cb-sw fun-sw" id="nf-fun-sw"><input type="checkbox" id="nf-fun"><span class="cb-sw-k"></span><span class="cb-sw-t"><b>Funbet</b><small>a bet you place just because — kept apart from your opportunity bets</small></span></label>
+            <label class="cb-sw boost-sw" id="nf-boost-sw"><input type="checkbox" id="nf-boost"><span class="cb-sw-k"></span><span class="cb-sw-t"><b>Supercuota</b><small>boosted odds from a promo: its profit counts apart, so your normal bets show their real profitability</small></span></label>
             <label class="cb-sw" id="nf-combi-sw"><input type="checkbox" id="nf-combi"><span class="cb-sw-k"></span><span class="cb-sw-t"><b>Combi</b><small>several selections in one bet — type each one's odds, or just the total</small></span></label>
             <div id="nf-sels-wrap" style="display:none">
               <label class="fl">Selections<span class="sel-hint">all optional — you can just type the total odds</span></label>
@@ -3626,6 +3629,7 @@ body.np .ni[data-page="profit"],body.np .tab[data-tab="profit"],body.np .today-s
             <div class="cat-chip" data-typef="normal">Normal</div>
             <div class="cat-chip" data-typef="freebet">Freebets</div>
             <div class="cat-chip" data-typef="fun">Funbets</div>
+            <div class="cat-chip" data-typef="boost">Supercuotas</div>
             <div class="cat-chip" data-typef="none">No category</div>
             <button class="btn-s" id="catAddBetBtn" style="margin-left:auto">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -3731,6 +3735,7 @@ body.np .ni[data-page="profit"],body.np .tab[data-tab="profit"],body.np .today-s
         <div><label class="fl">Odds</label><input type="text" inputmode="decimal" autocomplete="off" id="m-odd" placeholder="1.80" step="0.01" min="1.01"></div>
       </div>
       <label class="cb-sw fun-sw" id="m-fun-sw"><input type="checkbox" id="m-fun"><span class="cb-sw-k"></span><span class="cb-sw-t"><b>Funbet</b><small>a bet you place just because — kept apart from your opportunity bets</small></span></label>
+      <label class="cb-sw boost-sw" id="m-boost-sw"><input type="checkbox" id="m-boost"><span class="cb-sw-k"></span><span class="cb-sw-t"><b>Supercuota</b><small>boosted odds from a promo: its profit counts apart, so your normal bets show their real profitability</small></span></label>
       <label class="cb-sw" id="m-combi-sw"><input type="checkbox" id="m-combi"><span class="cb-sw-k"></span><span class="cb-sw-t"><b>Combi</b><small>several selections in one bet — type each one's odds, or just the total</small></span></label>
       <div id="m-sels-wrap" style="display:none"><label class="fl">Selections<span class="sel-hint">all optional</span></label><div class="nf-sels" id="m-sels"></div>
         <button class="ba" id="m-addsel" type="button" style="margin-top:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Add selection</button></div>
@@ -4812,7 +4817,7 @@ function dtRows(from,to){
       legs:[{h:n.house,s:st==='anulada'?0:(n.stake||0)}]});});
   return out;
 }
-const DT_CATS=[['surebet','Surebets'],['middle','Middles'],['normal','Normal'],['fun','Funbets'],['freebet','Freebets'],['none','No category']];
+const DT_CATS=[['surebet','Surebets'],['middle','Middles'],['normal','Normal'],['boost','Supercuotas'],['fun','Funbets'],['freebet','Freebets'],['none','No category']];
 // margin bands for 'Surebets by margin' (profit % when placed)
 const SB_MARGINS=[[-1e9,0,'Below 0 %'],[0,1,'0–1 %'],[1,2,'1–2 %'],[2,3,'2–3 %'],[3,5,'3–5 %'],[5,1e9,'5 % or more']];
 function dtStats(rows){
@@ -4821,7 +4826,7 @@ function dtStats(rows){
   const days={},bk=new Map(),byCat=new Map(),bySub=new Map(),byMonth=new Map();
   const byMargin=SB_MARGINS.map(([lo,hi,l])=>({lo,hi,l,n:0,stake:0,setN:0,pl:0,lock:0,voids:0,miss:0}));
   // surebets (real ones, with legs), normal bets paid with money, single biggest win / loss
-  const sb={n:0,stake:0,setN:0,setPl:0,mN:0,mSum:0,mPos:0,voids:0},nm={won:0,lost:0,oddN:0,oddSum:0,stake:0,n:0};let top=null,low=null;
+  const sb={n:0,stake:0,setN:0,setPl:0,mN:0,mSum:0,mPos:0,voids:0},nm={won:0,lost:0,oddN:0,oddSum:0,stake:0,n:0},bo={won:0,lost:0,oddN:0,oddSum:0,stake:0,n:0};let top=null,low=null;
   rows.forEach(r=>{const c=cat[r.cat]||cat.normal;c.n++;if(r.free)c.free+=r.stake;else c.cash+=r.stake;c.pl+=r.pl;pl+=r.pl;
     if(r.done||r.pl)days[r.d]=(days[r.d]||0)+r.pl;
     if(r.st==='pending'){open++;c.open++;}if(r.st==='anulada')c.voids++;
@@ -4840,7 +4845,8 @@ function dtStats(rows){
         if(typeof r.x.profitPct==='number'){sb.mN++;sb.mSum+=r.x.profitPct;if(r.x.profitPct>0)sb.mPos++;}}}
     if(r.kind==='sb'&&r.cat==='surebet'&&typeof r.x.profitPct==='number'){const m=r.x.profitPct,e=byMargin.find(e=>m>=e.lo&&m<e.hi);
       if(e){if(r.st==='anulada')e.voids++;else if(r.stake>0){e.n++;e.stake+=r.stake;if(r.done){const lk=r.x.expectedProfit!=null?+r.x.expectedProfit:r.stake*m/100;e.setN++;e.pl+=r.pl;e.lock+=lk;if(r.pl<lk-0.5)e.miss++;}}}}
-    else if(!r.free&&(r.st==='won'||r.st==='lost')){nm.n++;nm.stake+=r.stake;if(r.st==='won')nm.won++;else nm.lost++;if(r.x.odd>1){nm.oddN++;nm.oddSum+=+r.x.odd;}}
+    else if(!r.free&&(r.st==='won'||r.st==='lost')&&(r.cat==='normal'||r.cat==='fun'||r.cat==='boost')){const q=r.cat==='boost'?bo:nm; // only normal / fun / supercuota bets, never surebet or middle legs // supercuotas apart: normal bets keep their own win rate / odds
+      q.n++;q.stake+=r.stake;if(r.st==='won')q.won++;else q.lost++;if(r.x.odd>1){q.oddN++;q.oddSum+=+r.x.odd;}}
     r.legs.forEach(l=>{const k=bkKey((l.h||'').trim());if(!k)return;const e=bk.get(k)||{name:(l.h||'').trim(),cash:0,free:0,n:0};
       e.n++;if(r.free)e.free+=l.s;else e.cash+=l.s;bk.set(k,e);});
   });
@@ -4856,7 +4862,7 @@ function dtStats(rows){
   const wd=[0,1,2,3,4,5,6].map(()=>({sum:0,n:0}));
   dk.forEach(d=>{const i=(new Date(d+'T00:00:00').getDay()+6)%7;wd[i].sum+=days[d];wd[i].n++;});
   return{cat,cash,free,pl,roi:setCash>0?setCashPl/setCash*100:null,fbConv:fbSet>0?fbSetPl/fbSet*100:null,fbN,fbWon,fbSet,fbSetPl,fbWonPl,open,openStake,n:rows.length,
-    sb,nm,top:top&&top.pl>0.004?top:null,low:low&&low.pl<-0.004?low:null,wd,
+    sb,nm,bo,top:top&&top.pl>0.004?top:null,low:low&&low.pl<-0.004?low:null,wd,
     days,run,byCat,bySub,byMonth,byMargin,best:dk.length?dk[0]:null,worst:dk.length?dk[dk.length-1]:null,activeDays:dk.length,greenDays:dk.filter(d=>days[d]>0.004).length,
     bk:[...bk.values()].sort((a,b)=>(b.cash+b.free)-(a.cash+a.free))};
 }
@@ -5004,7 +5010,12 @@ function dashHtml(rows,s,o){
     cards.push(`<div class="card st-card st-focus" style="--c:${dtCatColor('normal')}"><div class="ch"><span class="ct"><i class="pc-dot"></i>Normal bets${cf.n?' &amp; funbets':''}</span><span class="st-hint">${b.n} settled</span></div><div class="cb">
       <div class="st-big"><b${o.sheet?'':' id="statWinRateBets"'}>${fmt(wr,0)}%</b><span>won · ${b.won} of ${b.won+b.lost}</span></div>
       ${meter(wr,'#3B7DD8',b.oddN?100/(b.oddSum/b.oddN):null)}<div class="st-mlab">${b.oddN?`the mark is what your average odds (${fmt(b.oddSum/b.oddN)}) need to break even`:'&nbsp;'}</div>
-      ${kv('Average odds',b.oddN?fmt(b.oddSum/b.oddN):'—')}${kv('Average stake',fmt(b.stake/b.n)+' €')}${kv('Result',sg(res),cl(res))}</div></div>`);}
+      ${kv('Average odds',b.oddN?fmt(b.oddSum/b.oddN):'—')}${kv('Average stake',fmt(b.stake/b.n)+' €')}${kv('Result',sg(res),cl(res))}${cn.setStake>0?kv('ROI (normal only)',pc(cn.setPl/cn.setStake*100),cl(cn.setPl)):''}</div></div>`);}
+  if(s.bo.n){const b=s.bo,wr=b.won/(b.won+b.lost)*100,c=s.cat.boost,roi=c.setStake>0?c.setPl/c.setStake*100:null;
+    cards.push(`<div class="card st-card st-focus" style="--c:${dtCatColor('boost')}"><div class="ch"><span class="ct"><i class="pc-dot"></i>Supercuotas</span><span class="st-hint">${b.n} settled</span></div><div class="cb">
+      <div class="st-big"><b>${fmt(wr,0)}%</b><span>won · ${b.won} of ${b.won+b.lost}</span></div>
+      ${meter(wr,'#7C5CFA',b.oddN?100/(b.oddSum/b.oddN):null)}<div class="st-mlab">${b.oddN?`the mark is what your average odds (${fmt(b.oddSum/b.oddN)}) need to break even`:'&nbsp;'}</div>
+      ${kv('Average odds',b.oddN?fmt(b.oddSum/b.oddN):'—')}${kv('Average stake',fmt(b.stake/b.n)+' €')}${kv('Result',sg(c.pl),cl(c.pl))}${kv('ROI',pc(roi),cl(roi||0))}</div></div>`);}
   if(cards.length&&!o.oneDay)h+=`<div class="st-grid st-g${cards.length}">${cards.join('')}</div>`;
   // ── days: rhythm, best / worst, weekdays, single biggest win and loss
   if(!o.oneDay&&s.activeDays>1){
@@ -6272,13 +6283,16 @@ function typePill(t){
   if(t==='Freebet')return`<span class="type-pill tp-freebet">Freebet</span>`;
   if(t==='Combi')return`<span class="type-pill tp-combi">Combi</span>`;
   if(t==='Fun')return`<span class="type-pill tp-fun">Funbet</span>`;
+  if(t==='Boost')return`<span class="type-pill tp-boost">Supercuota</span>`;
   return`<span class="type-pill tp-normal">Normal</span>`;
 }
 // a normal / freebet, plus a Combi pill when it's an accumulator (old 'Combi' bets show as Normal · Combi)
-function nmPill(n){return typePill(n.type==='Freebet'?'Freebet':'Normal')+(isCombi(n)?typePill('Combi'):'')+(isFun(n)?typePill('Fun'):'')+cntPill('nm',n)+rfPill(n);}
+function nmPill(n){return typePill(n.type==='Freebet'?'Freebet':'Normal')+(isCombi(n)?typePill('Combi'):'')+(isFun(n)?typePill('Fun'):'')+(isBoost(n)?typePill('Boost'):'')+cntPill('nm',n)+rfPill(n);}
 // Funbets: bets placed just because. Every other bet (all the old ones too) counts as an 'Opportunity' bet.
 function isFun(x){return !!(x&&x.fun);}
-function nmCat(n){return isFun(n)?'fun':n.type==='Freebet'?'freebet':'normal';}
+// Supercuotas: real-money bets on boosted odds (a promo). Their profit counts apart so 'Normal' shows your own bets' real profitability.
+function isBoost(x){return !!(x&&x.boost);}
+function nmCat(n){return isFun(n)?'fun':n.type==='Freebet'?'freebet':isBoost(n)?'boost':'normal';}
 function renderNormals(filter=''){
   if(!betsListShown('page-normales'))return;
   const items=D.normals.filter(n=>betsDayMatch(n.date)&&(!betsFlag||flagOf(n))&&betsFunMatch(n)).filter(n=>{if(!filter)return true;const q=filter.toLowerCase();return [n.event,n.market,n.house,n.pick,n.notes].some(v=>String(v||'').toLowerCase().includes(q));});
@@ -6286,12 +6300,13 @@ function renderNormals(filter=''){
   renderBetsDays();
   const pendCount=vNorm.filter(n=>n.status==='pending').length;
   const catSum=c=>vNorm.filter(n=>statCat('nm',n)===c).reduce((a,n)=>a+(n.profit||0),0);
-  const fbProfit=catSum('freebet'),normProfit=catSum('normal'),funProfit=catSum('fun'),funN=vNorm.filter(isFunC).length;
+  const fbProfit=catSum('freebet'),normProfit=catSum('normal'),funProfit=catSum('fun'),funN=vNorm.filter(isFunC).length,boProfit=catSum('boost'),boN=vNorm.filter(n=>statCat('nm',n)==='boost').length;
   document.getElementById('nbStats').innerHTML=`
     <div class="sc"><div class="sl2">Total entries</div><div class="sv2">${vNorm.length}</div></div>
     <div class="sc"><div class="sl2">Pending</div><div class="sv2 yel">${pendCount}</div></div>
     <div class="sc sc-p"><div class="sl2">Normal bet profit</div><div class="sv2 ${normProfit>=0?'pos':'neg'}">${normProfit>=0?'+':''}${fmt(normProfit)} €</div></div>
     <div class="sc sc-p"><div class="sl2">Freebet profit</div><div class="sv2 ${fbProfit>=0?'pos':'neg'}">${fbProfit>=0?'+':''}${fmt(fbProfit)} €</div></div>
+    ${boN?`<div class="sc sc-p"><div class="sl2">Supercuota profit · ${boN}</div><div class="sv2 ${boProfit>=0?'pos':'neg'}">${boProfit>=0?'+':''}${fmt(boProfit)} €</div></div>`:''}
     ${funN?`<div class="sc sc-p"><div class="sl2">Funbet profit · ${funN}</div><div class="sv2 ${funProfit>=0?'pos':'neg'}">${funProfit>=0?'+':''}${fmt(funProfit)} €</div></div>`:''}`;
   const list=document.getElementById('nbList');
   const visible=items.filter(n=>!isHidden('nm:'+n.id));
@@ -6335,7 +6350,7 @@ function renderProfitRange(all){
   if(from&&to&&from>to){box.innerHTML=`<div style="font-size:12.5px;color:var(--red)">The start date must be before the end date.</div>`;return;}
   const sel=profitRangeEntries.filter(e=>!isHidden('month:'+e.date.slice(0,7))&&(!from||e.date>=from)&&(!to||e.date<=to));
   const sum=c=>sel.filter(e=>e.cat===c).reduce((a,e)=>a+e.profit,0);
-  const sb=sum('surebet'),md=sum('middle'),nm=sum('normal'),fb=sum('freebet'),fu=sum('fun'),no=sum('none'),adj=sum('adjust'),cst=sum('cost'),exp=sum('expense'),sw=sum('software'),tot=sb+md+nm+fb+fu+no+adj+cst+exp+sw;
+  const sb=sum('surebet'),md=sum('middle'),nm=sum('normal'),fb=sum('freebet'),fu=sum('fun'),bo=sum('boost'),no=sum('none'),adj=sum('adjust'),cst=sum('cost'),exp=sum('expense'),sw=sum('software'),tot=sb+md+nm+fb+fu+bo+no+adj+cst+exp+sw;
   const sg=v=>(v>=0?'+':'')+fmt(v)+' €';
   const label=from&&to?`${fmtDate(from)} → ${fmtDate(to)}`:(from?`From ${fmtDate(from)}`:`Until ${fmtDate(to)}`);
   box.innerHTML=`<div class="total-hero" style="margin:0">
@@ -6346,6 +6361,7 @@ function renderProfitRange(all){
       ${md?`<div class="th-sub-item"><div class="th-sub-label">Middles</div><div class="th-sub-val" style="color:${md>=0?'#B8621B':'var(--red)'}">${sg(md)}</div></div>`:''}
       <div class="th-sub-item"><div class="th-sub-label">Normal</div><div class="th-sub-val" style="color:${nm>=0?'var(--blue)':'var(--red)'}">${sg(nm)}</div></div>
       <div class="th-sub-item"><div class="th-sub-label">Freebets</div><div class="th-sub-val" style="color:var(--yellow)">${sg(fb)}</div></div>
+      ${bo?`<div class="th-sub-item"><div class="th-sub-label">Supercuotas</div><div class="th-sub-val" style="color:${bo>=0?'#7C5CFA':'var(--red)'}">${sg(bo)}</div></div>`:''}
       ${fu?`<div class="th-sub-item"><div class="th-sub-label">Funbets</div><div class="th-sub-val" style="color:${fu>=0?'#E85DA0':'var(--red)'}">${sg(fu)}</div></div>`:''}
       ${no?`<div class="th-sub-item"><div class="th-sub-label">No category</div><div class="th-sub-val">${sg(no)}</div></div>`:''}
       ${exp?`<div class="th-sub-item"><div class="th-sub-label">Bank expenses</div><div class="th-sub-val">${sg(exp)}</div></div>`:''}
@@ -6427,7 +6443,7 @@ function bankrollCardHtml(all){
   const pre=preAll.reduce((a,e)=>a+e.profit,0),preSw=preAll.filter(e=>e.cat==='software').reduce((a,e)=>a+e.profit,0),preCost=preAll.filter(e=>e.cat==='cost').reduce((a,e)=>a+e.profit,0);
   const since=all.filter(e=>e.date>=t.from&&!isHidden('month:'+e.date.slice(0,7)));
   const cat=c=>since.filter(e=>e.cat===c).reduce((a,e)=>a+e.profit,0);
-  const bets=cat('surebet')+cat('middle')+cat('normal')+cat('freebet')+cat('fun'),corr=cat('adjust'),exp=cat('expense'),cost=cat('cost'),sw=cat('software');
+  const bets=cat('surebet')+cat('middle')+cat('normal')+cat('freebet')+cat('fun')+cat('boost'),corr=cat('adjust'),exp=cat('expense'),cost=cat('cost'),sw=cat('software');
   const real=realProfitInfo(all),gap=real?real.gap:0;
   const sinceSum=Math.round(since.reduce((a,e)=>a+e.profit,0)*100)/100+0,total=real?real.real:Math.round((pre+sinceSum+gap)*100)/100+0;
   const br=bankrollSummary();const now=br.bankroll+br.inTransit;
@@ -6507,9 +6523,9 @@ function paceHtml(all){
   const it=(l,v,p)=>`<span data-dtper="${p}" title="See the details"><small>${l}</small><b class="${v>0.004?'pos':v<-0.004?'neg':''}">${v>0.004?'+':''}${fmt(v,2)} €</b></span>`;
   return `<div class="th-pace">${it('Today',today,'today')}${it('Last 7 days',week,'7d')}${it('This month',month,'month')}${it('Per day this month',avg,'month')}</div>`;
 }
-const PROFIT_CATS=[['surebet','Surebets','#2E9E5B',1],['middle','Middles','#C2702A'],['normal','Normal','#3B7DD8',1],['freebet','Freebets','#D9A21B',1],['fun','Funbets','#D6559A'],['none','No category','#9AA0A6'],
+const PROFIT_CATS=[['surebet','Surebets','#2E9E5B',1],['middle','Middles','#C2702A'],['normal','Normal','#3B7DD8',1],['boost','Supercuotas','#7C5CFA'],['freebet','Freebets','#D9A21B',1],['fun','Funbets','#D6559A'],['none','No category','#9AA0A6'],
   ['expense','Bank expenses','#8A8F98'],['cost','Monthly costs','#8A8F98'],['software','Software','#8A8F98'],['adjust','Balance corrections','#5B9AA8']];
-function profitCats(hasFun){return PROFIT_CATS.map(([k,n,c,always])=>({k,n,c,always:!!always||(k==='fun'&&hasFun)||(k==='none'&&[...D.bets,...D.normals].some(x=>x.cnt==='none'))}));}
+function profitCats(hasFun){return PROFIT_CATS.map(([k,n,c,always])=>({k,n,c,always:!!always||(k==='fun'&&hasFun)||(k==='boost'&&D.normals.some(x=>statCat('nm',x)==='boost'))||(k==='none'&&[...D.bets,...D.normals].some(x=>x.cnt==='none'))}));}
 // last 12 months as bars: up = profit, down = loss; hover / tap shows the month
 // one calendar year at a time (Jan–Dec), this year first; ‹ › go to the other years that have data
 let thcYear=null;
@@ -6517,7 +6533,7 @@ function monthChartHtml(keys,months){
   const years=[...new Set(keys.filter(k=>months[k]).map(k=>k.slice(0,4)))].sort();if(!years.length)return '';
   const cy=todayLocalISO().slice(0,4),y=thcYear&&years.includes(thcYear)?thcYear:years.includes(cy)?cy:years[years.length-1],yi=years.indexOf(y);
   const ks=Array.from({length:12},(_,i)=>y+'-'+String(i+1).padStart(2,'0'));
-  const v=ks.map(k=>{const m=months[k];return m?m.surebet+m.middle+m.normal+m.freebet+m.fun+m.none+m.adjust+m.cost+m.expense+m.software:0;});
+  const v=ks.map(k=>{const m=months[k];return m?m.surebet+m.middle+m.normal+m.freebet+m.fun+(m.boost||0)+m.none+m.adjust+m.cost+m.expense+m.software:0;});
   const yNav=`<div class="thc-yr">${years.length>1?`<button type="button" data-thc-yr="${years[yi-1]||''}" ${yi>0?'':'disabled'} aria-label="Previous year">‹</button>`:''}<b>${y}</b>${years.length>1?`<button type="button" data-thc-yr="${years[yi+1]||''}" ${yi<years.length-1?'':'disabled'} aria-label="Next year">›</button>`:''}</div>`;
   const hi=Math.max(...v,0),lo=Math.min(...v,0),span=(hi-lo)||1,H=120,zero=hi/span*H;
   const cur=todayLocalISO().slice(0,7),bi=v.indexOf(Math.max(...v));
@@ -6603,14 +6619,14 @@ function renderProfit(){
   const months={};
   all.forEach(e=>{
     const m=e.date.slice(0,7);
-    if(!months[m])months[m]={surebet:0,middle:0,normal:0,freebet:0,fun:0,none:0,adjust:0,cost:0,expense:0,software:0};
+    if(!months[m])months[m]={surebet:0,middle:0,normal:0,freebet:0,fun:0,boost:0,none:0,adjust:0,cost:0,expense:0,software:0};
     months[m][e.cat]+=e.profit;
   });
 
   const keys=Object.keys(months).sort();
   const visibleKeys=keys.filter(k=>!isHidden('month:'+k));
   const hiddenKeys=keys.filter(k=>isHidden('month:'+k));
-  const totalAll=visibleKeys.reduce((a,k)=>a+months[k].surebet+months[k].middle+months[k].normal+months[k].freebet+months[k].fun+months[k].none+months[k].adjust+months[k].cost+months[k].expense+months[k].software,0);
+  const totalAll=visibleKeys.reduce((a,k)=>a+months[k].surebet+months[k].middle+months[k].normal+months[k].freebet+months[k].fun+months[k].boost+months[k].none+months[k].adjust+months[k].cost+months[k].expense+months[k].software,0);
   const totalSw=visibleKeys.reduce((a,k)=>a+months[k].software,0);
   const totalExp=visibleKeys.reduce((a,k)=>a+months[k].expense,0);
   const totalCost=visibleKeys.reduce((a,k)=>a+months[k].cost,0);
@@ -6620,13 +6636,13 @@ function renderProfit(){
   const totalNorm=visibleKeys.reduce((a,k)=>a+months[k].normal,0);
   const totalFB=visibleKeys.reduce((a,k)=>a+months[k].freebet,0);
   const totalNone=visibleKeys.reduce((a,k)=>a+months[k].none,0);
-  const totalFun=visibleKeys.reduce((a,k)=>a+months[k].fun,0),hasFun=visibleNormals().some(isFun);
+  const totalBoost=visibleKeys.reduce((a,k)=>a+months[k].boost,0),totalFun=visibleKeys.reduce((a,k)=>a+months[k].fun,0),hasFun=visibleNormals().some(isFun);
 
   function mName(k){const[y,mo]=k.split('-');return `${MONTH_NAMES_EN[+mo-1]} ${y}`;}
 
   // the categories, each with its own colour (the same ones the month cards use)
   const cats=profitCats(hasFun);
-  const tot={surebet:totalSB,middle:totalMid,normal:totalNorm,freebet:totalFB,fun:totalFun,none:totalNone,expense:totalExp,cost:totalCost,software:totalSw,adjust:totalAdj};
+  const tot={surebet:totalSB,middle:totalMid,normal:totalNorm,freebet:totalFB,fun:totalFun,boost:totalBoost,none:totalNone,expense:totalExp,cost:totalCost,software:totalSw,adjust:totalAdj};
   // Total Profit = what your bookmakers really made (Hacienda: withdrawn − deposited + balance + open bets, no banks)
   // minus costs. Whatever that real money has and your bets don't (slots, bets with a bookmaker that isn't
   // in Bookmakers, typos…) shows as its own tile, so the tiles still add up to the total.
@@ -6664,7 +6680,7 @@ function renderProfit(){
   const visibleKeysDesc=[...visibleKeys].reverse();
   const hiddenKeysDesc=[...hiddenKeys].reverse();
 
-  const mTot=k=>{const m=months[k];return m.surebet+m.middle+m.normal+m.freebet+m.fun+m.none+m.adjust+m.cost+m.expense+m.software;};
+  const mTot=k=>{const m=months[k];return m.surebet+m.middle+m.normal+m.freebet+m.fun+(m.boost||0)+m.none+m.adjust+m.cost+m.expense+m.software;};
   const best=visibleKeys.length>1?visibleKeys.reduce((a,k)=>mTot(k)>mTot(a)?k:a,visibleKeys[0]):null;
   const curYm=todayLocalISO().slice(0,7);
   document.getElementById('monthList').innerHTML=`<div class="month-grid">`+visibleKeysDesc.map(k=>{
@@ -6842,7 +6858,7 @@ document.getElementById('nbCsv').addEventListener('click',()=>{
   const list=visibleNormals().filter(n=>betsDayMatch(n.date)&&betsFunMatch(n)).sort((a,b)=>(a.date||'').localeCompare(b.date||'')||a.id-b.id);
   if(!list.length){toast('No bets to export');return;}
   csvDownload(`bets_${todayLocalISO()}.csv`,['Date','Time','Type','Tag','Event','Bookmaker','Odds','Stake','Status','Profit','Notes'],
-    list.map(n=>[n.date||'',n.time||'',n.type||'Normal',isFun(n)?'Funbet':'Opportunity',n.event||'',n.house||'',+n.odd||0,+n.stake||0,ST_LABEL[n.status]||n.status||'',n.status==='pending'?'':(n.profit||0),n.notes||'']));
+    list.map(n=>[n.date||'',n.time||'',n.type||'Normal',isFun(n)?'Funbet':isBoost(n)?'Supercuota':'Opportunity',n.event||'',n.house||'',+n.odd||0,+n.stake||0,ST_LABEL[n.status]||n.status||'',n.status==='pending'?'':(n.profit||0),n.notes||'']));
 });
 document.getElementById('sbExport').addEventListener('click',()=>{
   const blob=new Blob([JSON.stringify({bets:D.bets},null,2)],{type:'application/json'});
@@ -7063,6 +7079,7 @@ function openNormalModal(id){
   document.getElementById('m-time').value=n?hourOnly(n.time):'';
   document.getElementById('m-type').value=n&&n.type==='Freebet'?'Freebet':'Normal'; // old 'Combi' bets become Normal combis
   document.getElementById('m-fun').checked=isFun(n);
+  document.getElementById('m-boost').checked=isBoost(n);
   mSels=n&&isCombi(n)?selsEdit(n.selections):null;
   if(mSels&&!mSels.length)mSels.push({ev:'',name:'',odd:''},{ev:'',name:'',odd:''});
   document.getElementById('m-odd').value=(n&&n.odd!=null)?n.odd:'';
@@ -7124,6 +7141,7 @@ document.getElementById('m-save').addEventListener('click',()=>{
     if(n){
       n.event=ev||(mSels?selsEventName(selsSave(mSels)):'')||n.event||'(No event)';n.type=type;ctApply(n);
       if(document.getElementById('m-fun').checked)n.fun=1;else delete n.fun;
+      if(document.getElementById('m-boost').checked)n.boost=1;else delete n.boost;
       const pk=document.getElementById('m-pick').value.trim();
       if(pk!==(n.pick||'')){if(pk)n.pick=pk;else delete n.pick;dropAutoMark(n);}
       if(mSels){
@@ -7164,7 +7182,7 @@ document.getElementById('m-save').addEventListener('click',()=>{
       resolveDate:'',
       notes:document.getElementById('m-notes').value.trim(),
       categoryId});
-    mwSrc=D.normals[0];applyCats(mwSrc,'m-category');unifyMatchName(mwSrc);if(mwSrc.time)mw=syncMatchWhen(mwSrc);
+    mwSrc=D.normals[0];if(document.getElementById('m-boost').checked)mwSrc.boost=1;if(document.getElementById('m-fun').checked)mwSrc.fun=1;applyCats(mwSrc,'m-category');unifyMatchName(mwSrc);if(mwSrc.time)mw=syncMatchWhen(mwSrc);
   }
   save();updateBadges();
   renderNormals(document.getElementById('nbSearch').value);renderProfit();renderPendientes();
@@ -7304,21 +7322,22 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-rf-ask]');
 // "Counts as" = only where the bet's profit is counted (Profit page, Categories filter, My bets tiles):
 // item.cnt = surebet | middle | normal | freebet | fun. The bet itself stays as it is (one outcome is fine).
 // Picking its own type clears it. Turning it into a real surebet (joining legs) / splitting it is the link below.
-const CT_TYPES=[['surebet','Surebet'],['middle','Middle'],['normal','Normal'],['freebet','Freebet'],['fun','Funbet'],['none','No category']];
-const CT_NAME={surebet:'Surebet',middle:'Middle',normal:'Normal',freebet:'Freebet',fun:'Funbet',none:'No category'};
+const CT_TYPES=[['surebet','Surebet'],['middle','Middle'],['normal','Normal'],['freebet','Freebet'],['fun','Funbet'],['boost','Supercuota'],['none','No category']];
+const CT_NAME={surebet:'Surebet',middle:'Middle',normal:'Normal',freebet:'Freebet',fun:'Funbet',boost:'Supercuota',none:'No category'};
 function baseCat(kind,x){return kind==='sb'?(x.mid?'middle':'surebet'):nmCat(x);}
 function statCat(kind,x){return x&&x.cnt&&CT_NAME[x.cnt]?x.cnt:baseCat(kind,x);}
 function cntPill(kind,x){const c=x&&x.cnt&&CT_NAME[x.cnt]&&x.cnt!==baseCat(kind,x)?x.cnt:null;return c?`<span class="type-pill tp-cnt" title="${c==='none'?'Its profit counts apart, in No category, and stays out of Stats':'Its profit counts with the '+(c==='fun'?'funbets':CT_NAME[c].toLowerCase()+'s')}">${c==='none'?'No category':'Counts as '+CT_NAME[c]}</span>`:'';}
 let ctPick=null; // what the open Edit modal will save as cnt (null = its own type)
 function ctRowHtml(base,join){const cur=ctPick||base;return `<span class="ct-l">Counts as</span>`+CT_TYPES.map(([k,t])=>`<button type="button" class="ct-chip${k===cur?' on':''}" data-ct="${k}" title="${k===base?'Its own type':'Count its profit as '+t+' — the bet stays as it is'}">${t}</button>`).join('')+
   `<button type="button" class="ct-x" data-ctx="1">${join?'Join with other bets into one real surebet ⇄':'Split into one bet per bookmaker ⇄'}</button>`;}
-function mCurType(){return document.getElementById('m-fun').checked?'fun':document.getElementById('m-type').value==='Freebet'?'freebet':'normal';}
+function mCurType(){return document.getElementById('m-fun').checked?'fun':document.getElementById('m-type').value==='Freebet'?'freebet':document.getElementById('m-boost').checked?'boost':'normal';}
 function renderMCt(){const el=document.getElementById('m-ct');el.style.display=editingNormalId?'flex':'none';if(ctPick===mCurType())ctPick=null;el.innerHTML=ctRowHtml(mCurType(),true);}
 function sbCurType(){return document.getElementById('sbr-kind').value==='mid'?'middle':'surebet';}
 function renderSbCt(){const el=document.getElementById('sbr-ct');const on=!!editingSbId&&!(convDraft&&convDraft.bet.id===editingSbId);el.style.display=on?'flex':'none';if(on){if(ctPick===sbCurType())ctPick=null;el.innerHTML=ctRowHtml(sbCurType(),false);}}
 function ctApply(x){if(ctPick)x.cnt=ctPick;else delete x.cnt;ctPick=null;}
 document.getElementById('m-type').addEventListener('change',renderMCt);
 document.getElementById('m-fun').addEventListener('change',renderMCt);
+document.getElementById('m-boost').addEventListener('change',renderMCt);
 document.getElementById('sbr-kind').addEventListener('change',renderSbCt);
 document.getElementById('m-ct').addEventListener('click',e=>{
   if(e.target.closest('[data-ctx]')){const n=D.normals.find(x=>x.id===editingNormalId);if(!n)return;
@@ -7485,6 +7504,7 @@ function normalsFromSb(b,types){
       status:'pending',date:b.date||todayISO(),time:b.time||'',resolveDate:'',notes:b.notes||'',categoryId:b.categoryId!=null?b.categoryId:null,...(b.cat2?{cat2:b.cat2}:{})};
     const pick=[b.market,pk].filter(Boolean).join(' · ');if(pick)n.pick=pick;
     if(t==='fun')n.fun=1;
+    if(t==='boost')n.boost=1;
     if(l.sels&&l.sels.length)n.selections=l.sels.map(x=>({...(x.ev?{ev:x.ev}:{}),name:x.name||'',odd:x.odd}));
     if(b.comp)n.comp=b.comp;
     n.potentialWin=cents(n.stake*(nmPayOdd(n)-1));n.potentialLoss=fb?0:-n.stake;
@@ -7505,7 +7525,7 @@ function renderConvSb(){
   document.getElementById('cv-list').innerHTML=(b.legs||[]).map((l,i)=>{const n=bad?null:r[i];
     const res=!n?'':n.status==='pending'?(n.pendMark?`Pending · marked ${n.pendMark}`:'Pending'):n.status==='anulada'?'Void · 0 €':`${n.cashOut!=null?'Cashed out':n.status==='won'?'Won':'Lost'} · ${(n.profit||0)>=0?'+':''}${fmt(n.profit||0)} €`;
     return `<div class="cv-leg"><div><div class="ru-ev">${esc(l.house||'Leg '+(i+1))}</div><div class="ru-lg">${esc(l.result||'')} · ${fmt(l.stake||0)} € @ ${fmt(l.odd||0)}</div>${res?`<div class="cv-res ${n.status==='pending'||n.status==='anulada'?'':(n.profit||0)>=0?'pend-preview-pos':'pend-preview-neg'}">${res}</div>`:''}</div>
-      <select data-cvt="${i}"><option value="normal"${cv.types[i]==='normal'?' selected':''}>Normal</option><option value="freebet"${cv.types[i]==='freebet'?' selected':''}>Freebet</option><option value="fun"${cv.types[i]==='fun'?' selected':''}>Funbet</option></select></div>`;}).join('');
+      <select data-cvt="${i}"><option value="normal"${cv.types[i]==='normal'?' selected':''}>Normal</option><option value="freebet"${cv.types[i]==='freebet'?' selected':''}>Freebet</option><option value="fun"${cv.types[i]==='fun'?' selected':''}>Funbet</option><option value="boost"${cv.types[i]==='boost'?' selected':''}>Supercuota</option></select></div>`;}).join('');
   const tot=bad?0:cents(r.reduce((a,n)=>a+(n.status==='pending'?0:(n.profit||0)),0));
   document.getElementById('cv-note').innerHTML=bad?`<span class="pend-preview-neg">${esc(r)}</span>`:b.status==='pending'&&!coPartOf(b)?`${r.length} pending bets · ${fmt(r.reduce((a,n)=>a+(n.type==='Freebet'?0:n.stake),0))} € staked`:`Result of the ${r.length} bets: <b class="${tot>=0?'pend-preview-pos':'pend-preview-neg'}">${tot>=0?'+':''}${fmt(tot)} €</b>${b.status!=='pending'?` (it was ${(b.profit||0)>=0?'+':''}${fmt(b.status==='anulada'?0:b.profit||0)} €)`:''}`;
   const go=document.getElementById('cv-go');go.textContent=`Split into ${(b.legs||[]).length} bets`;go.disabled=bad;
@@ -8736,7 +8756,7 @@ function houseBets(c){
 let bkBetsRes='all',bkBetsKind='all',bkBetsN=40,bkBetsFlag=false;
 const BK_RES_LABEL={won:'Won',lost:'Lost',pending:'Pending',void:'Void',cashout:'Cash out',settled:'Settled'};
 const BK_RES_CLS={won:'sw',lost:'sl3',pending:'sp',void:'sa',cashout:'sa',settled:'sa'};
-const BK_KIND_LABEL={normal:'Normal',freebet:'Freebet',fun:'Funbet',surebet:'Surebet',middle:'Middle'};
+const BK_KIND_LABEL={normal:'Normal',freebet:'Freebet',fun:'Funbet',boost:'Supercuota',surebet:'Surebet',middle:'Middle'};
 function bkBetsPanelHtml(c){
   const all=houseBets(c);
   if(!all.length)return `<div class="bk-panel"><div class="bk-panel-title">Bets at ${esc(c.name)}</div><div class="bk-hist-empty">No bets placed at ${esc(c.name)} yet.</div></div>`;
@@ -8745,7 +8765,7 @@ function bkBetsPanelHtml(c){
   const net=+settled.reduce((a,x)=>a+x.pl,0).toFixed(2);
   const staked=+all.filter(x=>!x.free&&x.res!=='void').reduce((a,x)=>a+x.stake,0).toFixed(2);
   const inPlay=+all.filter(x=>x.res==='pending'&&!x.free).reduce((a,x)=>a+x.stake,0).toFixed(2);
-  const kinds=['normal','freebet','fun','surebet','middle'].filter(k=>all.some(x=>x.kind===k));
+  const kinds=['normal','boost','freebet','fun','surebet','middle'].filter(k=>all.some(x=>x.kind===k));
   if(bkBetsKind!=='all'&&!kinds.includes(bkBetsKind))bkBetsKind='all';
   const flN=all.filter(x=>x.flag).length;if(!flN)bkBetsFlag=false;
   const byKind=all.filter(x=>(bkBetsKind==='all'||x.kind===bkBetsKind)&&(!bkBetsFlag||x.flag));
@@ -8759,7 +8779,7 @@ function bkBetsPanelHtml(c){
   const kindChips=kinds.length>1||flN?`<div class="bkb-chips">${kinds.length>1?[chip('kind','all','All types')].concat(kinds.map(k=>chip('kind',k,BK_KIND_LABEL[k]))).join(''):''}${flChip}</div>`:'';
   const page=shown.slice(0,bkBetsN);
   const rowsHtml=page.map(x=>{
-    const pill=x.kind==='middle'?`<span class="type-pill tp-mid">Middle</span>`:x.kind==='surebet'?`<span class="type-pill tp-sb">Surebet</span>`:typePill(x.free?'Freebet':'Normal')+(x.sels?typePill('Combi'):'')+(x.kind==='fun'?typePill('Fun'):'');
+    const pill=x.kind==='middle'?`<span class="type-pill tp-mid">Middle</span>`:x.kind==='surebet'?`<span class="type-pill tp-sb">Surebet</span>`:typePill(x.free?'Freebet':'Normal')+(x.sels?typePill('Combi'):'')+(x.kind==='fun'?typePill('Fun'):'')+(x.kind==='boost'?typePill('Boost'):'');
     const pick=x.sels?x.sels.map(s=>esc(selTxt(s))+(s.odd?' @ '+fmt(s.odd):'')).join(' + '):'';
     return `<div class="bkb-row r-${x.res}${x.flag?' flagged-row':''}"${x.flag?` style="--fc:${FLAG_R[x.flag.r].c}"`:''}>
       <div class="bkb-l">
@@ -10727,7 +10747,7 @@ function applyBetTemplate(L,withOdds){
     set('nf-event',b.event);set('nf-pick',isCombi(b)?'':b.pick);set('nf-stake',b.stake);set('nf-date',b.date||todayISO());set('nf-time',hourOnly(b.time));set('nf-notes',b.notes);set('nf-odd',isCombi(b)?'':(od(b.odd)||''));
     const h=document.getElementById('nf-house');h.innerHTML=houseOptionsHtml(b.house||'','Choose bookmaker…');h.value=b.house||'';
     fillCategorySelect(document.getElementById('nf-category'),b.categoryId??null);setCat2('nf-category',b.cat2);
-    if(withOdds){nfFun=!!b.fun&&b.type!=='Freebet';const f=document.getElementById('nf-fun');if(f)f.checked=nfFun;}
+    if(withOdds){nfFun=!!b.fun&&b.type!=='Freebet';const f=document.getElementById('nf-fun');if(f)f.checked=nfFun;nfSuper=!!b.boost;const g=document.getElementById('nf-boost');if(g)g.checked=nfSuper;}
     if(nfCombi){nfSels=(b.selections||[]).map(x=>({ev:x.ev||'',name:x.name||'',odd:od(x.odd)?String(od(x.odd)):''}));while(nfSels.length<2)nfSels.push({ev:'',name:'',odd:''});renderNfSels();syncComboOdd();}
     renderNfResult();
     {const f=document.querySelector(nfCombi?'#nf-sels [data-selo]':'#nf-odd');if(f){f.focus();if(withOdds&&f.select)f.select();}}
@@ -12803,7 +12823,7 @@ function loadEvCombi(p){
 }
 function loadEvNormal(p,type){
   const l=p.legs[0];nfBoost=null;
-  nfCombi=false;nfFun=false;nfSels=[];setBetType(type==='Freebet'?'Freebet':'Normal');
+  nfCombi=false;nfFun=false;nfSuper=false;nfSels=[];setBetType(type==='Freebet'?'Freebet':'Normal');
   document.getElementById('nf-event').value=p.ev;
   document.getElementById('nf-odd').value=l.odd;
   const nfH=document.getElementById('nf-house');nfH.innerHTML=houseOptionsHtml(l.house,'Choose bookmaker…');nfH.value=nfH.querySelector('option[selected]')?.value||l.house;
@@ -13268,7 +13288,7 @@ function renderPerfil(){
 // ══════════════════════════════════════════
 //  UNIFIED NEW BET  (Surebet · Normal · Freebet · Middle — Normal / Freebet / surebet legs can be combis)
 // ══════════════════════════════════════════
-let newBetType='Surebet', newBetCat=null, nfSels=[], nfCombi=false, nfFun=false;
+let newBetType='Surebet', newBetCat=null, nfSels=[], nfCombi=false, nfFun=false, nfSuper=false; // nfSuper: the Supercuota switch (nfBoost is a combi booster %)
 let nfBoost=null; // {pct}: a combi boost from a pasted bet (Winamax Combo Booster…), applied to the winnings
 function nfIsCombi(){return nfCombi&&!sbMode();}
 let toastTimer=null,toastAt=0;
@@ -13342,6 +13362,7 @@ function setBetType(type){
   document.getElementById('nfHelp').textContent=nfCombi?'Name it, then add its selections':m.help;
   document.getElementById('nf-combi').checked=nfCombi;
   document.getElementById('nf-fun').checked=nfFun;
+  document.getElementById('nf-boost').checked=nfSuper;
   document.getElementById('nf-stake-label').textContent=m.stake;
   document.getElementById('nf-sels-wrap').style.display=nfCombi?'':'none';
   document.getElementById('nf-pick-w').style.display=nfCombi?'none':''; // a combi's selections carry their own markets
@@ -13415,7 +13436,7 @@ function renderNfResult(){
       <div class="sr"><span class="sl">ROI if it wins</span><span class="sv pos">${ok?'+'+fmt((odd-1)*100):'–'} %</span></div>`;
   document.getElementById('nfResult').innerHTML=`
     <div class="card ph2 nf-hero ${m.cls}">
-      <div class="nf-kind">${typePill(newBetType)}${nfIsCombi()?typePill('Combi'):''}${nfFun?typePill('Fun'):''}</div>
+      <div class="nf-kind">${typePill(newBetType)}${nfIsCombi()?typePill('Combi'):''}${nfFun?typePill('Fun'):''}${nfSuper?typePill('Boost'):''}</div>
       <div class="pp ${ok?'pos':''}">${ok?'+'+fmt(win):fmt(0)} €</div>
       <div class="ps">${ok?'Net profit if it wins':'Enter odds and stake to see the result'}</div>
     </div>
@@ -13454,7 +13475,7 @@ function sbLegToNormal(delId){
   const comp=qComp&&qComp.ev===ev?qComp.comp:'';
   const prev={type:newBetType,outcomes:JSON.parse(JSON.stringify(outcomes)),tg:tgCur};
   const combi=!!(keep.sels&&keep.sels.length);
-  nfFun=false;nfBoost=null;nfCombi=combi;
+  nfFun=false;nfSuper=false;nfBoost=null;nfCombi=combi;
   nfSels=combi?keep.sels.map(x=>({ev:x.ev||'',name:x.name||'',odd:x.odd!=null&&x.odd!==''?String(x.odd):''})):[];
   setBetType('Normal');
   const set=(id,v)=>{document.getElementById(id).value=v;};
@@ -13497,7 +13518,7 @@ function nfFromSbDone(){
   if(wasPreset&&psBaseTotal!=null){setTotal(psBaseTotal);psBaseTotal=null;}
   if(fitBaseTotal!=null){setTotal(fitBaseTotal);fitBaseTotal=null;}
   psSkipKey=null;sbPrefill=null;document.getElementById('q-cat').dataset.manual='';
-  nfCombi=false;nfFun=false;setBetType(p.type);
+  nfCombi=false;nfFun=false;nfSuper=false;setBetType(p.type);
 }
 function saveNewNormal(){
   let ev=document.getElementById('nf-event').value.trim();
@@ -13524,6 +13545,7 @@ function saveNewNormal(){
   if(combi)bet.combi=1; // a combi even with no selections written down (just its total odds)
   {const pk=combi?'':document.getElementById('nf-pick').value.trim();if(pk)bet.pick=pk;}
   if(nfFun)bet.fun=1;
+  if(nfSuper)bet.boost=1;
   if(nfBoost&&combi)bet.boostPct=nfBoost.pct;
   if(nfTg&&nfTg.ev===ev){if(nfTg.comp)bet.comp=nfTg.comp;if(nfTg.evPct!=null)bet.evPct=nfTg.evPct;if(nfTg.fair)bet.fair=nfTg.fair;}
   const fromTg=!!nfTg;nfTg=null;if(tgCur&&tgCur.single)tgCur=null;
@@ -13533,10 +13555,10 @@ function saveNewNormal(){
   D.normals.unshift(bet);const uw=unifyMatchName(bet);const mw=bet.time?syncMatchWhen(bet):[];
   save();updateBadges();renderPendientes();renderNormals(document.getElementById('nbSearch').value);renderProfit();
   newBetCat=null;
-  const wasFun=nfFun;
-  if(combi||nfFun){nfCombi=false;nfFun=false;setBetType(type);} // the next bet starts as a single opportunity bet again
+  const wasFun=nfFun,wasSuper=nfSuper;
+  if(combi||nfFun||nfSuper){nfCombi=false;nfFun=false;nfSuper=false;setBetType(type);} // the next bet starts as a single opportunity bet again
   resetNfForm();renderRepeatSel();nfFromSbDone();
-  toast(`${wasFun?'Funbet':type}${sels.length?' combi':''} saved to pending · +${fmt(bet.potentialWin)} € if it wins${bet.refund?` · refund ${fmt(rfAmt(bet))} € ${rfKindTxt(bet.refund)} ${bet.refund.cond==='one'?'if 1 fails':'if it loses'}`:''}${cu?` · ${fmt(cu.amt)} € of credits used at ${cu.c.name}${cu.left?` (${fmt(cu.left)} € left)`:''}`:''}${matchWhenMsg(mw)}${unifyMsg(uw,bet)}`,'View pending',()=>navTo('pendientes'));
+  toast(`${wasFun?'Funbet':wasSuper?'Supercuota':type}${sels.length?' combi':''} saved to pending · +${fmt(bet.potentialWin)} € if it wins${bet.refund?` · refund ${fmt(rfAmt(bet))} € ${rfKindTxt(bet.refund)} ${bet.refund.cond==='one'?'if 1 fails':'if it loses'}`:''}${cu?` · ${fmt(cu.amt)} € of credits used at ${cu.c.name}${cu.left?` (${fmt(cu.left)} € left)`:''}`:''}${matchWhenMsg(mw)}${unifyMsg(uw,bet)}`,'View pending',()=>navTo('pendientes'));
   // registered from Telegram: back to the calculator with the next message waiting there
   if(fromTg&&(D.tgInbox||[]).length){if(tgNext(true))setTimeout(focusStake,0);}
 }
@@ -13552,6 +13574,7 @@ document.getElementById('nbTypes').addEventListener('click',e=>{
 ['nf-odd','nf-stake'].forEach(id=>document.getElementById(id).addEventListener('input',renderNfResult));
 document.getElementById('nf-house').addEventListener('change',renderNfResult);
 document.getElementById('nf-fun').addEventListener('change',e=>{nfFun=e.target.checked;renderNfResult();});
+document.getElementById('nf-boost').addEventListener('change',e=>{nfSuper=e.target.checked;renderNfResult();});
 document.getElementById('nf-combi').addEventListener('change',e=>{
   nfCombi=e.target.checked;nfBoost=null;
   if(nfCombi){const o=parseFloat(document.getElementById('nf-odd').value),pk=document.getElementById('nf-pick').value.trim();nfSels=[{ev:'',name:pk,odd:o>1?String(o):''},{ev:'',name:'',odd:''}];document.getElementById('nf-pick').value='';}
@@ -13602,7 +13625,7 @@ function parseNormalText(txt){
     const sels=Array.isArray(n.selections)?n.selections.map(x=>({ev:x.ev||'',name:x.name||'',odd:x.odd>1?String(x.odd):''})):[];
     const hj=n.house?inTxt(n.house):null,pr=selsAutoOdd(sels);
     let bp=+n.boostPct||null;if(!bp&&pr>1&&+n.odd>pr+0.005){const pc=((+n.odd-1)/(pr-1)-1)*100;if(pc>0.05&&pc<100)bp=+pc.toFixed(4);} // total above its selections: a boost
-    return {house:hj?hj.name:(n.house||''),ev:n.event||'',pick:n.pick||'',sels,combi:!!(n.combi||sels.length),odd:+n.odd,boostPct:bp,stake:+n.stake||null,date:n.date||'',time:n.time||'',notes:n.notes||'',type:n.type==='Freebet'?'Freebet':''};
+    return {house:hj?hj.name:(n.house||''),ev:n.event||'',pick:n.pick||'',sels,combi:!!(n.combi||sels.length),odd:+n.odd,boostPct:bp,stake:+n.stake||null,date:n.date||'',time:n.time||'',notes:n.notes||'',type:n.type==='Freebet'?'Freebet':'',super:!!n.boost||SUPER_RX.test(n.notes||'')};
   }
   const lines=txt.split(/\r?\n/).map(l=>l.replace(/^[\s>*•·\-–]+/,'').trim()).filter(Boolean);
   const hc=inTxt(txt);
@@ -13656,12 +13679,15 @@ function parseNormalText(txt){
   if(end||kick){const e=end||new Date(kick.getTime()+SPORT_HOURS*3600000);r.date=`${e.getFullYear()}-${String(e.getMonth()+1).padStart(2,'0')}-${String(e.getDate()).padStart(2,'0')}`;r.time=(end||kick).noH?'':String(Math.min(23,e.getHours()+(e.getMinutes()>=30?1:0))).padStart(2,'0')+':00';}
   if(r.boostPct)r.notes.unshift(`Boost +${fmt(r.boostPct,r.boostPct%1?2:0)} % (odds ${fmt(base,3)} → ${fmt(r.odd,4)})`);
   r.notes=r.notes.join(' · ');
+  r.super=SUPER_RX.test(txt)||(!r.combi&&!!r.boostPct);
   return r;
 }
+// words bookmakers use for boosted odds (Supercuota, Super aumento, Cuota mejorada, Supercuota…)
+const SUPER_RX=/super\s*-?\s*(cuota|aumento|boost)|cuotas?\s+mejorada|odds?\s+boost|boosted\s+odds|price\s+boost/i;
 // fill the Normal / Freebet form with a pasted bet
 function loadNormalPaste(r){
   if(tgRequeue())save();
-  nfTg=null;nfFun=false;nfCombi=!!r.combi;
+  nfTg=null;nfFun=false;nfCombi=!!r.combi;nfSuper=!!r.super;
   nfSels=r.combi?(r.sels.length?r.sels.map(x=>({ev:x.ev||'',name:x.name||'',odd:x.odd||''})):[{ev:'',name:'',odd:''},{ev:'',name:'',odd:''}]):[];
   nfBoost=r.combi&&r.boostPct&&selsAutoOdd(nfSels)?{pct:r.boostPct}:null;
   setBetType(r.type||(newBetType==='Freebet'?'Freebet':'Normal'));
