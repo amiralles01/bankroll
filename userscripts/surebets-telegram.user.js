@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Surebets → Telegram (canales: fútbol, tenis, basket y 🦫 Circustancial)
 // @namespace    adrian.surebets.telegram
-// @version      3.17.0
+// @version      3.18.0
 // @description  Lee las surebets de BetHero Sports y las reparte por Telegram en 12 canales: fútbol (F1/F2/F3, principales y secundarios), tenis (T1 principales/secundarios, T2 ATP 250), basket (NBA + Euroliga y ⭐️NBA: apuestas de jugador de las estrellas), 🦫 Circustancial (el filtro especial del día), ROI bajo, menos de 1 hora y CONTROL (todo).
 // @author       Adrian
 // @match        https://betherosports.com/es/arbitrage*
@@ -28,7 +28,7 @@
      y recarga la pestaña (cuando la cola está vacía): al arrancar se ejecuta la versión descargada en vez de esta.
      Además Tampermonkey instala la nueva versión por su cuenta (@updateURL) en su próxima comprobación.
      Los tokens de los bots NO están en este código: se guardan en Tampermonkey (ver SECRETOS_SEMILLA). */
-  const AUTO = { url: 'https://raw.githubusercontent.com/amiralles01/bankroll/main/userscripts/surebets-telegram.user.js', version: '3.17.0', clave: 'auto_codigo_v1', fallo: 'auto_fallo_v1', vista: 'auto_version_vista_v1', cadaMin: 2, global: '__sbtgAuto_surebets-telegram' };
+  const AUTO = { url: 'https://raw.githubusercontent.com/amiralles01/bankroll/main/userscripts/surebets-telegram.user.js', version: '3.18.0', clave: 'auto_codigo_v1', fallo: 'auto_fallo_v1', vista: 'auto_version_vista_v1', cadaMin: 2, global: '__sbtgAuto_surebets-telegram' };
   const autoVersionDe = (txt) => { const m = /\/\/ @version\s+([\d.]+)/.exec(String(txt || '').slice(0, 4000)); return m ? m[1] : ''; };
   const autoMasNueva = (a, b) => {
     const x = String(a || '').split('.').map(Number), y = String(b || '').split('.').map(Number);
@@ -85,7 +85,7 @@
   setInterval(autoComprobar, AUTO.cadaMin * 60000);
   // v3.9.1 · Aviso por Telegram en CADA actualización («actualizado de X a Y» + novedades). Se reintenta cada 30 s hasta que
   // de verdad se manda (antes se perdía si la pestaña aún no era la principal o si ya había salido otro aviso en los últimos 30 min).
-  const AUTO_NOVEDADES = 'NBA: lo que no es de estrellas (jugadores no estrella, cuartos y mitades) ahora sale en 🏀 Basket en vez de solo en el CONTROL. Los canales de basket ya suenan (sin silencio)';
+  const AUTO_NOVEDADES = 'CONTROL: ahora solo salen las que NO van a ningún canal. Lo que sale en un canal ya no se repite ahí (y si estaba como no enviada y luego sale, se borra del CONTROL)';
   function autoAvisar() {
     const antes = autoGet(AUTO.vista, '');
     if (antes === AUTO.version) return;
@@ -138,7 +138,7 @@
     // Canal de CONTROL: recibe ABSOLUTAMENTE TODO (lo enviado, con su canal, y lo no enviado, con el motivo) y las filas que no se han podido leer.
     // Sirve para comprobar que no se escapa nada. token '' = usa el bot principal (el de F1 Principales). Bot propio de CONTROL (v3.1.1): «CONTROL». No uses el bot de AutoSurebets, que es el de la app. chatId 'auto' = el canal
     // donde está ese bot y que tenga «CONTROL» en el nombre. activo: false para apagarlo.
-    CONTROL: { activo: true, token: '', chatId: 'auto', roiMin: 0, borrarSiDesaparece: true }, // roiMin 0 = todo. borrarSiDesaparece: el CONTROL refleja la web (lo que deja de estar se borra, como en los canales). Si se satura, súbelo (p. ej. 0.5) y lo de menos ROI no irá al CONTROL
+    CONTROL: { activo: true, token: '', chatId: 'auto', roiMin: 0, borrarSiDesaparece: true, soloNoEnviadas: true }, // v3.18.0 · soloNoEnviadas: lo que sale en un canal NO se repite en el CONTROL (y si ya estaba como «no enviada», se borra). false = todo, como antes. // roiMin 0 = todo. borrarSiDesaparece: el CONTROL refleja la web (lo que deja de estar se borra, como en los canales). Si se satura, súbelo (p. ej. 0.5) y lo de menos ROI no irá al CONTROL
 
     // Aviso si el PC se queda sin internet o se apaga: pega aquí la URL de ping de healthchecks.io
     // (p. ej. 'https://hc-ping.com/xxxxxxxx-xxxx-...'). Vacío = desactivado.
@@ -608,7 +608,7 @@
 
   /* ═══════════════════ A partir de aquí no hace falta tocar nada ═══════════════════ */
 
-  const VERSION = '3.17.0';
+  const VERSION = '3.18.0';
   const MODO_CODIGO = CONFIG.MODO;
   const ZONAS = {
     segura: { num: '1', emoji: '🟢', nombre: 'NIVEL 1' },
@@ -1318,7 +1318,20 @@
     const enCola = cola.filter((x) => x.tipo === 'control');
     if (enCola.length > 300) { const viejo = enCola[0]; cola.splice(cola.indexOf(viejo), 1); pendientesControl.delete(viejo.clave); }
   }
+  // v3.18.0 · borra del CONTROL los mensajes de esta surebet (p. ej. un «NO ENVIADA» que luego sí ha salido en un canal)
+  function borrarControlDe(clave) {
+    if (CONFIG.MODO === 'simulacion') return;
+    for (const x of mensajesControl[clave] || []) {
+      if (x.borrando) continue;
+      const tk = tokenDeBot(x.b);
+      if (!tk) continue;
+      x.borrando = true;
+      cola.push({ tipo: 'borrar', ctrl: true, clave, canal: 'CONTROL', token: tk, chatId: x.c, mid: x.m, creado: ahora(), intentos: 0, noAntes: 0, forzar: true, desc: 'CONTROL (ya salió en un canal)' });
+    }
+    for (let k = cola.length - 1; k >= 0; k--) if (cola[k].tipo === 'control' && cola[k].base === clave) { pendientesControl.delete(cola[k].clave); cola.splice(k, 1); }
+  }
   function controlApuesta(a, motivo, canalEnviada) {
+    if (canalEnviada && CONFIG.CONTROL && CONFIG.CONTROL.soloNoEnviadas) { borrarControlDe(String(a.clave).replace(/\|H[14]$/, '')); return; } // v3.18.0
     if (a.roi < (CONFIG.CONTROL.roiMin || 0)) return; // poco ROI: no merece la pena verla en el CONTROL
     let cuerpo;
     try { cuerpo = construirMensaje(a, { zona: 'otras' }, { prop: false, parcial: false }, 'CONTROL', null); } catch (e) { cuerpo = esc(a.evento + ' · ' + a.roiTexto + '\n' + a.torneo); }
