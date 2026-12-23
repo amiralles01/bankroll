@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Surebets → Telegram (canales: fútbol, tenis, basket y 🦫 Circustancial)
 // @namespace    adrian.surebets.telegram
-// @version      3.16.0
+// @version      3.17.0
 // @description  Lee las surebets de BetHero Sports y las reparte por Telegram en 12 canales: fútbol (F1/F2/F3, principales y secundarios), tenis (T1 principales/secundarios, T2 ATP 250), basket (NBA + Euroliga y ⭐️NBA: apuestas de jugador de las estrellas), 🦫 Circustancial (el filtro especial del día), ROI bajo, menos de 1 hora y CONTROL (todo).
 // @author       Adrian
 // @match        https://betherosports.com/es/arbitrage*
@@ -28,7 +28,7 @@
      y recarga la pestaña (cuando la cola está vacía): al arrancar se ejecuta la versión descargada en vez de esta.
      Además Tampermonkey instala la nueva versión por su cuenta (@updateURL) en su próxima comprobación.
      Los tokens de los bots NO están en este código: se guardan en Tampermonkey (ver SECRETOS_SEMILLA). */
-  const AUTO = { url: 'https://raw.githubusercontent.com/amiralles01/bankroll/main/userscripts/surebets-telegram.user.js', version: '3.16.0', clave: 'auto_codigo_v1', fallo: 'auto_fallo_v1', vista: 'auto_version_vista_v1', cadaMin: 2, global: '__sbtgAuto_surebets-telegram' };
+  const AUTO = { url: 'https://raw.githubusercontent.com/amiralles01/bankroll/main/userscripts/surebets-telegram.user.js', version: '3.17.0', clave: 'auto_codigo_v1', fallo: 'auto_fallo_v1', vista: 'auto_version_vista_v1', cadaMin: 2, global: '__sbtgAuto_surebets-telegram' };
   const autoVersionDe = (txt) => { const m = /\/\/ @version\s+([\d.]+)/.exec(String(txt || '').slice(0, 4000)); return m ? m[1] : ''; };
   const autoMasNueva = (a, b) => {
     const x = String(a || '').split('.').map(Number), y = String(b || '').split('.').map(Number);
@@ -85,7 +85,7 @@
   setInterval(autoComprobar, AUTO.cadaMin * 60000);
   // v3.9.1 · Aviso por Telegram en CADA actualización («actualizado de X a Y» + novedades). Se reintenta cada 30 s hasta que
   // de verdad se manda (antes se perdía si la pestaña aún no era la principal o si ya había salido otro aviso en los últimos 30 min).
-  const AUTO_NOVEDADES = 'Menos de 1 hora: ahora sale TODA la NBA que empieza en menos de 1 h (también jugadores que no son estrellas, cuartos y mitades). Lo demás igual';
+  const AUTO_NOVEDADES = 'NBA: lo que no es de estrellas (jugadores no estrella, cuartos y mitades) ahora sale en 🏀 Basket en vez de solo en el CONTROL. Los canales de basket ya suenan (sin silencio)';
   function autoAvisar() {
     const antes = autoGet(AUTO.vista, '');
     if (antes === AUTO.version) return;
@@ -156,7 +156,7 @@
     MINUTOS_H4: 240,
     // 🔕 v3.4.0 · Canales en SILENCIO: el mensaje llega con su aviso y la vista previa en el iPhone, pero sin sonido ni vibración.
     // Se cambia también desde Telegram con /silencio F3 (y /silencio para ver cómo está cada uno); lo de Telegram manda sobre esta línea.
-    SILENCIO: ['BK', 'BKE', 'F3'],
+    SILENCIO: ['F3'], // v3.17.0: BK y BKE ya suenan (pedido del usuario)
 
     // 🔥 v3.13.0 · EN VIVO: muchas saltan y desaparecen al momento (sobre todo en tenis). Solo se envían (también al CONTROL)
     // si llevan estos segundos seguidos en la web. 0 = sin espera. Prepartido no cambia.
@@ -230,6 +230,8 @@
       // v3.16.0 · ⏰ TODO lo de la NBA que empieza en menos de 1 hora sale en «Menos de 1 hora» (jugadores no estrella, cuartos, mitades…),
       // aunque normalmente solo iría al CONTROL. ROI mínimo el de H1. false = como antes.
       todoEnH1: true,
+      // v3.17.0 · Lo de la NBA que NO es de estrellas (jugadores no estrella, cuartos, mitades) va a este canal en vez de solo al CONTROL. '' = como antes.
+      noEstrellasA: 'BK',
       // v3.5.0 · Las apuestas de jugador de las estrellas salen SOLO en este canal (🏀 Basket · ⭐️NBA), no en el de Basket. '' = como antes (Basket).
       canalEstrellas: 'BKE',
       // Apuestas de jugador de la NBA: solo salen (al canal ⭐️NBA, canalEstrellas) las de estas estrellas. Las de cualquier otro jugador → solo CONTROL.
@@ -606,7 +608,7 @@
 
   /* ═══════════════════ A partir de aquí no hace falta tocar nada ═══════════════════ */
 
-  const VERSION = '3.16.0';
+  const VERSION = '3.17.0';
   const MODO_CODIGO = CONFIG.MODO;
   const ZONAS = {
     segura: { num: '1', emoji: '🟢', nombre: 'NIVEL 1' },
@@ -1823,10 +1825,12 @@
       // NBA: de jugadores solo las estrellas (CONFIG.NBA.estrellas); Euroliga: ninguna de jugadores
       const estrella = merc.prop && comp.comp === 'NBA' && CONFIG.NBA && CONFIG.NBA.jugadoresEstrella !== false ? estrellaNBA(a) : null;
       const nbaH1 = comp.comp === 'NBA' && !!(CONFIG.NBA && CONFIG.NBA.todoEnH1); // v3.16.0 · si empieza en <1 h, igualmente a H1
-      if (merc.prop && !estrella) return Object.assign(descartar(`${comp.comp}: apuestas de jugadores / estadísticas → solo CONTROL${comp.comp === 'NBA' ? ' (solo salen las de las estrellas)' : ''}`, canal), { nbaH1 });
+      const noEst = comp.comp === 'NBA' && CONFIG.NBA && CONFIG.NBA.noEstrellasA && CONFIG.CANALES[CONFIG.NBA.noEstrellasA] ? CONFIG.NBA.noEstrellasA : ''; // v3.17.0
+      if (merc.prop && !estrella && noEst) { canal = noEst; comp.comp += ' · jugador'; }
+      else if (merc.prop && !estrella) return Object.assign(descartar(`${comp.comp}: apuestas de jugadores / estadísticas → solo CONTROL${comp.comp === 'NBA' ? ' (solo salen las de las estrellas)' : ''}`, canal), { nbaH1 });
       if (estrella) comp.comp += ' · ⭐ ' + estrella;
       if (estrella && CONFIG.NBA.canalEstrellas && CONFIG.CANALES[CONFIG.NBA.canalEstrellas]) canal = CONFIG.NBA.canalEstrellas; // v3.5.0 · estrellas → 🏀 Basket · ⭐️NBA
-      if (merc.parcial && !(CONFIG.NBA && CONFIG.NBA.cuartosYMitades)) return Object.assign(descartar(`${comp.comp}: cuartos / mitades → solo CONTROL`, canal), { nbaH1 });
+      if (merc.parcial && !(CONFIG.NBA && CONFIG.NBA.cuartosYMitades) && !(noEst && !estrella)) return Object.assign(descartar(`${comp.comp}: cuartos / mitades → solo CONTROL`, canal), { nbaH1 });
       if (!estrella && !(CONFIG.NBA && CONFIG.NBA.totales) && a.patas.some((p) => TOTAL_RE.test(norm(p.mercado)) && !HANDICAP_RE.test(norm(p.mercado)))) return Object.assign(descartar(`${comp.comp}: totales de puntos → solo CONTROL`, canal), { nbaH1 });
     }
     const minutos = minutosHastaInicio(a);
@@ -2391,6 +2395,8 @@
   // 🔕 Canales en silencio (v3.4.0): lo que digas con /silencio manda sobre CONFIG.SILENCIO
   const SILENCIO_KEY = 'silencio_v1';
   const todosLosCanales = () => [...Object.keys(CONFIG.CANALES), 'CONTROL'];
+  // v3.17.0 · una sola vez: si había una lista guardada con /silencio, quitarle BK y BKE (el usuario quiere que suenen)
+  (() => { try { if (store.get('silencio_bk_v317', false)) return; const g = store.get(SILENCIO_KEY, null); if (Array.isArray(g)) store.set(SILENCIO_KEY, g.filter((c) => c !== 'BK' && c !== 'BKE')); store.set('silencio_bk_v317', true); } catch (e) { /* nada */ } })();
   function canalesEnSilencio() { return new Set(store.get(SILENCIO_KEY, null) || CONFIG.SILENCIO || []); }
   function textoSilencio() {
     const sil = canalesEnSilencio();
