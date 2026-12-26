@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Middles → Telegram (los mismos canales que las surebets)
 // @namespace    adrian.middles.telegram
-// @version      1.0.4
+// @version      1.0.5
 // @description  Lee los middles de BetHero Sports (página «Middles») y los reparte en los mismos canales de Telegram que el script de surebets, con las mismas reglas. Salen desde −1 % de Arb (roiMin en CONFIG). Script aparte: no toca el de surebets.
 // @author       Adrian
 // @match        https://betherosports.com/es/middles*
@@ -28,7 +28,7 @@
      y recarga la pestaña (cuando la cola está vacía): al arrancar se ejecuta la versión descargada en vez de esta.
      Además Tampermonkey instala la nueva versión por su cuenta (@updateURL) en su próxima comprobación.
      Los tokens de los bots NO están en este código: se guardan en Tampermonkey (ver SECRETOS_SEMILLA). */
-  const AUTO = { url: 'https://raw.githubusercontent.com/amiralles01/bankroll/main/userscripts/middles-telegram.user.js', version: '1.0.4', clave: 'auto_codigo_v1', fallo: 'auto_fallo_v1', vista: 'auto_version_vista_v1', cadaMin: 2, global: '__sbtgAuto_middles-telegram' };
+  const AUTO = { url: 'https://raw.githubusercontent.com/amiralles01/bankroll/main/userscripts/middles-telegram.user.js', version: '1.0.5', clave: 'auto_codigo_v1', fallo: 'auto_fallo_v1', vista: 'auto_version_vista_v1', cadaMin: 2, global: '__sbtgAuto_middles-telegram' };
   const autoVersionDe = (txt) => { const m = /\/\/ @version\s+([\d.]+)/.exec(String(txt || '').slice(0, 4000)); return m ? m[1] : ''; };
   const autoMasNueva = (a, b) => {
     const x = String(a || '').split('.').map(Number), y = String(b || '').split('.').map(Number);
@@ -606,7 +606,7 @@
 
   /* ═══════════════════ A partir de aquí no hace falta tocar nada ═══════════════════ */
 
-  const VERSION = '1.0.4';
+  const VERSION = '1.0.5';
   const MODO_CODIGO = CONFIG.MODO;
   const ZONAS = {
     segura: { num: '1', emoji: '🟢', nombre: 'NIVEL 1' },
@@ -843,8 +843,9 @@
     if (dep === 'esports') return no('eSports: no se envía a ningún canal', 'esports');
     if (/\bufc\b/.test(t)) return no('UFC: no se envía a ningún canal', 'combate');
     if (dep === 'tenis') return clasificarTenis(t, ev, eventoRaw, torneoRaw, tiempo);
+    let rFut = null;
     if (dep === 'futbol' || dep === null) {
-      const r = clasificarFutbol(t, ev, eventoRaw, dep);
+      const r = rFut = clasificarFutbol(t, ev, eventoRaw, dep);
       if (r.zona || dep === 'futbol' || r.copa) return r;
     }
     if (FEM_RE.test(t) || FEM_RE.test(ev) || /\bwnba\b/.test(t)) return no('Femenino', dep);
@@ -860,6 +861,7 @@
       }
       return no('Baloncesto fuera de la NBA y la Euroliga', dep);
     }
+    if (dep === null && rFut) return rFut; // 1.0.5 · la web ya no pone ⚽
     return no('Deporte sin canal (solo fútbol, tenis, NBA y Euroliga)', dep);
   }
 
@@ -1065,7 +1067,8 @@
     const out = [];
     if (!el) return out;
     el.querySelectorAll('*').forEach((n) => {
-      if (n.children.length === 0 && n.tagName !== 'INPUT' && n.tagName !== 'svg') {
+      // 1.0.5 · BetHero pone ahora el escudo de la liga (<img>) delante del nombre: un elemento cuyos hijos son solo imágenes/iconos cuenta como hoja
+      if (n.tagName !== 'INPUT' && n.tagName !== 'svg' && n.tagName !== 'IMG' && [...n.children].every((c) => /^(IMG|SVG|BR)$/i.test(c.tagName))) {
         const t = n.textContent.replace(/\s+/g, ' ').trim();
         if (t) out.push(t);
       }
@@ -1096,6 +1099,8 @@
     const img = pata.querySelector('img[alt]');
     let casa = img ? img.getAttribute('alt').replace(/\s*logo\s*$/i, '').trim() : '';
     if (!casa && img) casa = (img.getAttribute('src') || '').split('/').pop().replace(/\.\w+$/, '');
+    // 1.0.5 · casas sin logo: un cuadradito con las iniciales («BE») y el nombre en title="betfair (ES)"
+    if (!casa) { const tt = pata.querySelector('[title]'); if (tt) casa = tt.getAttribute('title').trim(); }
     let extraCasas = 0;
     pata.querySelectorAll('span').forEach((s) => { const m = s.textContent.trim().match(/^\+(\d+)$/); if (m) extraCasas = +m[1]; });
     const cuota = parseFloat(cuotaTxt);
@@ -1137,7 +1142,7 @@
     const evento = iEv >= 0 ? hEv[iEv] : hEv[1] || '';
     const torneo = iEv > 0 ? hEv[iEv - 1] : hEv[0] || '';
     const contenedores = [];
-    for (const img of cAp.querySelectorAll('img[alt]')) {
+    for (const img of cAp.querySelectorAll('img[alt], [title]')) {
       let n = img.parentElement;
       while (n && n !== cAp) {
         const hs = hojas(n);
@@ -1147,16 +1152,17 @@
       if (n && n !== cAp && !contenedores.some((c) => c === n || c.contains(n) || n.contains(c))) contenedores.push(n);
     }
     const patas = contenedores.map((c) => {
-      const hs = hojas(c).filter((h) => h !== '@' && !/^\+ ?ev$/i.test(h) && !/^\+\d+$/.test(h));
+      const hs = hojas(c).filter((h) => h !== '@' && !/^\+ ?ev$/i.test(h) && !/^\+\d+$/.test(h) && h !== '€' && !/^\+\d+(?:[.,]\d+)?%$/.test(h));
       const nums = hs.filter((h) => /^\d+(?:[.,]\d+)?$/.test(h));
       const textos = hs.filter((h) => !/^\d+(?:[.,]\d+)?$/.test(h));
       const stakeInp = c.querySelector('input');
       const cuotaTxt = (nums.find((h) => !stakeInp || h !== stakeInp.value) || '').replace(',', '.');
       const img = c.querySelector('img[alt]');
+      const tit = !img && c.querySelector('[title]');
       let extraCasas = 0;
       hojas(c).forEach((h) => { const m = h.match(/^\+(\d+)$/); if (m) extraCasas = +m[1]; });
       const ev = hojas(c).some((h) => /^\+\s*ev$/i.test(h));
-      return { ev, mercado: textos[0] || '', seleccion: textos.slice(1).join(' '), cuota: parseFloat(cuotaTxt), cuotaTxt, casa: img ? img.getAttribute('alt').replace(/\s*logo\s*$/i, '').trim() : '', extraCasas, stake: stakeInp ? String(stakeInp.value || '') : '' };
+      return { ev, mercado: textos[0] || '', seleccion: textos.slice(1).join(' '), cuota: parseFloat(cuotaTxt), cuotaTxt, casa: img ? img.getAttribute('alt').replace(/\s*logo\s*$/i, '').trim() : tit ? tit.getAttribute('title').trim() : '', extraCasas, stake: stakeInp ? String(stakeInp.value || '') : '' };
     }).filter((p) => p.cuota > 1 && p.casa && p.mercado);
     if (!torneo || !evento || patas.length < 2) return { error: `auto: torneo=${!!torneo} evento=${!!evento} apuestas=${patas.length}` };
     const mRoi = cRoi ? cRoi.textContent.replace(',', '.').match(/(-?\d+(?:\.\d+)?)\s*%/) : null;
