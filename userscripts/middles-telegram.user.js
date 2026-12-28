@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Middles → Telegram (los mismos canales que las surebets)
 // @namespace    adrian.middles.telegram
-// @version      1.0.5
+// @version      1.0.6
 // @description  Lee los middles de BetHero Sports (página «Middles») y los reparte en los mismos canales de Telegram que el script de surebets, con las mismas reglas. Salen desde −1 % de Arb (roiMin en CONFIG). Script aparte: no toca el de surebets.
 // @author       Adrian
 // @match        https://betherosports.com/es/middles*
@@ -28,7 +28,7 @@
      y recarga la pestaña (cuando la cola está vacía): al arrancar se ejecuta la versión descargada en vez de esta.
      Además Tampermonkey instala la nueva versión por su cuenta (@updateURL) en su próxima comprobación.
      Los tokens de los bots NO están en este código: se guardan en Tampermonkey (ver SECRETOS_SEMILLA). */
-  const AUTO = { url: 'https://raw.githubusercontent.com/amiralles01/bankroll/main/userscripts/middles-telegram.user.js', version: '1.0.5', clave: 'auto_codigo_v1', fallo: 'auto_fallo_v1', vista: 'auto_version_vista_v1', cadaMin: 2, global: '__sbtgAuto_middles-telegram' };
+  const AUTO = { url: 'https://raw.githubusercontent.com/amiralles01/bankroll/main/userscripts/middles-telegram.user.js', version: '1.0.6', clave: 'auto_codigo_v1', fallo: 'auto_fallo_v1', vista: 'auto_version_vista_v1', cadaMin: 2, global: '__sbtgAuto_middles-telegram' };
   const autoVersionDe = (txt) => { const m = /\/\/ @version\s+([\d.]+)/.exec(String(txt || '').slice(0, 4000)); return m ? m[1] : ''; };
   const autoMasNueva = (a, b) => {
     const x = String(a || '').split('.').map(Number), y = String(b || '').split('.').map(Number);
@@ -85,7 +85,7 @@
   setInterval(autoComprobar, AUTO.cadaMin * 60000);
   // v3.9.1 · Aviso por Telegram en CADA actualización («actualizado de X a Y» + novedades). Se reintenta cada 30 s hasta que
   // de verdad se manda (antes se perdía si la pestaña aún no era la principal o si ya había salido otro aviso en los últimos 30 min).
-  const AUTO_NOVEDADES = 'La app ahora se llama Bankroll: el script se actualiza desde el repo nuevo (github.com/amiralles01/bankroll). No cambia nada más';
+  const AUTO_NOVEDADES = 'Tenis: los partidos que BetHero pone como «Six Kings Slam» o «Laver Cup» solo salen si los dos jugadores son tenistas ATP conocidos (antes se colaban partidos menores)';
   function autoAvisar() {
     const antes = autoGet(AUTO.vista, '');
     if (antes === AUTO.version) return;
@@ -606,7 +606,7 @@
 
   /* ═══════════════════ A partir de aquí no hace falta tocar nada ═══════════════════ */
 
-  const VERSION = '1.0.5';
+  const VERSION = '1.0.6';
   const MODO_CODIGO = CONFIG.MODO;
   const ZONAS = {
     segura: { num: '1', emoji: '🟢', nombre: 'NIVEL 1' },
@@ -937,7 +937,8 @@
     if (TENIS.ITF.test(t)) return no('Tenis ITF', d);
     if (TENIS.MENOR.test(t) && !/\batp\b/.test(t)) return no('Tenis: circuito menor (UTR / Futures / universitario…), ahí no juega ningún top 20', d);
     // Exhibiciones con top 20 (Laver Cup, Six Kings Slam) → nivel 2; el resto de exhibiciones no
-    if (TENIS.EXHIBICION_TOP.test(t) && !TENIS.FEM.test(t)) return si(2, 'Exhibición con top 20 (Laver Cup / Six Kings)', d);
+    // v3.21.0 · …pero solo si los DOS jugadores son tenistas ATP conocidos (BetHero a veces mete partidos menores bajo «Six Kings Slam»)
+    if (TENIS.EXHIBICION_TOP.test(t) && !TENIS.FEM.test(t)) return ambosATP(eventoRaw || ev) ? si(2, 'Exhibición con top 20 (Laver Cup / Six Kings)', d) : no('Exhibición (Six Kings / Laver Cup) con jugadores que no son ATP conocidos: partido menor mal etiquetado', d);
     if (TENIS.EXHIBICION.test(t)) return no('Tenis exhibición', d);
     if (TENIS.DOBLES.test(t)) return no('Tenis dobles', d);
     // ¿Masculino o femenino? 1º lo que diga el torneo; 2º los jugadores; 3º la ciudad (si allí solo hay ATP)
