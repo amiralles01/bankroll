@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Surebets → Telegram (canales: fútbol, tenis, basket y 🦫 Circustancial)
 // @namespace    adrian.surebets.telegram
-// @version      3.19.0
+// @version      3.20.0
 // @description  Lee las surebets de BetHero Sports y las reparte por Telegram en 12 canales: fútbol (F1/F2/F3, principales y secundarios), tenis (T1 principales/secundarios, T2 ATP 250), basket (NBA + Euroliga y ⭐️NBA: apuestas de jugador de las estrellas), 🦫 Circustancial (el filtro especial del día), ROI bajo, menos de 1 hora y CONTROL (todo).
 // @author       Adrian
 // @match        https://betherosports.com/es/arbitrage*
@@ -369,6 +369,7 @@
     { nivel: 3, comp: 'Copa de Países Bajos', paises: P.HOL, nombres: ['knvb beker', 'knvb cup', 'johan cruijff schaal'], soloConPais: ['cup', 'super cup', 'supercup'] },
     { nivel: 3, comp: 'LaLiga 2', paises: P.ESP, nombres: ['laliga 2', 'la liga 2', 'laliga2', 'laliga hypermotion', 'la liga hypermotion', 'segunda division'], soloConPais: ['segunda', 'segunda division', 'liga 2'] },
     { nivel: 3, comp: 'Championship', paises: P.ING, nombres: ['efl championship', 'sky bet championship'], soloConPais: ['championship'] },
+    { nivel: 3, comp: 'National League (Inglaterra)', paises: P.ING, nombres: ['vanarama national league', 'enterprise national league'], soloConPais: ['national league'] }, // v3.20.0 · 5ª inglesa (no North/South)
     { nivel: 3, comp: '2. Bundesliga', paises: P.ALE, nombres: ['2 bundesliga', 'bundesliga 2', '2nd bundesliga'] },
     { nivel: 3, comp: 'Serie B', paises: P.ITA, soloConPais: ['serie b', 'serie bkt'] },
     { nivel: 3, comp: 'Ligue 2', paises: P.FRA, nombres: ['ligue 2', 'ligue 2 bkt'] },
@@ -608,7 +609,7 @@
 
   /* ═══════════════════ A partir de aquí no hace falta tocar nada ═══════════════════ */
 
-  const VERSION = '3.19.0';
+  const VERSION = '3.20.0';
   const MODO_CODIGO = CONFIG.MODO;
   const ZONAS = {
     segura: { num: '1', emoji: '🟢', nombre: 'NIVEL 1' },
