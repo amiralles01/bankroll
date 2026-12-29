@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Surebets → Telegram (canales: fútbol, tenis, basket y 🦫 Circustancial)
 // @namespace    adrian.surebets.telegram
-// @version      3.22.0
+// @version      3.23.0
 // @description  Lee las surebets de BetHero Sports y las reparte por Telegram en 12 canales: fútbol (F1/F2/F3, principales y secundarios), tenis (T1 principales/secundarios, T2 ATP 250), basket (NBA + Euroliga y ⭐️NBA: apuestas de jugador de las estrellas), 🦫 Circustancial (el filtro especial del día), ROI bajo, menos de 1 hora y CONTROL (todo).
 // @author       Adrian
 // @match        https://betherosports.com/es/arbitrage*
@@ -28,7 +28,7 @@
      y recarga la pestaña (cuando la cola está vacía): al arrancar se ejecuta la versión descargada en vez de esta.
      Además Tampermonkey instala la nueva versión por su cuenta (@updateURL) en su próxima comprobación.
      Los tokens de los bots NO están en este código: se guardan en Tampermonkey (ver SECRETOS_SEMILLA). */
-  const AUTO = { url: 'https://raw.githubusercontent.com/amiralles01/bankroll/main/userscripts/surebets-telegram.user.js', version: '3.22.0', clave: 'auto_codigo_v1', fallo: 'auto_fallo_v1', vista: 'auto_version_vista_v1', cadaMin: 2, global: '__sbtgAuto_surebets-telegram' };
+  const AUTO = { url: 'https://raw.githubusercontent.com/amiralles01/bankroll/main/userscripts/surebets-telegram.user.js', version: '3.23.0', clave: 'auto_codigo_v1', fallo: 'auto_fallo_v1', vista: 'auto_version_vista_v1', cadaMin: 2, global: '__sbtgAuto_surebets-telegram' };
   const autoVersionDe = (txt) => { const m = /\/\/ @version\s+([\d.]+)/.exec(String(txt || '').slice(0, 4000)); return m ? m[1] : ''; };
   const autoMasNueva = (a, b) => {
     const x = String(a || '').split('.').map(Number), y = String(b || '').split('.').map(Number);
@@ -132,7 +132,7 @@
       ROI: { token: '', chatId: '-1003836138101', roiMin: 0.75 }, // 📉 ROI bajo · Importantes (0.75–1.5 %)
       H1:  { token: '', chatId: 'auto', roiMin: 0.75 }, // ⏰ Menos de 1 hora
       CIR: { token: '', chatId: 'auto', roiMin: 1.5 },  // 🦫 Circustancial (@Surebetsvalorcircustancialbot) · v3.7.0: el filtro especial del día (CIRCUNSTANCIAL)
-      H4:  { token: '', chatId: 'auto', roiMin: 0 },    // ⏰ Menos de 4 horas (@Surebetsvalor4Bbot) · roiMin 0 = las mismas que salen en su canal
+      H4:  { token: '', chatId: 'auto', roiMin: 0.75 }, // ⏰ Menos de 4 horas (@Surebetsvalor4Bbot) · v3.23.0: desde 0.75 % (como H1), aunque su canal pida más
     },
 
     // Canal de CONTROL: recibe ABSOLUTAMENTE TODO (lo enviado, con su canal, y lo no enviado, con el motivo) y las filas que no se han podido leer.
@@ -609,7 +609,7 @@
 
   /* ═══════════════════ A partir de aquí no hace falta tocar nada ═══════════════════ */
 
-  const VERSION = '3.22.0';
+  const VERSION = '3.23.0';
   const MODO_CODIGO = CONFIG.MODO;
   const ZONAS = {
     segura: { num: '1', emoji: '🟢', nombre: 'NIVEL 1' },
@@ -1909,10 +1909,11 @@
       canal = 'H1';
       nota = `⏰ Empieza en ${fmtFalta(min)} · ${r.comp.comp}` + (vaACanal ? ` · también en ${enCanal}` : r.nbaH1 ? ' · toda la NBA de menos de 1 h sale aquí (en su canal no sale)' : ` · ROI por debajo del mínimo de ${rotulo(r.canal)}`);
     } else if (min >= m1 && min < m4) {
-      if (!vaACanal) return out; // H4 = solo copia de lo que sale en algún canal
+      // v3.23.0 · como H1: lo que sale en su canal y también lo que pasa todos los filtros con ROI desde el mínimo de H4 (0.75 %)
+      if (!vaACanal && r.accion !== 'roi_bajo') return out;
       if (roiAlto(a) && CONFIG.ROI_ALTO_A.sinH4) return out; // v3.6.0 · ROI alto: a «Menos de 4 horas» no
       canal = 'H4';
-      nota = `⏰ Empieza en ${fmtFalta(min)} · ${r.comp.comp} · también en ${enCanal}`;
+      nota = `⏰ Empieza en ${fmtFalta(min)} · ${r.comp.comp}` + (vaACanal ? ` · también en ${enCanal}` : ` · ROI por debajo del mínimo de ${rotulo(r.canal)}`);
     }
     const ch = canal && CONFIG.CANALES[canal];
     if (!ch || a.roi < (ch.roiMin || 0)) return out;
@@ -3324,7 +3325,7 @@
     if (c === 'ALERTAS') return '⚠️ Chat de avisos';
     if (c === 'CONTROL') return '🔍 <b>CONTROL</b> · absolutamente todo (lo enviado y lo no enviado)';
     if (c === 'H1') return `⏰ <b>MENOS DE 1 HORA</b> · prepartido que empieza en menos de ${CONFIG.MINUTOS_H1 || 60} min (ROI desde ${(CONFIG.CANALES.H1 || {}).roiMin}%) · copia: también sale en su canal`;
-    if (c === 'H4') return `⏰ <b>MENOS DE 4 HORAS</b> · prepartido que empieza entre ${(CONFIG.MINUTOS_H1 || 60) / 60} y ${(CONFIG.MINUTOS_H4 || 240) / 60} h · copia de lo que sale en los demás canales`;
+    if (c === 'H4') return `⏰ <b>MENOS DE 4 HORAS</b> · prepartido que empieza entre ${(CONFIG.MINUTOS_H1 || 60) / 60} y ${(CONFIG.MINUTOS_H4 || 240) / 60} h (ROI desde ${(CONFIG.CANALES.H4 || {}).roiMin}%) · copia: también sale en su canal`;
     if (c === 'ROI') return `📉 <b>ROI BAJO</b> · ${(CONFIG.CANALES.ROI || {}).roiMin}–${(CONFIG.CANALES.F1P || {}).roiMin}% de partidos importantes de fútbol (nivel 1–2) y tenis (T1)`;
     return `<b>${esc(rotulo(c))}</b> · ${esc(DESCRIPCION_CANAL[c] || '')}`;
   }
