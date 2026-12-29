@@ -2255,6 +2255,24 @@ html{-webkit-text-size-adjust:100%;touch-action:manipulation}
 .cl-btn.busy svg{animation:arSpin 1.4s linear infinite}
 .ds-badge{display:inline-flex;align-items:center;gap:3px;border:none;cursor:pointer;font:700 11px/1 var(--font,inherit);padding:4px 8px;border-radius:99px;background:rgba(245,180,0,.18);color:#B98A00;white-space:nowrap}
 .ds-badge.hot{background:#E5484D;color:#fff}
+.bl-badge{display:inline-flex;align-items:center;gap:3px;border:none;cursor:pointer;font:700 11px/1 var(--font,inherit);padding:4px 8px;border-radius:99px;background:#1F1F23;color:#fff;white-space:nowrap}
+.bl-warn b{font-weight:800}
+.bl-add{display:grid;grid-template-columns:1fr 1.3fr auto;gap:8px;align-items:end}
+@media(max-width:600px){.bl-add{grid-template-columns:1fr}}
+.bl-tip{font-size:11.5px;color:var(--faint);margin-top:8px;line-height:1.4}
+.bl-list{display:flex;flex-direction:column;gap:8px}
+.bl-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--r);background:var(--surface);border:1px solid var(--border)}
+.bl-ic{flex:0 0 34px;height:34px;border-radius:50%;background:#1F1F23;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.bl-main{flex:1;min-width:0}
+.bl-name{font-weight:700;font-size:14.5px;overflow-wrap:anywhere}
+.bl-alt{font-weight:500;color:var(--faint);font-size:12px}
+.bl-why{font-size:12.5px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.bl-st{font-size:11.5px;color:var(--faint);margin-top:4px}
+.bl-st .pos{color:var(--green,#1a9e5c);font-weight:700}.bl-st .neg{color:var(--red,#E5484D);font-weight:700}
+.bl-btns{display:flex;gap:6px;flex:0 0 auto}
+.bl-btns button{border:1px solid var(--border);background:transparent;color:var(--muted);border-radius:9px;padding:7px 9px;cursor:pointer;font:600 12px/1 var(--font,inherit)}
+.bl-empty{padding:26px 16px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--border);border-radius:var(--r)}
+.tg-bl{display:inline-block;margin-left:6px;font:700 10.5px/1 var(--font,inherit);padding:3px 7px;border-radius:99px;background:#1F1F23;color:#fff;vertical-align:middle}
 .ds-warn{grid-column:1/-1;margin-top:8px;font-size:12.5px;line-height:1.4;padding:8px 10px;border-radius:10px;background:rgba(229,72,77,.12);color:var(--text);border:1px solid rgba(229,72,77,.35)}
 .ds-more{border:none;background:none;color:var(--accent,#5B8DEF);font:inherit;font-weight:700;cursor:pointer;padding:0;text-decoration:underline}
 .ds-body{overflow:auto}
@@ -3271,6 +3289,10 @@ body.np .ni[data-page="profit"],body.np .tab[data-tab="profit"],body.np .today-s
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.24H4a1 1 0 0 0-1 1v5.59a2 2 0 0 0 .59 1.41l9.58 9.58a2 2 0 0 0 2.82 0l4.59-4.59a2 2 0 0 0 .01-2.82z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
       Categories
     </div>
+    <div class="ni ni-sub" data-page="blacklist" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+      Blacklist
+    </div>
     <div class="nav-group">Money</div>
     <div class="ni" data-page="profit">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
@@ -3343,7 +3365,7 @@ body.np .ni[data-page="profit"],body.np .tab[data-tab="profit"],body.np .today-s
             <div id="nf-pick-w"><label class="fl">Market / line <span style="font-weight:400;color:var(--faint)">(optional)</span></label><input type="text" id="nf-pick" placeholder="E.g. Mbappé 1.5+ shots · Corners O9.5" autocomplete="off"></div>
             <div class="two-col">
               <div><label class="fl">Bookmaker</label><select id="nf-house"><option value="">Choose bookmaker…</option></select></div>
-              <div id="nf-cat-w"><label class="fl">Category (optional)</label><select id="nf-category"><option value="">No category</option></select><div class="cat2-w"><button type="button" class="cat2-add" data-cat2add="nf-category">+ Second category</button><select id="nf-category2" class="cat2-sel" data-cat2sel="nf-category" hidden><option value="">No second category</option></select></div></div><div class="ds-warn" id="nf-ds" hidden></div>
+              <div id="nf-cat-w"><label class="fl">Category (optional)</label><select id="nf-category"><option value="">No category</option></select><div class="cat2-w"><button type="button" class="cat2-add" data-cat2add="nf-category">+ Second category</button><select id="nf-category2" class="cat2-sel" data-cat2sel="nf-category" hidden><option value="">No second category</option></select></div></div><div class="ds-warn" id="nf-ds" hidden></div><div class="ds-warn bl-warn" id="nf-bl" hidden></div>
             </div>
             <label class="cb-sw fun-sw" id="nf-fun-sw"><input type="checkbox" id="nf-fun"><span class="cb-sw-k"></span><span class="cb-sw-t"><b>Funbet</b><small>a bet you place just because — kept apart from your opportunity bets</small></span></label>
             <label class="cb-sw boost-sw" id="nf-boost-sw"><input type="checkbox" id="nf-boost"><span class="cb-sw-k"></span><span class="cb-sw-t"><b>Supercuota</b><small>boosted odds from a promo: its profit counts apart, so your normal bets show their real profitability</small></span></label>
@@ -3397,7 +3419,7 @@ body.np .ni[data-page="profit"],body.np .tab[data-tab="profit"],body.np .today-s
               <div class="q-mk"><label class="fl">Market / line</label><input type="text" id="q-market" placeholder="Optional · Vinicius 1.5+ shots" autocomplete="off"></div>
               <div><label class="fl">Date</label><input type="date" id="q-date"></div>
               <div><label class="fl">Ends ~</label><select id="q-hour" class="hour-sel"><option value="">--</option><option value="00:00">00h</option><option value="01:00">01h</option><option value="02:00">02h</option><option value="03:00">03h</option><option value="04:00">04h</option><option value="05:00">05h</option><option value="06:00">06h</option><option value="07:00">07h</option><option value="08:00">08h</option><option value="09:00">09h</option><option value="10:00">10h</option><option value="11:00">11h</option><option value="12:00">12h</option><option value="13:00">13h</option><option value="14:00">14h</option><option value="15:00">15h</option><option value="16:00">16h</option><option value="17:00">17h</option><option value="18:00">18h</option><option value="19:00">19h</option><option value="20:00">20h</option><option value="21:00">21h</option><option value="22:00">22h</option><option value="23:00">23h</option></select></div>
-              <div id="q-cat-w"><label class="fl">Category</label><select id="q-cat"><option value="">No category</option></select><div class="cat2-w"><button type="button" class="cat2-add" data-cat2add="q-cat">+ Second category</button><select id="q-cat2" class="cat2-sel" data-cat2sel="q-cat" hidden><option value="">No second category</option></select></div></div><div class="ds-warn" id="q-ds" hidden></div>
+              <div id="q-cat-w"><label class="fl">Category</label><select id="q-cat"><option value="">No category</option></select><div class="cat2-w"><button type="button" class="cat2-add" data-cat2add="q-cat">+ Second category</button><select id="q-cat2" class="cat2-sel" data-cat2sel="q-cat" hidden><option value="">No second category</option></select></div></div><div class="ds-warn" id="q-ds" hidden></div><div class="ds-warn bl-warn" id="q-bl" hidden></div>
               <div class="mpick" id="q-mpick"></div>
             </div>
 
@@ -3597,6 +3619,22 @@ body.np .ni[data-page="profit"],body.np .tab[data-tab="profit"],body.np .today-s
           <div class="nlist" id="notasList"></div>
         </div>
       </div>
+    </div>
+
+    <!-- ═══ BLACKLIST PAGE ═══ -->
+    <div id="page-blacklist" class="fw" style="display:none">
+      <div class="card">
+        <div class="ch"><span class="ct" id="blFormTitle">Add a team</span><span style="font-size:11.5px;color:var(--faint)">Teams you don't want to bet on</span></div>
+        <div class="cb">
+          <div class="bl-add">
+            <div><label class="fl">Team</label><input type="text" id="bl-name" list="bl-teams" placeholder="E.g. Real Betis" autocomplete="off"><datalist id="bl-teams"></datalist></div>
+            <div><label class="fl">Why (optional)</label><input type="text" id="bl-why" placeholder="E.g. their stats never match Opta" autocomplete="off"></div>
+            <div style="display:flex;gap:8px"><button class="btn-reg" id="bl-save" style="width:auto;padding:10px 18px;margin:0">Add</button><button class="btn-s" id="bl-cancel" style="display:none">Cancel</button></div>
+          </div>
+          <div class="bl-tip">When a bet on one of these teams reaches New bet, Telegram or Pending, you'll see <span class="bl-badge" style="cursor:default">⛔ Blacklist</span>. Other spellings go after a slash: <b>Atlético Madrid / Atl. Madrid</b></div>
+        </div>
+      </div>
+      <div class="bl-list" id="blList"></div>
     </div>
 
     <!-- ═══ CATEGORIAS PAGE ═══ -->
@@ -4049,7 +4087,7 @@ function save(){saveVer++;return window.__fsSave ? window.__fsSave() : Promise.r
 
 let D = {bets:[],normals:[],casas:[],notes:[],notesFolders:[],categories:[],hidden:{},bkProfiles:[],poker:[],presets:[]};
 function ensureShape(){
-  ['bets','normals','casas','notes','notesFolders','categories','bkProfiles','poker','presets','tgInbox','ptCats'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[];});
+  ['bets','normals','casas','notes','notesFolders','categories','bkProfiles','poker','presets','tgInbox','ptCats','blacklist'].forEach(k=>{if(!Array.isArray(D[k]))D[k]=[];});
   if(!D.hidden||typeof D.hidden!=='object')D.hidden={};
   if(!D.teamAlias||typeof D.teamAlias!=='object'||Array.isArray(D.teamAlias))D.teamAlias={};
 }
@@ -4092,7 +4130,7 @@ const byIdDesc=(a,b)=>(+b.id||0)-(+a.id||0);
 // cheap "untouched since" test); fd = the same for every other field, taken whole. loc and docs =
 // which document holds each bet, parts = archive part → h, rev = the main document's revision,
 // seen = device → the newest {s, t} of its saves this device has seen in data.sync.
-const SYNC_LISTS={casas:'id',notes:'id',notesFolders:'id',categories:'id',bkProfiles:'id',presets:'id',tgInbox:'uid',software:'id',promoRules:'id'};
+const SYNC_LISTS={casas:'id',notes:'id',notesFolders:'id',categories:'id',bkProfiles:'id',presets:'id',tgInbox:'uid',software:'id',promoRules:'id',blacklist:'id'};
 const SYNC_INTERNAL=new Set(['bets','normals','arc','rev','sync']);
 const SYNC_COLLS=['bets','normals'];
 function syncBase(){
@@ -5883,7 +5921,7 @@ function fitToBalance(onlyLim){onlyLim=onlyLim===true;
   toast(ok?`Stakes fitted to your ${onlyLim?'limits':'balance'+(outcomes.some(o=>limMax(casaFor(o.house)))?' and limits':'')} · total ${fmt(calculate()?.actualTotal||totalInv)} €`:"Couldn't fit the stakes — check the balances");
 }
 
-function render(){autoPreset();renderOutcomes();renderResult();renderPsQuick();renderPsBanner();}
+function render(){autoPreset();renderOutcomes();renderResult();renderPsQuick();renderPsBanner();blQWarn();}
 // ── The totals you use most, as one-tap chips under Total (from your last 300 surebets)
 let _stkTop=null;
 function topTotals(){
@@ -7960,7 +7998,7 @@ function pendBoardMatch(group,tw,withDate){
     <header class="pb-head">
       <span class="pb-time${ended?' done':''}" title="${ended?'Should have ended — ready to settle':st&&st.real?'Kick-off (ESPN)':'Estimated kick-off'}">${ended?PEND_IC.check:''}${[d,t].filter(Boolean).join(' ')||'—'}</span>
       <b class="pb-ev" title="${esc(first.event||'')}">${esc(first.event||'(No event)')}</b>
-      <span class="pb-live" data-lv="${lk}" data-lvp="score"${mxk?` data-mx="${mxk}"`:''}>${lvScoreHtml(lk)}</span>${dsBadge(group)}
+      <span class="pb-live" data-lv="${lk}" data-lvp="score"${mxk?` data-mx="${mxk}"`:''}>${lvScoreHtml(lk)}</span>${dsBadge(group)}${blBadge(group.map(x=>x.item))}
       <span class="pb-hsp"></span>
       ${group.length>1?`<span class="pb-n">${group.length} bets</span>`:''}
       ${mxk?`<button type="button" class="pb-hb" data-mx="${mxk}" title="Score, stats, goals and cards of this match">${MX_IC}<span>Match</span></button>`:''}
@@ -8298,7 +8336,7 @@ function renderPendientesInner(){
       return`<div class="pend-item sb${lvIsLive(b)?' lv-on':''}${b.pendMark!=null?' marked':''}${pendTw.has(b.id)?' twin':''}${pr?' promo':''}"${pr?` style="--hl:${pr.color}"`:''}>
         <div class="pend-top">
           <div>
-            <div class="pend-ev">${sbTagHtml(b,pendTw)}${esc(b.event)} <span class="type-badge-kind">${b.mid?'Middle':'Surebet'}</span>${promoTag(pr)}${dsBadge([{kind:'sb',item:b}])}${lvSlot('sb',b)}${mxBtn('sb',b)}${lkChip('sb',b)}${arLine(b)}</div>${sbSubHtml(b,pendTw)}
+            <div class="pend-ev">${sbTagHtml(b,pendTw)}${esc(b.event)} <span class="type-badge-kind">${b.mid?'Middle':'Surebet'}</span>${promoTag(pr)}${dsBadge([{kind:'sb',item:b}])}${blBadge([b])}${lvSlot('sb',b)}${mxBtn('sb',b)}${lkChip('sb',b)}${arLine(b)}</div>${sbSubHtml(b,pendTw)}
             <div class="pend-meta">${pendHouseChip([...new Set((b.legs||[]).map(l=>l.house))])}<span>${fmtWhen(b.date,b.time)}${b.resolveDate?' → '+fmtDate(b.resolveDate):''}</span>${b.totalStake?`<span>Staked: ${fmt(b.totalStake)} €</span>`:''}</div>
             ${pendOpen.has('sb:'+b.id)?pendNoteEdit('sb',b):pendNoteLine('sb',b)}${flagTag('sb',b)}
           </div>
@@ -8315,7 +8353,7 @@ function renderPendientesInner(){
     const loss=n.potentialLoss!=null?n.potentialLoss:(n.type==='Freebet'?0:-(n.stake||0));
     return`<div class="pend-item${lvIsLive(n)?' lv-on':''}${n.pendMark!=null?' marked':''}${pr?' promo':''}"${pr?` style="--hl:${pr.color}"`:''}>
       <div class="pend-left">
-        <div class="pend-ev">${esc(n.event)} ${nmPill(n)}${promoTag(pr)}${dsBadge([{kind:'nm',item:n}])}${lvSlot('nm',n)}${mxBtn('nm',n)}${lkChip('nm',n)}${arLine(n)}</div>${n.pick?`<div class="sb-sub">${mktChip(n.pick)}</div>`:''}${selsCheck(n,'sb-sub')}
+        <div class="pend-ev">${esc(n.event)} ${nmPill(n)}${promoTag(pr)}${dsBadge([{kind:'nm',item:n}])}${blBadge([n])}${lvSlot('nm',n)}${mxBtn('nm',n)}${lkChip('nm',n)}${arLine(n)}</div>${n.pick?`<div class="sb-sub">${mktChip(n.pick)}</div>`:''}${selsCheck(n,'sb-sub')}
         <div class="pend-meta">${pendHouseChip([n.house])}<span>${fmtWhen(n.date,n.time)}${n.resolveDate?' → '+fmtDate(n.resolveDate):''}</span><span class="pc-nmh${pr?' promo':''}">Odds <mark>${nmOddHtml(n)}</mark></span><span>Staked: ${fmt(n.stake||0)} €</span></div>
         ${pendOpen.has('nm:'+n.id)?pendNoteEdit('nm',n):pendNoteLine('nm',n)}${flagTag('nm',n)}
       </div>
@@ -11829,6 +11867,121 @@ document.addEventListener('click',e=>{
 },true);
 
 // ══════════════════════════════════════════
+//  BLACKLIST — teams you don't want to bet on. D.blacklist [{id, name, why, at}]; name may hold other
+//  spellings after a slash ("Atlético Madrid / Atl. Madrid"). A bet whose match has one of them shows
+//  ⛔ Blacklist in New bet, the Telegram list and Pending. Bets → Blacklist manages the list.
+// ══════════════════════════════════════════
+// a team name → its words (lower case, no accents, Spanish names in English, "FC"/"CF"… left out) and its tag (B, women, U21…)
+function blSide(txt){
+  const ws=teamEn(matchName(txt)).split(' ').filter(Boolean).map(w=>w in MS_ALIAS?MS_ALIAS[w]:w).filter(Boolean);
+  return {ws:ws.filter(w=>!MS_TAG.test(w)),tag:ws.filter(w=>MS_TAG.test(w)).sort().join(' ')};
+}
+function blNames(e){return String(e.name||'').split('/').map(x=>x.trim()).filter(Boolean);}
+// same word, or one starts with the other (≥4 letters): "atletico" / "atleti", "betis" / "betis"
+function blWordIn(w,ws){return ws.some(x=>x===w||(w.length>=4&&x.length>=4&&(x.startsWith(w)||w.startsWith(x))));}
+// every word of the blacklisted name is in that side of the match, and both are the first team (or both the B / women side)
+function blSideHit(e,side){
+  return blNames(e).some(n=>{const b=blSide(n);return b.ws.length&&b.tag===side.tag&&b.ws.every(w=>blWordIn(w,side.ws));});
+}
+function blEvSides(ev){
+  const nm=matchName(ev);if(!nm)return [];
+  return teamEn(nm).replace(/\bathletic club\b/g,'athletic bilbao').split(' vs ').map(p=>blSide(p));
+}
+// the blacklisted teams in these events (a combi's selections bring their own)
+function blHits(evs){
+  const L=D.blacklist||[];if(!L.length)return [];
+  const out=[];
+  evs.forEach(ev=>{if(!ev)return;blEvSides(ev).forEach(sd=>L.forEach(e=>{if(!out.includes(e)&&blSideHit(e,sd))out.push(e);}));});
+  return out;
+}
+function blItemEvs(it){return [it.event,...(it.selections||[]).map(x=>x.ev)].filter(Boolean);}
+function blTitle(hits){return hits.map(e=>blNames(e)[0]+(e.why?' — '+e.why:'')).join(' · ');}
+function blBadge(items){
+  if(!(D.blacklist||[]).length)return '';
+  const hits=blHits(items.flatMap(blItemEvs));if(!hits.length)return '';
+  return `<button type="button" class="bl-badge" data-blopen title="On your blacklist: ${esc(blTitle(hits))}">⛔ ${esc(hits.length===1?blNames(hits[0])[0]:'Blacklist')}</button>`;
+}
+function blTgTag(ev){const h=blHits([ev]);return h.length?`<span class="tg-bl" title="On your blacklist: ${esc(blTitle(h))}">⛔ Blacklist</span>`:'';}
+// New bet: one line under the category while the match has a blacklisted team
+function blFormWarn(id,evs){
+  const el=document.getElementById(id);if(!el)return;
+  const h=blHits(evs||[]);
+  if(!h.length){el.hidden=true;el.innerHTML='';return;}
+  el.innerHTML=`⛔ <b>${h.map(e=>esc(blNames(e)[0])).join(', ')}</b> ${h.length>1?'are':'is'} on your blacklist${h.length===1&&h[0].why?': '+esc(h[0].why):''}. <button type="button" class="ds-more" data-blopen>See list</button>`;el.hidden=false;
+}
+function blNfWarn(){
+  const evs=[document.getElementById('nf-event')?.value||''];
+  try{if(typeof nfSels!=='undefined'&&nfCombi)nfSels.forEach(x=>evs.push(x.ev||''));}catch(e){}
+  blFormWarn('nf-bl',evs);
+}
+function blQWarn(){blFormWarn('q-bl',[document.getElementById('q-event')?.value||'']);}
+function blRefreshAll(){
+  blQWarn();blNfWarn();
+  try{renderTgCard();}catch(e){}
+  if(curPage==='pendientes')try{renderPendientes();}catch(e){}
+}
+document.getElementById('q-event').addEventListener('input',e=>blFormWarn('q-bl',[e.target.value]));
+document.getElementById('nf-event').addEventListener('input',blNfWarn);
+document.getElementById('nf-sels').addEventListener('input',()=>setTimeout(blNfWarn));
+// your history with each team: settled bets and their profit, and the ones still pending
+function blStats(e){
+  let n=0,p=0,pend=0;
+  const one=(it,pr)=>{if(!blHits(blItemEvs(it)).includes(e))return;if(it.status==='pending'){pend++;return;}if(it.status==='won'||it.status==='lost'||it.status==='void'||it.status==='anulada'){n++;p+=pr;}};
+  const L=D.blacklist;D.blacklist=[e];
+  try{visibleBets().forEach(b=>one(b,betProfit(b)));visibleNormals().forEach(x=>one(x,x.profit||0));}finally{D.blacklist=L;}
+  return {n,p,pend};
+}
+// the teams you've bet on, for the name box's suggestions
+function blTeamList(){
+  const seen=new Map();
+  [...(D.bets||[]),...(D.normals||[])].slice(-3000).forEach(it=>String(it.event||'').split(AR_VS).forEach(s=>{s=evClean(s).trim();if(s.length<3||s.length>40)return;const k=matchName(s);if(!seen.has(k))seen.set(k,s);}));
+  return [...seen.values()].sort((a,b)=>a.localeCompare(b));
+}
+let blEditId=null;
+function renderBlacklist(){
+  const list=document.getElementById('blList');if(!list)return;
+  const dl=document.getElementById('bl-teams');if(dl&&dl.dataset.sig!==String(saveVer)){dl.innerHTML=blTeamList().map(t=>`<option value="${esc(t)}">`).join('');dl.dataset.sig=saveVer;}
+  const L=D.blacklist||[];
+  document.getElementById('blFormTitle').textContent=blEditId!=null?'Edit team':'Add a team';
+  document.getElementById('bl-save').textContent=blEditId!=null?'Save':'Add';
+  document.getElementById('bl-cancel').style.display=blEditId==null?'none':'';
+  if(!L.length){list.innerHTML=`<div class="bl-empty">No teams yet. Add the ones you don't want to bet on and the app will warn you when one comes up.</div>`;return;}
+  list.innerHTML=L.slice().sort((a,b)=>(b.at||0)-(a.at||0)).map(e=>{
+    const ns=blNames(e),st=blStats(e);
+    const stTxt=st.n||st.pend?[st.n?`${st.n} bet${st.n>1?'s':''} settled · <span class="${st.p>0?'pos':st.p<0?'neg':''}">${st.p>0?'+':''}${fmt(st.p)} €</span>`:'',st.pend?`${st.pend} pending`:''].filter(Boolean).join(' · '):'No bets on this team yet';
+    return `<div class="bl-row"><div class="bl-ic">⛔</div><div class="bl-main"><div class="bl-name">${esc(ns[0]||'')}${ns.length>1?` <span class="bl-alt">also ${esc(ns.slice(1).join(', '))}</span>`:''}</div>${e.why?`<div class="bl-why">${esc(e.why)}</div>`:''}<div class="bl-st pv">${stTxt}</div></div>
+      <div class="bl-btns"><button type="button" data-bledit="${e.id}">Edit</button><button type="button" data-bldel="${e.id}" title="Remove from the blacklist">Remove</button></div></div>`;
+  }).join('');
+}
+function blSave(){
+  const ni=document.getElementById('bl-name'),wi=document.getElementById('bl-why');
+  const name=ni.value.trim().replace(/\s*\/\s*/g,' / ').replace(/^\/|\/$/g,'').trim(),why=wi.value.trim();
+  if(!name||!blNames({name}).some(n=>blSide(n).ws.length)){ni.focus();toast('Type the team’s name');return;}
+  if(!Array.isArray(D.blacklist))D.blacklist=[];
+  if(blEditId!=null){const e=D.blacklist.find(x=>x.id===blEditId);if(e){e.name=name;e.why=why;}blEditId=null;}
+  else{
+    const same=D.blacklist.find(x=>blNames(x).some(a=>blNames({name}).some(b=>matchName(teamEn(matchName(a)))===matchName(teamEn(matchName(b))))));
+    if(same){toast(`${blNames(same)[0]} is already on your blacklist`);return;}
+    const id=Date.now();D.blacklist.push({id,name,why,at:id});
+    toast(`${blNames({name})[0]} added to your blacklist`,'Undo',()=>{D.blacklist=(D.blacklist||[]).filter(x=>x.id!==id);save();renderBlacklist();blRefreshAll();});
+  }
+  ni.value='';wi.value='';save();renderBlacklist();blRefreshAll();
+}
+document.getElementById('bl-save').addEventListener('click',blSave);
+['bl-name','bl-why'].forEach(id=>document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();blSave();}}));
+document.getElementById('bl-cancel').addEventListener('click',()=>{blEditId=null;document.getElementById('bl-name').value='';document.getElementById('bl-why').value='';renderBlacklist();});
+document.getElementById('blList').addEventListener('click',ev=>{
+  const ed=ev.target.closest('[data-bledit]'),rm=ev.target.closest('[data-bldel]');
+  if(ed){const e=(D.blacklist||[]).find(x=>x.id===+ed.dataset.bledit);if(!e)return;blEditId=e.id;
+    document.getElementById('bl-name').value=e.name||'';document.getElementById('bl-why').value=e.why||'';renderBlacklist();
+    const ni=document.getElementById('bl-name');ni.focus();ni.scrollIntoView({behavior:'smooth',block:'center'});return;}
+  if(rm){const id=+rm.dataset.bldel,i=(D.blacklist||[]).findIndex(x=>x.id===id);if(i<0)return;const [old]=D.blacklist.splice(i,1);
+    if(blEditId===id)blEditId=null;save();renderBlacklist();blRefreshAll();
+    toast(`${blNames(old)[0]} removed from your blacklist`,'Undo',()=>{if(!Array.isArray(D.blacklist))D.blacklist=[];if(D.blacklist.some(x=>x.id===id))return;D.blacklist.splice(Math.min(i,D.blacklist.length),0,old);save();renderBlacklist();blRefreshAll();});}
+});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-blopen]');if(!b)return;e.preventDefault();e.stopPropagation();navTo('blacklist');document.getElementById('pgBody').scrollTop=0;},true);
+
+// ══════════════════════════════════════════
 //  CLAIMS — stats bets (shots, shots on target, fouls, corners, cards…) the data sources disagree on.
 //  Bookmakers settle these with different providers: Bet365 with Opta (what ESPN shows), Winamax with UEFA's
 //  official stats in UEFA competitions. When one source says the leg lost and another says it won (or was a
@@ -12637,6 +12790,7 @@ let qComp=null; // {ev, comp} — kept with the bet only while the event is stil
 function qAutoCat(p){
   qComp=p.comp?{ev:(p.ev||'').trim(),comp:p.comp}:null;
   dsFormWarn('q-ds',p.comp,p.ev,(p.legs||[]).map(l=>l.result||''),p.market,(p.legs||[]).map(l=>l.house));
+  blFormWarn('q-bl',[p.ev]);
   document.getElementById('q-cat').dataset.manual='';
   if(newBetCat!=null)return; // you came from a category's "Add bet"
   if(!p.comp){qGuessCat(p);return;}
@@ -12755,7 +12909,7 @@ function renderTgCard(){
       const pr=ok&&!p.single?findPreset(p.legs.map(l=>l.odd)):null;
       return `<div class="tg-it${ok?'':' bad'}${dup?' dup':''}">
         <div class="tg-main">
-          <div class="tg-ev">${p.mid&&ok?MID_PILL:''}${esc(p.ev||'(no event)')}${ok?`<span class="tg-roi ${roi>=0?'pos':'neg'}" title="${p.mid?'If only one leg wins':''}">${p.single?'EV ':''}${roi>=0?'+':''}${fmt(roi)}%</span>`:''}${p.mid&&ok?`<span class="tg-mid" title="If both legs win">both ${(2/sum-1)*100>=0?'+':''}${fmt((2/sum-1)*100,0)}%</span>`:''}${p.single&&ok?`<span class="tg-evb" title="Value bet: one single bet — Use loads it as ${esc(evTargetLabel())}">${esc(evTargetLabel())}</span>`:''}${dup?`<span class="tg-dup" title="Same match, market, bookmakers and odds as a pending bet">Already registered${addedAt(dup)?' '+addedAt(dup):''}</span>`:''}</div>
+          <div class="tg-ev">${p.mid&&ok?MID_PILL:''}${esc(p.ev||'(no event)')}${blTgTag(p.ev)}${ok?`<span class="tg-roi ${roi>=0?'pos':'neg'}" title="${p.mid?'If only one leg wins':''}">${p.single?'EV ':''}${roi>=0?'+':''}${fmt(roi)}%</span>`:''}${p.mid&&ok?`<span class="tg-mid" title="If both legs win">both ${(2/sum-1)*100>=0?'+':''}${fmt((2/sum-1)*100,0)}%</span>`:''}${p.single&&ok?`<span class="tg-evb" title="Value bet: one single bet — Use loads it as ${esc(evTargetLabel())}">${esc(evTargetLabel())}</span>`:''}${dup?`<span class="tg-dup" title="Same match, market, bookmakers and odds as a pending bet">Already registered${addedAt(dup)?' '+addedAt(dup):''}</span>`:''}</div>
           <div class="tg-mk">${[p.market?esc(p.market):'',p.time?'ends ~'+parseInt(p.time,10)+'h':'',it.at?`<span class="tg-age${Date.now()-it.at>15*60000?' old':''}" data-tgage="${+it.at}">${tgAge(it.at)}</span>`:''].filter(Boolean).join(' · ')}</div>
           <div class="tg-legs">${ok?p.legs.map(l=>`<span class="tg-leg">${esc(l.house)} <b>${fmt(l.odd)}</b></span>`).join('')+(pr?`<span class="tg-pre" title="Your saved stakes will be used">⚡ ${pr.legs.map(l=>fmt(l.stake,l.stake%1?2:0)).join('/')} €</span>`:''):`<span class="tg-raw">Bookmakers not recognised · ${esc(it.text.slice(0,70))}…</span>`}</div>
         </div>
@@ -12834,6 +12988,7 @@ function loadEvNormal(p,type){
   document.getElementById('nf-stake').value='';nfCredKey='';nfCredAuto=null;
   nfTg={ev:p.ev,comp:p.comp||'',pick:p.pick||'',evPct:p.evPct,fair:p.fair};
   dsFormWarn('nf-ds',p.comp,p.ev,[p.pick||''],'',[l.house]);
+  blNfWarn();
   const nc=document.getElementById('nf-category');nc.dataset.manual='';
   if(newBetCat==null){if(p.comp){const id=autoCategory(p.comp,p.pick);fillCategorySelect(nc,id);document.getElementById('nf-cat-w').classList.toggle('auto',id!=null);}else nfGuessCat();}
   renderNfResult();
@@ -13418,7 +13573,7 @@ function renderNfLim(){
   el.style.display='';
   el.innerHTML=`${LIM_SVG.replace('<svg','<svg style="width:14px;height:14px;flex:none"')}<span>${over?`<b>Over the limit:</b> ${esc(c.name)} lets you bet up to <b>${fmt(m)} €</b>`:`${esc(c.name)} is limited${m?` · max <b>${fmt(m)} €</b>`:''}`}${l.note?' · '+esc(l.note):''}</span>`;
 }
-function renderNfResult(){
+function renderNfResult(){blNfWarn();
   if(sbMode())return;
   renderNfCred();renderNfLim();
   const rawOdd=parseFloat(document.getElementById('nf-odd').value)||0;
@@ -13746,13 +13901,14 @@ const pgMeta={
   casas:{title:'Bookmakers',sub:'Registered bookmakers and the money in each one'},
   notas:{title:'Notes',sub:'Your notes organized into folders'},
   categorias:{title:'Categories',sub:'Organize your bets into your own categories'},
+  blacklist:{title:'Blacklist',sub:'Teams you don\'t want to bet on'},
   perfil:{title:'Profile',sub:'Your personal stats and performance'},
   calculadoras:{title:'Calculators',sub:'Freebets, exchange lay, hedge, Kelly, margins and your saved stakes'},
   presets:{title:'Saved stakes',sub:'The stakes you always use for some odds — filled in by themselves in New bet. Tap Edit to change one.'},
 };
 // pages that live inside another one, reached with the tabs at the top of it
 const PAGE_GROUPS={
-  bets:[['bets','All bets'],['categorias','Categories']],
+  bets:[['bets','All bets'],['categorias','Categories'],['blacklist','Blacklist']],
   profit:[['profit:overview','Overview'],['perfil','Stats'],['profit:money','Money & costs']],
   calculadoras:[['calculadoras','Calculators'],['presets','Saved stakes']]};
 const GROUP_OF={};Object.entries(PAGE_GROUPS).forEach(([g,l])=>l.forEach(([k])=>{GROUP_OF[k.split(':')[0]]=g;}));
@@ -13786,10 +13942,10 @@ function mergeProfitPages(){
   ['profitMesVal','statGanadoSB','statGanadoFB'].forEach(id=>{const e=document.getElementById(id);const box=e&&e.closest('.profit-mes-box,.statbox');if(box)box.hidden=true;});
   const s3=[...pf.querySelectorAll('.stats3')];if(s3.length>1){s3.slice(1).forEach(x=>{[...x.children].forEach(c=>s3[0].appendChild(c));x.remove();});s3[0].classList.add('stats4');}
 }
-const ALL_PAGES=['calc','bets','profit','pendientes','casas','notas','categorias','perfil','calculadoras','presets'];
+const ALL_PAGES=['calc','bets','profit','pendientes','casas','notas','categorias','blacklist','perfil','calculadoras','presets'];
 // ── background court: football grass, clay, hard court, tennis grass or basketball; 'auto' = each section its own ──
 const COURTS=[['auto','Auto'],['football','Football'],['clay','Clay'],['hard','Hard court'],['grass','Grass'],['basket','Basketball']];
-const COURT_OF={pendientes:'football',bets:'clay',calc:'hard',profit:'basket',perfil:'basket',casas:'grass',calculadoras:'hard',presets:'hard',notas:'clay',categorias:'clay'};
+const COURT_OF={pendientes:'football',bets:'clay',calc:'hard',profit:'basket',perfil:'basket',casas:'grass',calculadoras:'hard',presets:'hard',notas:'clay',categorias:'clay',blacklist:'clay'};
 let courtPick=(()=>{try{return localStorage.getItem('sb_court')||'auto';}catch(e){return 'auto';}})();
 function applyCourt(){
   const m=document.querySelector('.main');if(!m)return;
@@ -13828,6 +13984,7 @@ function navTo(page){
     else if(page==='casas')renderCasas();
     else if(page==='notas')renderNotas();
     else if(page==='categorias')renderCategorias();
+    else if(page==='blacklist')renderBlacklist();
     else if(page==='perfil'){renderPerfil();renderBkStats();}
     else if(page==='presets')renderPresets();
     else if(page==='calculadoras')renderCalcTab(document.querySelector('.calc-tab.active')?.dataset.calc||'kelly');
