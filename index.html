@@ -11272,7 +11272,7 @@ function arMatches(sport,events,feed,day){
       comps.forEach((c,i)=>{const o=comps[1-i];c.sets=c.ls.filter((x,k)=>arSetDone(x,o.ls[k])&&x>o.ls[k]).length;c.score=c.sets;});
     }
     const per=+st.period||0,odd=[ty.name,ty.description,ty.detail,ty.shortDetail].join(' ');
-    out.push({sport,feed,day,id:cp.id||ev.id,date:Date.parse(cp.date||ev.date||''),comps,cp,ev,
+    out.push({sport,feed,day,id:cp.id||ev.id,date:Date.parse(cp.date||ev.date||''),comps,cp,ev,per,
       done:ty.completed===true||ty.state==='post',live:ty.state==='in',
       // what ESPN shows on the clock: "73'", "HT", "45'+2'", "Q3 5:21"… (tennis has none)
       clock:String(ty.shortDetail||st.displayClock||'').trim(),
@@ -11340,6 +11340,7 @@ const AR_SET_N={primer:1,first:1,segundo:2,second:2,tercer:3,third:3,cuarto:4,fo
 function arLegSpec(b,l){
   // "Total de Tiros a puerta · Más de 10.5": a middle dot (or a bar) splits market and selection like a dash
   const parts=[b.market,l.result].filter(Boolean).join(' - ').split(/\s+[-–—·•|]\s+/);
+  const nb=arNbaSpec(parts);if(nb!==undefined)return nb;
   const st=arStatSpec(parts);if(st!==undefined)return st;
   const sel=arNorm(parts.pop()),mk0=arNorm(parts.join(' '));
   const sm=mk0.match(AR_SET);
@@ -11390,6 +11391,101 @@ function arStatSpec(parts){
   if(player&&!name)return null;
   return {kind:'stat',stat:hit[0],who:name||null,player,over:/^(mas|over|o)$/.test(t[2].replace(' de','')),line,mk,sel};
 }
+// NBA player props: "Puntos de Jugador - LeBron James · Más de 25.5", "Rebotes + Asistencias de Jugador - LaMelo Ball",
+// "1er Cuarto - Puntos de Jugador - Kel'el Ware", "Robos de Jugador - Ja Morant" → {kind:'nba', stats:['reb','ast'], who, per:[periods], over, line};
+// undefined = not a basketball player market; null = one it doesn't read (double-doubles, first to score, handicaps…)
+const NBA_ST=[['pts',/\bpuntos\b|\bpoints?\b|\bpts\b/],['reb',/\brebotes?\b|\brebounds?\b|\breb\b/],['ast',/\basistencias?\b|\bassists?\b|\bast\b/],
+  ['stl',/\brobos?\b|\bsteals?\b|\bstl\b/],['blk',/\btapones?\b|\bbloqueos?\b|\bblocks?\b|\bblk\b/],['tpm',/\btriples?\b|three.?pointers?|\bthrees\b|\b3 ?pt\b|tiros de 3/],['tov',/\bperdidas?\b|\bturnovers?\b/]];
+const NBA_NAME={pts:'points',reb:'rebounds',ast:'assists',stl:'steals',blk:'blocks',tpm:'3-pointers',tov:'turnovers'};
+const NBA_SHORT={pts:'pts',reb:'reb',ast:'ast',stl:'stl',blk:'blk',tpm:'3pm',tov:'to'};
+const NBA_Q=/\b([1-4])\s*(?:er|ro|do|to|o|a|st|nd|rd|th)?\s*(?:cuarto|quarter)\b|\bq([1-4])\b|\b(primer|segundo|tercer|cuarto|first|second|third|fourth)\s+(?:cuarto|quarter)\b/;
+const NBA_H=/\b([12])\s*(?:a|st|nd)?\s*(?:mitad|parte|half)\b|\b(primera|segunda|first|second)\s+(?:mitad|parte|half)\b/;
+const NBA_ORD={primer:1,first:1,primera:1,segundo:2,second:2,segunda:2,tercer:3,third:3,cuarto:4,fourth:4};
+function arNbaSpec(parts){
+  const all=arNorm(parts.join(' '));
+  if(!/jugador|player/.test(all))return undefined;
+  if(/tarjeta|\bcards?\b|corner|a puerta|remates?|\bgol(es)?\b|goals?|\bfaltas?\b|disparos?|fuera de juego|offside|\bjuegos\b|\bgames\b|\baces?\b|\bsets?\b/.test(all))return undefined;
+  const hits=NBA_ST.filter(([k,re])=>re.test(all));if(!hits.length)return undefined;
+  if(/doble.?doble|triple.?doble|double.?double|triple.?double|primero|first (to|basket|scorer)|ultim|\blast\b|\bmas (puntos|rebotes|asistencias)|most|handicap|spread|ganador|winner|rango|range|\bentre\b|exact|tiros? libres?|free throw|tiros? de (2|campo)|field goal/.test(all))return null;
+  let per=null;const q=all.match(NBA_Q),h=q?null:all.match(NBA_H);
+  if(q)per=[+(q[1]||q[2])||NBA_ORD[q[3]]];
+  else if(h){const n=+h[1]||NBA_ORD[h[2]];per=n===1?[1,2]:[3,4];}
+  const sel=arNorm(parts[parts.length-1]);
+  const t=sel.match(/^(.*?)\s*\b(mas de|mas|over|menos de|menos|under|o|u)\s*(\d+(?:\.\d+)?)$/);if(!t)return null;
+  const line=+t[3];if(Math.abs(line*4%2)===1)return null;
+  // the player: in the selection ("LeBron James Más de 25.5") or the part that is neither the period nor the market
+  let who=t[1].trim();
+  if(!who)who=parts.slice(0,-1).map(arNorm).filter(x=>x&&!NBA_Q.test(x)&&!NBA_H.test(x)&&!/jugador|player/.test(x)&&!NBA_ST.some(([k,re])=>re.test(x))).join(' ').trim();
+  if(!who)return null;
+  return {kind:'nba',stats:hits.map(x=>x[0]),who,per,over:/^(mas|over|o)/.test(t[2]),line,sel};
+}
+// a basketball box score from ESPN's summary: each player's figures and the points they scored in each quarter
+const NBA_BOX=new Map(); // match id → {t, box, done}
+const NBA_KEYS={pts:['points','PTS'],reb:['rebounds','REB'],ast:['assists','AST'],stl:['steals','STL'],blk:['blocks','BLK'],tpm:['threePointFieldGoalsMade-threePointFieldGoalsAttempted','3PT'],tov:['turnovers','TO']};
+function nbaParseBox(j){
+  const players=[],qp=new Map();
+  ((j&&j.boxscore&&j.boxscore.players)||[]).forEach(t=>(t.statistics||[]).forEach(g=>{
+    const keys=g.keys||[],names=g.names||g.labels||[];
+    const idx=k=>{const [a,b]=NBA_KEYS[k];let i=keys.indexOf(a);if(i<0)i=names.indexOf(b);return i;};
+    (g.athletes||[]).forEach(a=>{
+      const who=a.athlete||{},raw=a.stats||[],st={};
+      Object.keys(NBA_KEYS).forEach(k=>{const i=idx(k);if(i>=0&&raw[i]!=null){const v=parseInt(String(raw[i]).split('-')[0],10);if(!isNaN(v))st[k]=v;}});
+      players.push({id:String(who.id||''),name:who.displayName||who.fullName||who.shortName||'',short:who.shortName||'',st,dnp:a.didNotPlay===true||(!raw.length&&a.active===false),
+        team:(t.team&&(t.team.displayName||t.team.shortDisplayName))||''});
+    });
+  }));
+  const plays=(j&&j.plays)||[];
+  plays.forEach(p=>{
+    if(!p.scoringPlay)return;const a=((p.participants||[])[0]||{}).athlete;if(!a||a.id==null)return;
+    const per=+((p.period&&p.period.number)||p.period)||0,v=+p.scoreValue||0;if(!per||!v)return;
+    const k=String(a.id),o=qp.get(k)||{};o[per]=(o[per]||0)+v;qp.set(k,o);
+  });
+  return players.length?{players,qp,plays:plays.length>0}:null;
+}
+async function nbaBox(m){
+  if(!m||m.sport!=='basket'||!(m.live||m.done))return null;
+  const c=NBA_BOX.get(m.id);
+  if(c&&(c.done||Date.now()-c.t<(m.done?3600000:40000))){m.box=c.box;return c.box;}
+  const j=await mxFetchJson(`${AR_BASE}basketball/nba/summary?event=${m.id}`,m.done?3600000:40000);
+  const box=nbaParseBox(j);
+  if(box){NBA_BOX.set(m.id,{t:Date.now(),box,done:m.done});m.box=box;}else if(c)m.box=c.box;
+  return m.box||null;
+}
+// bets (or their legs) that are NBA player props: their match's box score is fetched
+function nbaWants(item){
+  const legs=item.legs?(item.legs||[]).map(l=>arLegSpec(item,l)):[arLegSpec({market:''},{result:item.pick||''})];
+  if(legs.some(s=>s&&s.kind==='nba'))return true;
+  return (item.selections||[]).some(x=>{const s=arLegSpec({market:''},{result:x.name||''});return s&&s.kind==='nba';});
+}
+async function nbaBoxes(hits){
+  const ms=[...new Set(hits.filter(h=>h&&h.m.sport==='basket'&&(h.m.live||h.m.done)).map(h=>h.m))];
+  await Promise.all(ms.map(m=>nbaBox(m).catch(()=>null)));
+}
+// the player a prop is on, from the box score: undefined = no box score yet, null = can't be told (not found, two fit, didn't play)
+function nbaPlayer(s,m){
+  if(!m.box)return undefined;
+  const fit=m.box.players.filter(p=>arPlayerIs(s.who,p.name)||(p.short&&arPlayerIs(s.who,p.short)));
+  if(fit.length!==1)return null;
+  return fit[0].dnp?null:fit[0];
+}
+function nbaValue(s,m){
+  const p=nbaPlayer(s,m);if(!p)return p;
+  if(s.per){ // quarter / half: only points, counted from the play-by-play
+    if(s.stats.some(k=>k!=='pts')||!m.box.plays)return null;
+    const o=m.box.qp.get(p.id)||{};return s.per.reduce((a,n)=>a+(o[n]||0),0);
+  }
+  if(s.stats.some(k=>p.st[k]==null))return null;
+  return s.stats.reduce((a,k)=>a+p.st[k],0);
+}
+function arNbaState(s,m){
+  if(m.sport!=='basket'||(!m.live&&!m.done))return null;
+  const v=nbaValue(s,m);if(v==null)return null;
+  if(v>s.line)return s.over?'win':'lose'; // already passed: figures only go up
+  const over=s.per?(m.done&&!m.bad)||(m.live&&(m.per||0)>Math.max(...s.per)):m.done&&!m.bad;
+  if(!over)return null;
+  return v===s.line?'push':s.over?'lose':'win';
+}
+function nbaLabel(s){return (s.per?(s.per.length===1?'Q'+s.per[0]:s.per[0]===1?'1st half':'2nd half')+' ':'')+s.stats.map(k=>NBA_NAME[k]).join(' + ');}
 // which side (or the draw) a selection names: "Alcaraz", "1", "Empate", "Empate o Chelsea"…
 function arSide(txt,A,B){
   const x=arNorm(txt).replace(/\s*[+\-]\d+(\.\d+)?$/,'').trim();
@@ -11409,6 +11505,7 @@ function arSide(txt,A,B){
 // one leg against the score → 'win' | 'lose' | 'push', or null while it isn't decided (or can't be told)
 function arLegState(s,m,A,B){
   if(s.kind==='stat')return arStatState(s,m,A,B);
+  if(s.kind==='nba')return arNbaState(s,m);
   const ten=m.sport==='tennis';
   if(ten?(s.unit==='score'||s.kind==='btts'):(s.per||s.unit==='games'||s.unit==='sets'))return null; // another sport's market
   if(!m.live&&!m.done)return null; // not started
@@ -11548,7 +11645,7 @@ function arDays(b){
 }
 // the sport of each match you have bets on, from what they're on: one "Aces" or "1er Set" says tennis
 const AR_SPORTS=[['tennis',/\bjuegos\b|\bgames\b|\bsets?\b|\baces?\b|doble falta|double fault|tie.?break|\bbreaks?\b/],
-  ['basket',/\bpuntos\b|\bpoints\b|rebote|rebound|\btriples?\b/],
+  ['basket',/\bpuntos\b|\bpoints\b|rebote|rebound|\btriples?\b|\brobos?\b|\bsteals?\b|\btapones?\b|\bcuarto\b|quarter/],
   ['soccer',/\bgol(es)?\b|\bgoals?\b|corner|tarjeta|\bremates?\b|tiros? a puerta|\bcards?\b|ambos|both teams|btts|empate|\bdraw\b|\bdnb\b|1x2|\b(1x|x2|x)\b|doble oportunidad|double chance|asiatic|fuera de juego|offside/]];
 function arSports(){
   const seen=new Map(),oldest=shiftedISO(-AR_MAX_DAYS-2);
@@ -11704,6 +11801,7 @@ async function pendAutoResults(manual){
     if(later.length)reached=await ask(later.map(([b,p])=>[p.then,p.days]))||reached;
     if(!reached){if(manual)toast("Couldn't reach the results service — try again in a minute");return;}
     const pool=[...best.values()];
+    await nbaBoxes(cands.filter(nbaWants).map(b=>arFindMatch(b,pool)));
     let marked=0,playing=0,notFound=0,unclear=0,needKey=0;
     const afq=[],key=!!afKey();
     const mark=(v,r,hit)=>{
@@ -11752,7 +11850,9 @@ async function pendAutoResults(manual){
 function arStatNote(b,hit){
   const {m,A,B}=hit;const out=[];
   (b.legs||[]).forEach(l=>{
-    const s=arLegSpec(b,l);if(!s||s.kind!=='stat')return;
+    const s=arLegSpec(b,l);if(!s)return;
+    if(s.kind==='nba'){const p=m.box&&nbaPlayer(s,m),v=nbaValue(s,m);if(p&&v!=null){const t=`${p.name} ${(s.per?'Q'+s.per.join('-')+' ':'')+s.stats.map(k=>NBA_SHORT[k]).join('+')} ${v}`;if(!out.includes(t))out.push(t);}return;}
+    if(s.kind!=='stat')return;
     let txt;
     if(s.player){const p=(m.players||[]).find(p=>arPlayerIs(s.who,p.name));if(p)txt=`${p.name} ${AR_STAT_NAME[s.stat]} ${s.stat==='sot'?p.sot:p.shots}`;}
     else if(A.st&&B.st&&A.st[s.stat]!=null&&B.st[s.stat]!=null)txt=`${AR_STAT_NAME[s.stat]} ${A.st[s.stat]}-${B.st[s.stat]}`;
@@ -12416,6 +12516,7 @@ async function lvRefresh(force){
     if(later.length)reached=await arAsk(best,later.map(([c,p])=>[p.then,p.days]),age)||reached;
     if(!reached)return;
     const pool=[...best.values()];
+    await nbaBoxes(cands.filter(c=>nbaWants(c.item)).map(c=>arFindMatch(c.item,pool)));
     cands.forEach(({item,key})=>{
       const hit=arFindMatch(item,pool);
       if(!hit){
@@ -12443,6 +12544,12 @@ async function lvRefresh(force){
 function lvStatOf(kind,item,hit){
   const {m,A,B}=hit;
   const legs=kind==='sb'?(item.legs||[]).map(l=>arLegSpec(item,l)):[arLegSpec({market:''},{result:item.pick||''})];
+  const nb=legs.filter(x=>x&&x.kind==='nba');
+  if(nb.length&&m.sport==='basket'){
+    const s0=nb[0],v=nbaValue(s0,m);if(v==null)return null;const p=nbaPlayer(s0,m);
+    const lines=[...new Set(nb.filter(x=>x.who===s0.who&&x.stats.join()===s0.stats.join()&&String(x.per)===String(s0.per)).map(x=>x.line))].sort((a,b)=>a-b);
+    return {name:nbaLabel(s0),v,lines,both:'',team:p?p.name:s0.who};
+  }
   const specs=legs.filter(x=>x&&x.kind==='stat'&&!x.player);if(!specs.length)return null;
   const s0=specs[0],v=arStatValue(s0,m,A,B);if(v==null)return null;
   const lines=[...new Set(specs.filter(x=>x.stat===s0.stat&&x.who===s0.who).map(x=>x.line))].sort((a,b)=>a-b);
