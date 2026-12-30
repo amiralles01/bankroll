@@ -3760,6 +3760,23 @@ html[data-theme="light"] .q-bar-info .pos{color:color-mix(in srgb,var(--green) 8
 .bkt-bar i{background:var(--accent);border-radius:99px}
 .bk-tile{padding-bottom:20px}
 @media(max-width:600px){#casasStats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}#casasStats .sl2{white-space:normal}#casasStats .sv2{font-size:20px}}
+/* ── v6 · Fase 6: calculadoras ── */
+@media(min-width:900px){#calcBody{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:32px;align-items:start}
+ #calcBody>[id$="-result"]{margin-top:0!important;max-width:none!important;position:sticky;top:20px}
+ #calcBody>div:first-child{max-width:none!important}}
+#calcBody>[id$="-result"]:empty{min-height:120px;border:1px dashed var(--border2,var(--border));border-radius:var(--r);display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
+#calcBody>[id$="-result"]:empty::before{content:attr(data-empty);color:var(--muted);font-size:13.5px}
+.calc-how{margin-top:16px;border:1px solid var(--border);border-radius:12px;background:var(--sunken);padding:0 14px}
+.calc-how summary{cursor:pointer;padding:11px 0;font-size:13px;font-weight:650;color:var(--text);list-style:none;display:flex;align-items:center;gap:6px}
+.calc-how summary::-webkit-details-marker{display:none}
+.calc-how summary::before{content:'';width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(-45deg);transition:transform .15s;margin-right:4px}
+.calc-how[open] summary::before{transform:rotate(45deg)}
+.calc-how p{font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 10px}
+.calc-how .calc-f{font-family:var(--mono,ui-monospace,monospace);font-size:12.5px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 10px}
+.calc-copy{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:8px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;min-height:36px}
+.calc-copy:hover{border-color:var(--border2,var(--border))}
+.calc-copy svg{width:15px;height:15px}
+.sr .sv{white-space:nowrap;font-variant-numeric:tabular-nums}.sr .sl{min-width:0}
 </style>
 </head>
 <body>
@@ -4571,6 +4588,37 @@ html[data-theme="light"] .q-bar-info .pos{color:color-mix(in srgb,var(--green) 8
 
 <script>
 const I18N_ES={
+"Freebet turned into money":"Freebet convertida en dinero",
+"E.g. {#}":"P. ej. {#}",
+"Positive value (+EV)":"Valor positivo (+EV)",
+"No value — don't bet":"Sin valor — no apuestes",
+"Suggested stake (full Kelly)":"Stake sugerido (Kelly completo)",
+"½ Kelly (recommended, less variance)":"½ Kelly (recomendado, menos varianza)",
+"Market margin":"Margen del mercado",
+"Outcome {#}":"Resultado {#}",
+"Original odds {#}":"Cuota original {#}",
+"Fair odds {#}":"Cuota justa {#}",
+"Original odds":"Cuota original",
+"Guaranteed profit":"Beneficio garantizado",
+"Guaranteed loss":"Pérdida garantizada",
+"Total outlay":"Desembolso total",
+"If you let the original run (no hedge)":"Si dejas correr la original (sin cubrir)",
+"Opposite odds at another bookmaker":"Cuota contraria en otra casa",
+"Net profit if it wins":"Beneficio neto si gana",
+"Freebet (stake back)":"Freebet (con stake)",
+"Back stake":"Stake back",
+"Freebet value":"Valor de la freebet",
+"Back odds (bookmaker)":"Cuota back (casa)",
+"Lay odds (exchange)":"Cuota lay (exchange)",
+"Exchange commission":"Comisión del exchange",
+"Qualifying loss":"Pérdida de calificación",
+"Qualifying profit":"Beneficio de calificación",
+"{#}% of your stake":"{#} % de tu stake",
+"{#}% of the freebet":"{#} % de la freebet",
+"Add at least {#} valid odds (greater than {#}).":"Añade al menos {#} cuotas válidas (mayores que {#}).",
+"Locked profit":"Beneficio asegurado",
+"Conversion":"Conversión",
+"Cover at the other bookmaker":"Cobertura en la otra casa",
 "+ Deposit":"+ Depositar",
 "− Withdraw":"− Retirar",
 "Add deposit":"Añadir depósito",
@@ -4917,6 +4965,7 @@ const I18N_ES={
 "Pending:":"Pendiente:","Edit":"Editar","Undo":"Deshacer","Saved":"Guardado","Settle":"Liquidar","Resolve":"Liquidar","Mark":"Marcar","Cash out":"Cash out","Flag":"Marcar","Note":"Nota","Notes":"Notas","Delete":"Borrar","Copy":"Copiar","Open":"Abrir","Done":"Hecho","Back":"Atrás","OK":"Vale"
 };
 const I18N_ES_RX=[
+ [/^([\d.,]+)% of the freebet turned into money( · (good|ok|look for better odds))?$/,(m,n,x,w)=>n+' % de la freebet convertido en dinero'+(w?' · '+({good:'bien',ok:'aceptable','look for better odds':'busca mejores cuotas'})[w]:'')],
  [/^Did (.+) limit your stakes\?$/,'¿$1 te ha limitado los stakes?'],
  [/^Every bet at (.+)$/,'Todas las apuestas en $1'],
  [/^From (.+)$/,'Desde $1'],[/^To (.+)$/,'A $1'],
@@ -14354,6 +14403,34 @@ function renderCalcTab(tab){
     calcExchange();
 
   }
+  calcDecorate(tab);
+}
+
+// Fase 6 · each calculator gets "how it works" (its formula) and a copy button on the result. Formulas only describe the code above.
+const CALC_HOW={
+ kelly:{es:['Kelly te dice qué parte del bankroll apostar cuando crees tener ventaja.','f = (b·p − q) ÷ b, con b = cuota − 1, p = tu probabilidad y q = 1 − p.','Stake = f × bankroll. Si f sale negativa no hay valor y el stake es 0. ½ Kelly reduce la varianza.'],
+        en:['Kelly tells you what share of your bankroll to stake when you think you have an edge.','f = (b·p − q) ÷ b, where b = odds − 1, p = your probability and q = 1 − p.','Stake = f × bankroll. If f is negative there is no value and the stake is 0. ½ Kelly lowers variance.']},
+ novig:{es:['Quita el margen de la casa para ver la probabilidad justa de cada resultado.','Probabilidad implícita = 1 ÷ cuota. Margen = Σ(1 ÷ cuota) − 1.','Probabilidad justa = (1 ÷ cuota) ÷ Σ. Cuota justa = 1 ÷ probabilidad justa. Si el margen es negativo, hay surebet.'],
+        en:['Removes the bookmaker margin to show each outcome\'s fair probability.','Implied probability = 1 ÷ odds. Margin = Σ(1 ÷ odds) − 1.','Fair probability = (1 ÷ odds) ÷ Σ. Fair odds = 1 ÷ fair probability. A negative margin means a surebet.']},
+ hedge:{es:['Cubre una apuesta que ya tienes para asegurar el mismo resultado pase lo que pase.','Stake contrario = stake × cuota original ÷ cuota contraria.','Resultado garantizado = stake × cuota original − (stake + stake contrario).'],
+        en:['Covers a bet you already have so you get the same result whatever happens.','Opposite stake = stake × original odds ÷ opposite odds.','Guaranteed result = stake × original odds − (stake + opposite stake).']},
+ freebet:{es:['Una freebet no devuelve el stake: solo cobras la ganancia.','Si gana = valor × (cuota − 1).','Para asegurarla en otra casa: cobertura = ganancia ÷ cuota contraria. Te quedas con lo menor de los dos lados; conversión = asegurado ÷ valor de la freebet.'],
+        en:['A freebet doesn\'t return the stake: you only get the winnings.','If it wins = value × (odds − 1).','To lock it at another bookmaker: cover = winnings ÷ opposite odds. You keep the smaller of the two sides; conversion = locked ÷ freebet value.']},
+ exchange:{es:['Apuesta en la casa (back) y en contra en el exchange (lay) para igualar los dos resultados.','Lay = retorno back ÷ (cuota lay − comisión). Responsabilidad = lay × (cuota lay − 1).','Retorno back: normal y freebet con stake = stake × cuota; freebet sin stake = valor × (cuota − 1). Si gana el lay cobras lay × (1 − comisión).'],
+        en:['Back at the bookmaker and lay at the exchange so both results are equal.','Lay = back return ÷ (lay odds − commission). Liability = lay × (lay odds − 1).','Back return: normal and stake-back freebet = stake × odds; freebet without stake = value × (odds − 1). If the lay wins you get lay × (1 − commission).']}
+};
+function calcDecorate(tab){
+  const body=document.getElementById('calcBody'),form=body&&body.firstElementChild,res=body&&body.querySelector('[id$="-result"]');if(!form||!res)return;
+  const h=CALC_HOW[tab];if(h){const t=h[APP_LANG==='es'?'es':'en'];const d=document.createElement('details');d.className='calc-how';d.setAttribute('data-noi18n','');
+    d.innerHTML=`<summary>${APP_LANG==='es'?'Cómo se calcula':'How it is calculated'}</summary><p>${esc(t[0])}</p><p class="calc-f">${esc(t[1])}</p><p>${esc(t[2])}</p>`;form.appendChild(d);}
+  res.dataset.empty=APP_LANG==='es'?'Rellena los datos para ver el resultado':'Fill in the data to see the result';
+  const addCopy=()=>{if(!res.querySelector('.card')||res.querySelector('.calc-copy'))return;const b=document.createElement('button');b.type='button';b.className='calc-copy';
+    b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>'+(APP_LANG==='es'?'Copiar resultado':'Copy result');
+    b.addEventListener('click',()=>{const txt=[...res.querySelectorAll('.card')].map(c=>c.innerText.replace(/\n{2,}/g,'\n').trim()).join('\n');
+      const ok=()=>{if(typeof toast==='function')toast(APP_LANG==='es'?'Resultado copiado':'Result copied');};
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,()=>{});else{const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}ta.remove();}});
+    res.appendChild(b);};
+  new MutationObserver(addCopy).observe(res,{childList:true});addCopy();
 }
 document.getElementById('calcTabs').addEventListener('click',e=>{
   const btn=e.target.closest('.calc-tab');if(!btn)return;
