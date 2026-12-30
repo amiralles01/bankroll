@@ -4421,6 +4421,46 @@ html[data-theme="dark"] .bk-av{color:hsl(var(--h) 60% 78%);background:hsl(var(--
 /* Pending toolbar & day chips wrap instead of scrolling sideways on phones */
 @media(max-width:820px){#pendTools.pend-tools,#pendDays.pend-days{flex-wrap:wrap!important;overflow:visible!important;row-gap:8px!important}
   #pendTools .promo-btn{height:34px!important;padding:0 11px!important}}
+/* Sync state chip */
+.v7-sync{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:11px;font-weight:550;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v7-sync[hidden]{display:none}
+.v7-sync i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--green)}
+.v7-sync[data-s=saving] i{background:var(--amber);animation:syncPulse 1.2s ease-in-out infinite}
+.v7-sync[data-s=off] i{background:var(--faint)}.v7-sync[data-s=off]{color:var(--muted)}
+.v7-sync[data-s=bad] i{background:var(--red)}.v7-sync[data-s=bad]{color:var(--red)}
+html.nav-mini .v7-sync span{display:none}
+@media(prefers-reduced-motion:reduce){.v7-sync i{animation:none!important}}
+/* ── Empty states: icon tile, text, one action ── */
+.empty{display:flex!important;flex-direction:column;align-items:center;gap:10px;padding:44px 20px!important;text-align:center;color:var(--muted)!important}
+.empty>svg{width:44px!important;height:44px!important;padding:11px;border-radius:12px;background:var(--sunken);color:var(--faint);stroke-width:1.75!important;box-sizing:border-box;margin:0!important;opacity:1!important}
+.empty p{margin:0!important;max-width:360px;font-size:13.5px!important;line-height:1.45;color:var(--muted)!important}
+.v7-cta{margin-top:4px;height:36px!important;display:inline-flex!important;align-items:center;gap:7px;padding:0 14px!important}
+.v7-cta .v7i{width:15px;height:15px}
+.bl-empty{padding:28px 18px!important;text-align:center;color:var(--muted)!important}
+.bl-empty::before{content:'';display:block;width:44px;height:44px;margin:0 auto 10px;border-radius:12px;background:var(--sunken) center/20px no-repeat;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A8F96' stroke-width='1.75' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E")}
+/* inline SVG icons inside chips/badges */
+.bet-issue .v7i,.ds-badge .v7i,.bl-badge .v7i,.tg-bl .v7i,.bl-ic .v7i,#q-bl .v7i,#nf-bl .v7i{width:13px;height:13px;vertical-align:-2px;margin-right:4px;flex:none}
+.bet-issue,.ds-badge,.bl-badge,.tg-bl{display:inline-flex!important;align-items:center}
+.bl-ic .v7i{width:18px;height:18px;margin:0}
+.gs-ic .v7i{width:15px;height:15px}
+/* ── Skeleton while the cloud data loads (signed-in, before the app shows) ── */
+.v7-skel{display:none}
+#authScreen.syncing{background:var(--bg)!important;align-items:stretch!important;justify-content:stretch!important;padding:0!important}
+#authScreen.syncing .v7-skel{display:flex;position:absolute;inset:0}
+#authScreen.syncing .auth-box{position:fixed!important;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;width:auto!important;max-width:92vw}
+#authScreen.syncing .auth-box>*:not(#authStatus){display:none!important}
+#authScreen.syncing #authStatus{margin:0!important;padding:8px 14px;border-radius:99px;background:var(--primary);color:var(--primary-ink)!important;font-size:12.5px;font-weight:550;box-shadow:var(--sh-md);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#authScreen.syncing #authStatus:empty{display:none}
+.sk{display:block;border-radius:10px;background:linear-gradient(90deg,var(--sunken) 0,var(--raised) 40%,var(--sunken) 80%);background-size:300% 100%;animation:v7sk 1.4s ease-in-out infinite}
+@keyframes v7sk{0%{background-position:100% 0}100%{background-position:0 0}}
+.sk-side{width:244px;flex:none;padding:18px 14px;display:flex;flex-direction:column;gap:12px;border-right:1px solid var(--border)}
+.sk-logo{height:30px;width:60%}.sk-btn{height:40px;margin-bottom:14px}.sk-l{height:14px;width:70%;border-radius:6px}
+.sk-main{flex:1;padding:24px 32px;display:flex;flex-direction:column;gap:18px;max-width:1240px}
+.sk-h{height:26px;width:220px}.sk-row{display:grid;grid-template-columns:2fr 1fr;gap:16px}.sk-4{grid-template-columns:repeat(4,1fr)}
+.sk-hero{height:260px;border-radius:14px}.sk-card{height:260px;border-radius:14px}.sk-k{height:84px;border-radius:14px}.sk-wide{height:180px;border-radius:14px}
+@media(max-width:820px){.sk-side{display:none}.sk-main{padding:16px}.sk-row{grid-template-columns:1fr}.sk-card{display:none}.sk-4{grid-template-columns:1fr 1fr}.sk-hero{height:200px}}
+@media(prefers-reduced-motion:reduce){.sk{animation:none!important}}
+.empty .v7-cta svg,.empty .v7-cta .v7i{width:15px!important;height:15px!important;margin:0!important;padding:0!important;background:none!important;border-radius:0!important;color:currentColor!important;opacity:1!important;stroke-width:1.9!important}
 
 /* ══ DESIGN v7 END ══ */
 </style>
@@ -4438,6 +4478,8 @@ html[data-theme="dark"] .bk-av{color:hsl(var(--h) 60% 78%);background:hsl(var(--
     </button>
     <div class="auth-status" id="authStatus"></div>
   </div>
+  <div class="v7-skel" aria-hidden="true"><div class="sk-side"><i class="sk sk-logo"></i><i class="sk sk-btn"></i><i class="sk sk-l"></i><i class="sk sk-l"></i><i class="sk sk-l"></i><i class="sk sk-l"></i><i class="sk sk-l"></i><i class="sk sk-l"></i></div>
+    <div class="sk-main"><i class="sk sk-h"></i><div class="sk-row"><i class="sk sk-hero"></i><i class="sk sk-card"></i></div><div class="sk-row sk-4"><i class="sk sk-k"></i><i class="sk sk-k"></i><i class="sk sk-k"></i><i class="sk sk-k"></i></div><i class="sk sk-wide"></i></div></div>
 </div>
 
 <div id="appRoot">
@@ -4479,6 +4521,7 @@ html[data-theme="dark"] .bk-av{color:hsl(var(--h) 60% 78%);background:hsl(var(--
       <div class="profile-info">
         <div class="profile-name" id="sbName">Surebets</div>
         <div class="profile-sub" id="sbSub">Synced with Google</div>
+        <div class="v7-sync" id="v7Sync" role="status" aria-live="polite" hidden><i></i><span></span></div>
       </div>
     </div>
     <div class="acct-menu" id="acctMenu"><button type="button" class="acct-row" id="acctProfit" data-profit-sw role="switch" aria-checked="true"><span>Show profit<small>Off: hides the daily and monthly profit (Profit tab) in your account</small></span><i class="acct-sw"></i></button><div class="acct-court"><span>Tema</span><small>Claro, oscuro o el del sistema</small><div class="th-opts"></div></div><div class="acct-court"><span>Idioma</span><small>Language</small><div class="lg-opts"><button type="button" class="th-opt" data-lang-set="es">Español</button><button type="button" class="th-opt" data-lang-set="en">English</button></div></div><div class="acct-court"><span>Background</span><small>The pitch behind the app · Auto: one per section</small><div class="ct-opts"></div></div></div>
@@ -4787,7 +4830,7 @@ html[data-theme="dark"] .bk-av{color:hsl(var(--h) 60% 78%);background:hsl(var(--
             <div><label class="fl">Why (optional)</label><input type="text" id="bl-why" placeholder="E.g. their stats never match Opta" autocomplete="off"></div>
             <div style="display:flex;gap:8px"><button class="btn-reg" id="bl-save" style="width:auto;padding:10px 18px;margin:0">Add</button><button class="btn-s" id="bl-cancel" style="display:none">Cancel</button></div>
           </div>
-          <div class="bl-tip">When a bet on one of these teams reaches New bet, Telegram or Pending, you'll see <span class="bl-badge" style="cursor:default">⛔ Blacklist</span>. Other spellings go after a slash: <b>Atlético Madrid / Atl. Madrid</b></div>
+          <div class="bl-tip">When a bet on one of these teams reaches New bet, Telegram or Pending, you'll see <span class="bl-badge" style="cursor:default"><svg class="v7i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m6 6 12 12"/></svg>Blacklist</span>. Other spellings go after a slash: <b>Atlético Madrid / Atl. Madrid</b></div>
         </div>
       </div>
       <div class="bl-list" id="blList"></div>
@@ -5604,7 +5647,7 @@ const I18N_ES={
 "Two lines, both can win":"Dos líneas, pueden ganar las dos","Type":"Tipo","Unused":"Sin uso","View":"Ver","Void":"Anulada","Wagered":"Apostado","Welcome bonus, verified account…":"Bono de bienvenida, cuenta verificada…","What your surebets guaranteed when you placed them, next to what they really paid":"Lo que tus surebets garantizaban al hacerlas, junto a lo que pagaron de verdad",
 "When":"Cuándo","When a bet on one of these teams reaches New bet, Telegram or Pending, you'll see":"Cuando una apuesta de uno de estos equipos llegue a Nueva apuesta, Telegram o Pendientes, verás",
 "Where you keep your winnings. Money moved here from a bookmaker is not counted twice; withdrawals ask whether they are an expense (lowers Profit) or personal use (doesn't).":"Donde guardas tus ganancias. El dinero que llega aquí desde una casa no se cuenta dos veces; las retiradas preguntan si son un gasto (baja el beneficio) o uso personal (no lo baja).",
-"Where you staked":"Dónde apostaste","Where your betting money is right now":"Dónde está tu dinero de apuestas ahora","Which bookmaker":"Qué casa","Who counts the stats":"Quién cuenta las estadísticas","Who uses what":"Quién usa qué","Why (optional)":"Motivo (opcional)","Win rate":"Win rate","Won":"Ganada","Worst day":"Peor día","Write here…":"Escribe aquí…","Yes, refund due":"Sí, toca reembolso","Yesterday":"Ayer","Yesterday · overdue":"Ayer · atrasada","You have no notes yet.":"Aún no tienes notas.","Your bankroll":"Tu bankroll",
+"Where you staked":"Dónde apostaste","Where your betting money is right now":"Dónde está tu dinero de apuestas ahora","Which bookmaker":"Qué casa","Who counts the stats":"Quién cuenta las estadísticas","Who uses what":"Quién usa qué","Why (optional)":"Motivo (opcional)","Win rate":"Win rate","Won":"Ganada","Worst day":"Peor día","Write here…":"Escribe aquí…","Yes, refund due":"Sí, toca reembolso","Yesterday":"Ayer","Yesterday · overdue":"Ayer · atrasada","You have no notes yet.":"Aún no tienes notas.","You have no pending bets right now.":"No tienes apuestas pendientes ahora mismo.","No surebets registered yet.":"Aún no has registrado surebets.","No bets registered yet.":"Aún no has registrado apuestas.","Nothing matches these filters.":"Nada coincide con estos filtros.","No flagged bets.":"No hay apuestas marcadas.","No flagged surebets.":"No hay surebets marcadas.","Nothing has finished yet — all your pending bets are still being played.":"Aún no ha terminado nada: todas tus pendientes siguen en juego.","None of your pending matches is being played right now.":"Ninguno de tus partidos pendientes se está jugando ahora.","None of your pending bets is flagged.":"Ninguna de tus pendientes está marcada.","No notes match your search.":"Ninguna nota coincide con la búsqueda.","You have no bookmakers tracked yet.":"Aún no sigues ninguna casa.","No bookmakers match this view.":"Ninguna casa coincide con esta vista.","Your bankroll":"Tu bankroll",
 "Your bets, bookmakers and profit — synced across devices.":"Tus apuestas, casas y beneficio — sincronizados en todos tus dispositivos.","Your current run of green or red days":"Tu racha actual de días verdes o rojos","Your gambling result per calendar year, for the tax return":"Tu resultado de juego por año natural, para la declaración","Your money at work":"Tu dinero trabajando","Your own money on a single outcome":"Tu dinero en un solo resultado",
 "a bet you place just because — kept apart from your opportunity bets":"una apuesta por diversión — se cuenta aparte de las de oportunidad","all active":"todas activas","all optional":"todo opcional","all optional — you can just type the total odds":"todo opcional — puedes poner solo la cuota total","all your money":"todo tu dinero","average margin when placed":"margen medio al apostar","average per weekday, €":"media por día de la semana, €","bank accounts in Bookmakers":"cuentas bancarias en Bookmakers",
 "boosted odds from a promo: its profit counts apart, so your normal bets show their real profitability":"cuota mejorada de una promo: su beneficio cuenta aparte para que tus normales muestren su rentabilidad real","bookmaker":"casa","comes back when they settle":"vuelve al liquidarse","day":"día","gains − losses of the year":"ganancias − pérdidas del año","in the account":"en la cuenta","last today":"última hoy","last yesterday":"última ayer","last {#} days":"últimos {#} días","last {#} days ago":"última hace {#} días",
@@ -5622,6 +5665,8 @@ const I18N_ES={
 "Pending:":"Pendiente:","Edit":"Editar","Undo":"Deshacer","Saved":"Guardado","Settle":"Liquidar","Resolve":"Liquidar","Mark":"Marcar","Cash out":"Cash out","Flag":"Marcar","Note":"Nota","Notes":"Notas","Delete":"Borrar","Copy":"Copiar","Open":"Abrir","Done":"Hecho","Back":"Atrás","OK":"Vale"
 };
 const I18N_ES_RX=[
+ [/^No pending bets for (.+)\.$/,(m,x)=>'No hay pendientes para '+({today:'hoy','past days':'días pasados','bets without a date':'apuestas sin fecha'}[x]||x)+'.'],
+ [/^No (surebets|bets) for (.+)\.$/,(m,k,x)=>'No hay '+(k==='bets'?'apuestas':'surebets')+' para '+x+'.'],
  [/^Match (\d+) \(optional\) · e\.g\. Alcaraz vs Sinner$/,'Partido $1 (opcional) · p. ej. Alcaraz vs Sinner'],
  [/^Market \(optional\) · e\.g\. Over 2\.5$/,'Mercado (opcional) · p. ej. Más de 2.5'],
  [/^([\d.,]+)% of the freebet turned into money( · (good|ok|look for better odds))?$/,(m,n,x,w)=>n+' % de la freebet convertido en dinero'+(w?' · '+({good:'bien',ok:'aceptable','look for better odds':'busca mejores cuotas'})[w]:'')],
@@ -8010,7 +8055,7 @@ function renderSurebets(filter=''){
   renderBetsFilt('sb',bets);
   const visible=betsFApply('sb',bets.filter(b=>!isHidden('sb:'+b.id)));
   const hidden=bets.filter(b=>isHidden('sb:'+b.id));
-  if(!visible.length&&!hidden.length){list.innerHTML=`<div class="card"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><p>${betsFlag?'No flagged surebets'+(betsDay==='all'?'.':' for '+betsDayLabel()+'.'):betsDay==='all'?'No surebets registered yet.':'No surebets for '+betsDayLabel()+'.'}</p></div></div>`;return;}
+  if(!visible.length&&!hidden.length){list.innerHTML=`<div class="card"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><p>${betsFlag?'No flagged surebets'+(betsDay==='all'?'.':' for '+betsDayLabel()+'.'):betsDay==='all'?'No surebets registered yet.':'No surebets for '+betsDayLabel()+'.'}</p>${!betsFlag&&betsDay==='all'?v7Cta(['Registrar una surebet','sb','plus']):''}</div></div>`;return;}
   const page=betsPageOf('sb',filter,visible);
   list.innerHTML=page.map(b=>{
     const isVoid=b.status==='anulada';
@@ -8210,7 +8255,7 @@ function renderNormals(filter=''){
   renderBetsFilt('nb',items);
   const visible=betsFApply('nb',items.filter(n=>!isHidden('nm:'+n.id)));
   const hidden=items.filter(n=>isHidden('nm:'+n.id));
-  if(!visible.length&&!hidden.length){list.innerHTML=`<div class="card"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><p>${betsFlag?'No flagged bets'+(betsDay==='all'?'.':' for '+betsDayLabel()+'.'):betsDay==='all'?'No bets registered yet.':'No bets for '+betsDayLabel()+'.'}</p></div></div>`;return;}
+  if(!visible.length&&!hidden.length){list.innerHTML=`<div class="card"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><p>${betsFlag?'No flagged bets'+(betsDay==='all'?'.':' for '+betsDayLabel()+'.'):betsDay==='all'?'No bets registered yet.':'No bets for '+betsDayLabel()+'.'}</p>${!betsFlag&&betsDay==='all'?v7Cta(['Registrar una apuesta','nm','plus']):''}</div></div>`;return;}
   const page=betsPageOf('nb',filter,visible);
   list.innerHTML=`<div style="display:flex;flex-direction:column;gap:8px">`+page.map(n=>{
     const hasStatus=!!n.status;
@@ -9480,9 +9525,15 @@ function fmtCompact(n){
   if(abs>=1000)return(n/1000).toLocaleString(APP_LOC_N,{minimumFractionDigits:1,maximumFractionDigits:1})+'k';
   return fmt(n||0,0);
 }
-function emptyStateHtml(msg){
-  return`<div class="card"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><p>${msg}</p></div></div>`;
+function emptyStateHtml(msg,cta){
+  return`<div class="card"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><p>${msg}</p>${cta?v7Cta(cta):''}</div></div>`;
 }
+// v7 empty-state call to action: [label, kind] → a button handled below (no inline handlers)
+const V7_CTA={sb:()=>{navTo('calc');const b=document.querySelector('.nbt[data-bt="Surebet"]');if(b)b.click();},nm:()=>{navTo('calc');const b=document.querySelector('.nbt[data-bt="Normal"]');if(b)b.click();},
+  calc:()=>navTo('calc'),note:()=>{if(typeof openNoteModal==='function')openNoteModal();},all:()=>{try{pendDayFilter='all';renderPendientes();}catch(e){}}};
+function v7Cta(c){return `<button type="button" class="dh-btn pri v7-cta" data-v7cta="${c[1]}">${IC(c[2]||'arrow')}<span>${esc(c[0])}</span></button>`;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v7cta]');if(!b)return;const f=V7_CTA[b.dataset.v7cta];if(f)f();});
+
 
 // ══════════════════════════════════════════
 //  PENDIENTES PAGE
@@ -10154,7 +10205,7 @@ function renderPendientesInner(){
   };
   if(!visible.length&&!hidden.length){
     const filtered=pendQuery.trim()||pendOnlyPromo||pendHouse!=='all';
-    list.innerHTML=emptyStateHtml(filtered?'Nothing matches these filters.':pendDayFilter==='all'?'You have no pending bets right now.':pendDayFilter==='done'?'Nothing has finished yet — all your pending bets are still being played.':pendDayFilter==='live'?'None of your pending matches is being played right now.':pendDayFilter==='flagged'?'None of your pending bets is flagged.':`No pending bets for ${pendDayFilter==='overdue'?'past days':pendDayFilter==='nodate'?'bets without a date':pendDayLabel(pendDayFilter).toLowerCase()==='today'?'today':pendDayLabel(pendDayFilter)}.`);
+    list.innerHTML=emptyStateHtml(filtered?'Nothing matches these filters.':pendDayFilter==='all'?'You have no pending bets right now.':pendDayFilter==='done'?'Nothing has finished yet — all your pending bets are still being played.':pendDayFilter==='live'?'None of your pending matches is being played right now.':pendDayFilter==='flagged'?'None of your pending bets is flagged.':`No pending bets for ${pendDayFilter==='overdue'?'past days':pendDayFilter==='nodate'?'bets without a date':pendDayLabel(pendDayFilter).toLowerCase()==='today'?'today':pendDayLabel(pendDayFilter)}.`,filtered?null:pendDayFilter==='all'?['Nueva apuesta','calc','plus']:['Ver todas','all','arrow']);
     return;
   }
   const mkN=shown.filter(x=>pendHasMark(x.kind,x.item)).length;
@@ -10742,7 +10793,7 @@ const V7I={warn:'<path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.2M12 17.2v.
   bank:'<path d="M3 21h18M5 18v-7M9.5 18v-7M14.5 18v-7M19 18v-7M12 3l9 5H3z"/>',tag:'<path d="M20.6 13.4 11 3.8A2 2 0 0 0 9.6 3.2H4a1 1 0 0 0-1 1v5.6a2 2 0 0 0 .6 1.4l9.6 9.6a2 2 0 0 0 2.8 0l4.6-4.6a2 2 0 0 0 0-2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/>',
   note:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',check:'<path d="m5 12.5 4.5 4.5L19 7.5"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',
   sync:'<path d="M20 12a8 8 0 0 1-14.3 4.9M4 12A8 8 0 0 1 18.3 7.1"/><path d="M18.5 3v4.3h-4.3M5.5 21v-4.3h4.3"/>',cloud:'<path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"/>',
-  empty:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 14h8"/>',chart:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>'};
+  empty:'<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 14h8"/>',chart:'<path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/>',plus:'<path d="M12 5v14M5 12h14"/>'};
 function IC(n,cls){return `<svg class="v7i${cls?' '+cls:''}" viewBox="0 0 24 24" aria-hidden="true">${V7I[n]||''}</svg>`;}
 function betIssuesChip(x,kind){const a=betIssues(x,kind);if(!a.length)return '';const t=a.map(i18nT).join(' · ');return `<span class="bet-issue" title="${esc(t)}" aria-label="${esc(t)}">${IC('warn')}${I18N_ON?'Revisar':'Check'}</span>`;}
 function casaFor(house){const k=bkKey((house||'').trim());if(!k)return null;return (D.casas||[]).find(c=>!isBank(c)&&bkKey(c.name||'')===k)||null;}
@@ -11593,7 +11644,7 @@ function renderNotas(filter=''){
   const list=document.getElementById('notasList');
   const visible=items.filter(n=>!isHidden('note:'+n.id));
   const hidden=items.filter(n=>isHidden('note:'+n.id));
-  if(!visible.length&&!hidden.length){list.innerHTML=emptyStateHtml(D.notes.length?'No notes match your search.':'You have no notes yet.');return;}
+  if(!visible.length&&!hidden.length){list.innerHTML=emptyStateHtml(D.notes.length?'No notes match your search.':'You have no notes yet.',D.notes.length?null:['Nueva nota','note','plus']);return;}
   list.innerHTML=visible.map(n=>{
     const d=n.updatedAt?new Date(n.updatedAt):null;
     const dStr=d?d.toLocaleDateString('es-ES',{day:'2-digit',month:'short',year:'numeric'}):'';
@@ -15487,7 +15538,15 @@ let toastTimer=null,toastAt=0;
 let syncSlowT=null,syncState='ok',syncCode='',syncNote='',syncNoteCode='';
 const SYNC_WHY={'permission-denied':'access denied — sign in again','unauthenticated':'you are signed out','invalid-argument':'the data is too big for one save',
   'resource-exhausted':'the daily cloud limit was reached','unavailable':'no connection','deadline-exceeded':'the connection is too slow','failed-precondition':'the cloud refused the save'};
+// v7 sync state chip (sidebar): Guardado / Guardando… / Sin conexión / No guardado. Display only, follows syncUI.
+let v7SyncT=null;
+function v7SyncSet(st){const el=document.getElementById('v7Sync');if(!el)return;
+  const m={saving:['saving','Guardando…'],ok:['ok','Guardado en la nube'],progress:['saving','Guardando…'],slow:['off','Sin conexión · se guarda al volver'],failed:['bad','No guardado en la nube']}[st];if(!m)return;
+  clearTimeout(v7SyncT);const go=()=>{el.hidden=false;el.dataset.s=m[0];el.lastChild.textContent=m[1];el.title=m[1];};
+  if(m[0]==='saving')v7SyncT=setTimeout(go,350);else go();}
+window.addEventListener('offline',()=>v7SyncSet('slow'));
 function syncUI(state,code){
+  v7SyncSet(state);
   if(state==='arcoff'||state==='parts'){if(syncNote===state&&syncNoteCode===(code||''))return;syncNote=state;syncNoteCode=code||'';}
   else if(state==='partsok'){if(syncNote!=='parts')return;syncNote='';}
   else if(state==='saving'){if(!syncSlowT&&syncState==='ok')syncSlowT=setTimeout(()=>{syncSlowT=null;syncState='slow';paintSync();},6000);return;}
@@ -17640,6 +17699,7 @@ function emailToPath(email) {
       userPath = emailId;
       docRef = doc(dbFs, 'users', emailId, 'app', 'data');
       authStatus.textContent = 'Sincronizando datos…';
+      authScreen.classList.add('syncing');
       for (let tries = 1; ; tries++) {
         try { await bootApp(); break; }
         catch (e) {
@@ -17651,7 +17711,7 @@ function emailToPath(email) {
           await new Promise(r => setTimeout(r, Math.min(30000, 2000 * tries)));
         }
       }
-      authScreen.classList.add('hidden');
+      authScreen.classList.add('hidden');authScreen.classList.remove('syncing');
       appRoot.classList.add('ready');
     } else {
       clearProfileUI();
@@ -17660,7 +17720,7 @@ function emailToPath(email) {
       clearTimeout(retryT); retryT = null;
       clearTimeout(checkT); checkT = null;
       appRoot.classList.remove('ready');
-      authScreen.classList.remove('hidden');
+      authScreen.classList.remove('hidden','syncing');
       authStatus.textContent = '';
     }
   });
