@@ -3818,6 +3818,9 @@ html[data-theme="light"] .q-bar-info .pos{color:color-mix(in srgb,var(--green) 8
 .sb2.sl3{background:color-mix(in srgb,var(--red) 11%,var(--surface));color:var(--red);border-color:color-mix(in srgb,var(--red) 28%,transparent)}
 .sb2.sa{background:var(--sunken);color:var(--muted);border-color:var(--border)}
 .ni2-pnl.zer,.ni2-pnl:not(.pos):not(.neg){font-size:14px;color:var(--muted);font-weight:600}
+.yc-ban{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 14px;padding:14px 16px;border-radius:var(--r);background:color-mix(in srgb,var(--accent) 8%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 30%,var(--border))}
+.yc-ban>div:first-child{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 300px}.yc-ban b{font-size:15px}.yc-ban span{font-size:13px;color:var(--muted);line-height:1.45}
+.yc-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -4634,6 +4637,8 @@ html[data-theme="light"] .q-bar-info .pos{color:color-mix(in srgb,var(--green) 8
  window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;if(r&&!/dynamically imported|Failed to fetch/i.test(r.message||''))log('promise: '+(r.message||r));});})();
 
 const I18N_ES={
+"Year-end file":"Archivo de cierre del año",
+"One file with everything plus the year's summary":"Un archivo con todo y el resumen del año",
 "Freebet turned into money":"Freebet convertida en dinero",
 "E.g. {#}":"P. ej. {#}",
 "Positive value (+EV)":"Valor positivo (+EV)",
@@ -7688,7 +7693,7 @@ function bankrollCardHtml(all){
   if(!t)return `<div class="br-card" id="brCard">
       <div class="br-head"><b>Track how your bankroll grows</b><span>Your bankroll today is at the top of Overview. Pick a start day to see, step by step, how much it has grown since then. From that day, each Set balance and bank expense also goes into its own month, instead of only into "Not in bets". Total Profit doesn't change.</span></div>
       <div class="br-start"><div><label class="fl">Start counting from</label><input type="date" id="brFrom" value="${today}" max="${today}"></div><button class="btn-reg" id="brStart">Start</button></div>
-      <div class="br-foot"><button class="link-btn" id="brBackup">Download a full backup (JSON)</button><button class="link-btn" id="brRestore" title="Brings back the bets that are in a backup file but not in the app. Nothing else changes.">Bring back bets from a backup</button></div>
+      <div class="br-foot"><button class="link-btn" id="brBackup">Download a full backup (JSON)</button><button class="link-btn" id="brRestore" title="Brings back the bets that are in a backup file but not in the app. Nothing else changes.">Bring back bets from a backup</button><button class="link-btn" id="brYearClose" title="One file with everything plus the year's summary">Year-end file</button></div>
     </div>`;
   const preAll=all.filter(e=>e.date<t.from&&!isHidden('month:'+e.date.slice(0,7)));
   const pre=preAll.reduce((a,e)=>a+e.profit,0),preSw=preAll.filter(e=>e.cat==='software').reduce((a,e)=>a+e.profit,0),preCost=preAll.filter(e=>e.cat==='cost').reduce((a,e)=>a+e.profit,0);
@@ -7719,7 +7724,7 @@ function bankrollCardHtml(all){
       <div class="br-edit" id="brEditBox" style="display:none">
         <div class="br-start"><div><label class="fl">Count from</label><input type="date" id="brFrom" value="${t.from}" max="${today}"></div><button class="btn-reg" id="brStart">Save</button><button class="btn-s" id="brReset" title="Take today's bankroll as the new starting point">Restart from now</button><button class="btn-s" id="brStop">Stop counting</button></div>
       </div>
-      <div class="br-foot"><button class="link-btn" id="brBackup">Download a full backup (JSON)</button><button class="link-btn" id="brRestore" title="Brings back the bets that are in a backup file but not in the app. Nothing else changes.">Bring back bets from a backup</button></div>
+      <div class="br-foot"><button class="link-btn" id="brBackup">Download a full backup (JSON)</button><button class="link-btn" id="brRestore" title="Brings back the bets that are in a backup file but not in the app. Nothing else changes.">Bring back bets from a backup</button><button class="link-btn" id="brYearClose" title="One file with everything plus the year's summary">Year-end file</button></div>
     </div>`;
 }
 // the bankroll card lives in Profit › Money & costs (#bankrollBox), not inside the hero: listen on the whole page
@@ -15464,7 +15469,7 @@ function renderDash(){
   dashLast={r,g,m,pm,roi,cap,prof,open};
   const kpis=[
     dashKpi('br','Bankroll actual',fmt(g.br.total)+' €','',`libre ${fmt(g.br.free,0)} · en juego ${fmt(g.br.play,0)}${g.br.bank?` · banco ${fmt(g.br.bank,0)}`:''}`),
-    dashKpi('total','Beneficio neto total',dSign(g.total),dCls(g.total),'casas − costes, todo el historial'),
+    (dashF.per==='year'&&!dashF.bk&&!dashF.cat&&!dashF.type)?dashKpi('total','Beneficio neto del año',dSign(since),dCls(since),'apuestas, ajustes y costes desde el 1 de enero'):dashKpi('total','Beneficio neto total',dSign(g.total),dCls(g.total),'casas − costes, todo el historial'),
     dashKpi('month','Beneficio del mes',dSign(g.month),dCls(g.month),'incluye costes del mes'),
     dashKpi('week','Últimos 7 días',dSign(g.week),dCls(g.week),'resultado de apuestas'),
     dashKpi('roi','ROI',dPct(roi),dCls(roi||0),dashF.bk||dashF.cat||dashF.type?'solo sin bookmaker, categoría ni tipo':r.from?'sobre el capital al inicio · aprox.':'sobre tu capital',filtered),
@@ -15523,6 +15528,7 @@ function renderDash(){
     :`<div class="dc-empty">Elige un periodo (este mes, 30 días…) para compararlo con el anterior de la misma duración.</div>`;
   box.innerHTML=`
     ${dashHeadHtml()}
+    ${yearCloseBannerHtml()}
     <div class="dash-kpis">${kpis.join('')}</div>
     ${dashFiltersHtml()}
     <div class="dash-sum">Mostrando <b>${m.n}</b> apuestas de ${esc(r.label)}${dashF.bk?` en <b>${esc(((D.casas||[]).find(x=>String(x.id)===String(dashF.bk))||{}).name||'')}</b>`:''} · resultado <b class="${dCls(m.R)}">${dSign(m.R)}</b></div>
@@ -15599,6 +15605,39 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-rkpdf]')){document.documentElement.classList.add('print-dash');setTimeout(()=>{window.print();},50);}
 });
 window.addEventListener('afterprint',()=>document.documentElement.classList.remove('print-dash'));
+// ── Year close: one file with everything (a full backup, so "Bring back bets from a backup" can insert it later) + the year's summary.
+// The year to close: in January it's last year; the rest of the time it's this year so far.
+function yearToClose(){const t=todayLocalISO(),y=+t.slice(0,4);return t.slice(5,7)==='01'?y-1:y;}
+function yearCloseSummary(y){
+  const from=y+'-01-01',to=y+'-12-31',ents=profitEntries().filter(e=>e.date>=from&&e.date<=to);
+  const sum=f=>ents.filter(f).reduce((a,e)=>a+e.profit,0);
+  const rows=dashRows({from,to,label:String(y)},{per:'custom',from,to,bk:'',cat:'',type:'',st:'settled'}),m=dashCompute(rows);
+  let renta=null;try{if(typeof rentaYear==='function'){const r=rentaYear(String(y));renta=r&&{net:r.net!=null?cents(r.net):undefined,declare:r.declare!=null?cents(r.declare):undefined};}}catch(e){}
+  return {year:y,createdAt:new Date().toISOString(),netProfit:cents(sum(()=>true)),betsResult:cents(m.R),bets:m.n,settled:m.nSet,pending:m.nPend,staked:cents(m.S),yield:m.y==null?null:Math.round(m.y*100)/100,
+    bankrollNow:bankrollParts().total,note:'Archivo de cierre de Bankroll: copia completa de tus datos + resumen del año. Para volver a meter sus apuestas: Dinero y costes → Recuperar apuestas de una copia.',renta};
+}
+function downloadYearClose(y){
+  y=y||yearToClose();const sm=yearCloseSummary(y);
+  const blob=new Blob([JSON.stringify(Object.assign({},D,{yearClose:sm}),null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`bankroll_cierre_${y}.json`;document.body.appendChild(a);a.click();a.remove();
+  try{localStorage.setItem('sb_yclose_'+y,new Date().toISOString());}catch(e){}
+  toast(`Cierre de ${y} descargado · ${dSign(sm.netProfit)}`);
+  if(typeof renderDash==='function'&&curPage==='profit')try{renderDash();}catch(e){}
+}
+// shown on the Panel from 28 Dec to the end of January until that year's file is downloaded
+function yearCloseBannerHtml(){
+  const t=todayLocalISO(),md=t.slice(5);if(!(md>='12-28'||t.slice(5,7)==='01'))return '';
+  const y=yearToClose();if(localStorage.getItem('sb_yclose_'+y)||localStorage.getItem('sb_yclose_hide_'+y))return '';
+  const ny=y+1,yearOn=dashF.per==='year';
+  return `<div class="yc-ban"><div><b>Cierre del año ${y}</b><span>Descarga un archivo con todo lo de ${y} (apuestas, casas, movimientos y su resumen). Se puede volver a meter en la app cuando quieras.${t.slice(0,4)==String(ny)&&!yearOn?` Y si quieres, mira ${ny} desde cero.`:''}</span></div>
+    <div class="yc-acts"><button type="button" class="dh-btn pri" data-yc-dl="${y}">Descargar cierre de ${y}</button>${t.slice(0,4)==String(ny)&&!yearOn?`<button type="button" class="dh-btn" data-yc-year>Ver ${ny} desde cero</button>`:''}<button type="button" class="dlink" data-yc-hide="${y}">Ahora no</button></div></div>`;
+}
+document.addEventListener('click',e=>{
+  const d=e.target.closest('[data-yc-dl]');if(d){downloadYearClose(+d.dataset.ycDl);return;}
+  if(e.target.closest('[data-yc-year]')){dashF.per='year';try{localStorage.setItem('sb_dash',JSON.stringify(dashF));}catch(err){}statsPer='year';try{localStorage.setItem('sb_stats_per','year');}catch(err){}renderDash();return;}
+  const h=e.target.closest('[data-yc-hide]');if(h){try{localStorage.setItem('sb_yclose_hide_'+h.dataset.ycHide,'1');}catch(err){}renderDash();return;}
+  if(e.target.closest('#brYearClose')){downloadYearClose();return;}
+});
 // header: greeting + today + quick actions
 function dashHeadHtml(){
   const h=new Date().getHours(),hi=h<6?'Buenas noches':h<14?'Buenos días':h<21?'Buenas tardes':'Buenas noches';
