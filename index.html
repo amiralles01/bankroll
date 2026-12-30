@@ -4494,6 +4494,7 @@ html.nav-mini .v7-sync span{display:none}
 
 /* ══ DESIGN v7 END ══ */
 </style>
+<link rel="stylesheet" href="./bankroll.css">
 </head>
 <body>
 
@@ -8107,7 +8108,7 @@ function renderSurebets(filter=''){
       (b.cashOut!=null&&!isVoid?`<div class="real-profit-row"><span class="real-profit-label">Cash out${Array.isArray(b.cashOutLegs)?' · '+b.legs.map((l,i)=>`${esc(l.house)} ${fmt(b.cashOutLegs[i]||0)} €`).join(' · '):` · ${fmt(b.cashOut)} €`}</span><span class="real-profit-val ${(b.profit||0)>=0?'':'neg'}">${(b.profit||0)>=0?'+':''}${fmt(b.profit||0)} €</span></div>`:'')+
       (realProfit!=null&&!isVoid?`<div class="real-profit-row"><span class="real-profit-label">✓ ${bothWon?'Middle hit · both':b.legs.filter((l,i)=>legWins(b,winnerIdx,i)).map(l=>esc(l.house)).join(' + ')} won — real profit</span><span class="real-profit-val${realProfit<0?' neg':''}">${realProfit>=0?'+':''}${fmt(realProfit)} €</span></div>`:'')
     : `<div style="padding:8px 15px;font-size:12px;color:var(--faint)">No leg breakdown (pre-loaded surebet)</div>`;
-    return`<div class="bi${flagOf(b)?' flagged-row':''}"${flagRowStyle(b)}><div class="bih"><div><div class="bie">${sbTagHtml(b,myTw)}${midPill(b)}${cntPill('sb',b)}${betIssuesChip(b,'sb')}${esc(b.event)}</div>${sbSubHtml(b,myTw)}${b.notes?`<div class="bi-note">${PEND_NOTE_IC}${esc(b.notes)}</div>`:''}${flagTag('sb',b)}<div class="bid">${fmtWhen(b.date,b.time)}${b.resolveDate?' → '+fmtDate(b.resolveDate):''}${catsOf(b).map(id=>` · <span class="type-badge-kind">${esc(catName(id))}</span>`).join('')}</div></div><div class="bim"><span class="pp2 ${pctCls}">${pctLabel}</span><span class="sb2 ${sCls}">${sLabel}</span><select class="ss" data-sid="${b.id}"><option value="pending" ${b.status==='pending'?'selected':''}>Pending</option><option value="won" ${b.status==='won'?'selected':''}>Won</option><option value="lost" ${b.status==='lost'?'selected':''}>Lost</option><option value="anulada" ${b.status==='anulada'?'selected':''}>Void</option></select>${flagIconBtn('sb',b)}<button class="bd2" data-edit-bid="${b.id}" title="Edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button>${hideBtnHtml('sb:'+b.id)}<button class="bd2" data-bid="${b.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button></div></div><div class="bl">${legsHtml}</div><div class="bf"><span class="bfl">Staked: ${fmt(b.totalStake||0)} € · Min. return: ${fmt(b.minReturn||0)} €</span><span class="bfr ${isVoid?'neu':(displayProfit>=0?'pos':'neg')}">${displayProfit>=0?'+':''}${fmt(displayProfit)} €</span></div></div>`;
+    return`<div class="bi${flagOf(b)?' flagged-row':''}"${flagRowStyle(b)}><div class="bih"><div><div class="bie">${sbTagHtml(b,myTw)}${midPill(b)}${cntPill('sb',b)}${betIssuesChip(b,'sb')}${esc(b.event)}</div>${sbSubHtml(b,myTw)}${b.notes?`<div class="bi-note">${PEND_NOTE_IC}${esc(b.notes)}</div>`:''}${flagTag('sb',b)}<div class="bid">${fmtWhen(b.date,b.time)}${b.resolveDate?' → '+fmtDate(b.resolveDate):''}${catsOf(b).map(id=>` · <span class="type-badge-kind">${esc(catName(id))}</span>`).join('')}</div></div><div class="bim"><span class="pp2 ${pctCls}">${pctLabel}</span><span class="sb2 ${sCls}">${sLabel}</span><select class="ss" data-sid="${b.id}"><option value="pending" ${b.status==='pending'?'selected':''}>Pending</option><option value="won" ${b.status==='won'?'selected':''}>Won</option><option value="lost" ${b.status==='lost'?'selected':''}>Lost</option><option value="anulada" ${b.status==='anulada'?'selected':''}>Void</option></select><details class="br-actions"><summary aria-label="Acciones de la apuesta" title="Acciones"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></summary><div>${flagIconBtn('sb',b)}<button class="bd2" data-edit-bid="${b.id}" title="Edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button>${hideBtnHtml('sb:'+b.id)}<button class="bd2" aria-label="Eliminar" data-bid="${b.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button></div></details></div></div><div class="bl">${legsHtml}</div><div class="bf"><span class="bfl">Staked: ${fmt(b.totalStake||0)} € · Min. return: ${fmt(b.minReturn||0)} €</span><span class="bfr ${isVoid?'neu':(displayProfit>=0?'pos':'neg')}">${displayProfit>=0?'+':''}${fmt(displayProfit)} €</span></div></div>`;
   }).join('')+betsMoreHtml('sb',visible.length,page.length)+hiddenPanelHtml('sb',hidden.map(b=>({key:'sb:'+b.id,label:b.event||'(No event)'})));
   watchBetsMore(list);
 }
@@ -8303,7 +8304,7 @@ function renderNormals(filter=''){
       pnlHtml=`<div class="ni2-pnl ${pCls}">${s}${fmt(p)} €</div>`;
     }
     const statusSelect=hasStatus?`<select class="ns" data-nid="${n.id}"><option value="pending" ${n.status==='pending'?'selected':''}>Pending</option><option value="won" ${n.status==='won'?'selected':''}>Won</option><option value="lost" ${n.status==='lost'?'selected':''}>Lost</option><option value="anulada" ${n.status==='anulada'?'selected':''}>Void</option></select>`:'';
-    return`<div class="ni2${flagOf(n)?' flagged-row':''}"${flagRowStyle(n)}><div class="ni2-left"><div class="ni2-ev">${betIssuesChip(n,'nm')}${esc(n.event)}${n.house?` <span style="font-weight:500;color:var(--faint);font-size:12px">· ${esc(n.house)}</span>`:''}</div>${n.pick?`<div class="sb-sub">${mktChip(n.pick)}</div>`:''}<div class="ni2-meta"><span>${fmtWhen(n.date,n.time)}</span>${nmPill(n)}${hasStatus?`<span class="sb2 ${sCls}">${sLabel}</span>`:''}${catsOf(n).map(id=>`<span class="type-badge-kind">${esc(catName(id))}</span>`).join('')}</div>${oddStakeLine}${n.notes?`<div class="ni2-note">${esc(n.notes)}</div>`:''}${flagTag('nm',n)}</div><div class="ni2-right">${statusSelect}${pnlHtml}</div><div style="display:flex;gap:4px;margin-top:2px">${flagIconBtn('nm',n)}<button class="bd2" data-edit-nid="${n.id}" title="Edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button>${hideBtnHtml('nm:'+n.id)}<button class="bd2" data-nid="${n.id}" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button></div></div>`;
+    return`<div class="ni2${flagOf(n)?' flagged-row':''}"${flagRowStyle(n)}><div class="ni2-left"><div class="ni2-ev">${betIssuesChip(n,'nm')}${esc(n.event)}${n.house?` <span style="font-weight:500;color:var(--faint);font-size:12px">· ${esc(n.house)}</span>`:''}</div>${n.pick?`<div class="sb-sub">${mktChip(n.pick)}</div>`:''}<div class="ni2-meta"><span>${fmtWhen(n.date,n.time)}</span>${nmPill(n)}${hasStatus?`<span class="sb2 ${sCls}">${sLabel}</span>`:''}${catsOf(n).map(id=>`<span class="type-badge-kind">${esc(catName(id))}</span>`).join('')}</div>${oddStakeLine}${n.notes?`<div class="ni2-note">${esc(n.notes)}</div>`:''}${flagTag('nm',n)}</div><div class="ni2-right">${statusSelect}${pnlHtml}</div><div style="display:flex;gap:4px;margin-top:2px"><details class="br-actions"><summary aria-label="Acciones de la apuesta" title="Acciones"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></summary><div>${flagIconBtn('nm',n)}<button class="bd2" data-edit-nid="${n.id}" title="Edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button>${hideBtnHtml('nm:'+n.id)}<button class="bd2" aria-label="Eliminar" data-nid="${n.id}" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button></div></details></div></div>`;
   }).join('')+`</div>`+betsMoreHtml('nb',visible.length,page.length)+hiddenPanelHtml('nb',hidden.map(n=>({key:'nm:'+n.id,label:n.event||'(No event)'})));
   watchBetsMore(list);
 }
@@ -16033,7 +16034,7 @@ const DASH_TYPES=[['surebet','Surebets','#34D399'],['middle','Middles','#F59E0B'
 const DASH_TYPE_OF=Object.fromEntries(DASH_TYPES.map(([k,l,c])=>[k,{l,c}]));
 const DASH_PERS=[['all','Todo'],['year','Este año'],['month','Este mes'],['lastm','Mes pasado'],['30d','30 días'],['7d','7 días'],['custom','Fechas']];
 let dashF=(()=>{try{return Object.assign({per:'all',from:'',to:'',bk:'',cat:'',type:'',st:'settled'},JSON.parse(localStorage.getItem('sb_dash')||'{}'));}catch(e){return {per:'all',from:'',to:'',bk:'',cat:'',type:'',st:'settled'};}})();
-let dashEvo='profit'; // the first chart: cumulative profit or bankroll snapshots
+let dashEvo='br'; // the first chart: cumulative profit or bankroll snapshots
 function dashSaveF(){try{localStorage.setItem('sb_dash',JSON.stringify(dashF));}catch(e){}}
 function dashRange(f=dashF){
   const t=todayLocalISO(),ym=t.slice(0,7);
@@ -16379,8 +16380,8 @@ function renderDash(){
   box.innerHTML=`
     ${dashHeadHtml()}
     ${dxBarHtml(m,r)}
-    ${yearCloseBannerHtml()}
     ${hero}
+    ${yearCloseBannerHtml()}
     ${dashActivityHtml(g)}
     <div class="dash-grid">${dashWArrange(Wv)}
     </div><div class="dtip" id="dashTip" role="tooltip" hidden></div>`;
@@ -16393,7 +16394,7 @@ function dxBarHtml(m,r){
   const sel=full.slice(full.indexOf('<div class="df-sel">'),full.lastIndexOf('</div></div>'))+'</div>';
   const dates=f.per==='custom'?full.slice(full.indexOf('<div class="df-dates">'),full.indexOf('<div class="df-sel">')):'';
   const bkName=f.bk?(((D.casas||[]).find(x=>String(x.id)===String(f.bk))||{}).name||''):'';
-  return `<div class="dx-bar"><div class="dx-bl"><div class="df-pers dseg" role="group" aria-label="Periodo">${DASH_PERS.map(([k,l])=>`<button type="button" class="df-p${f.per===k?' on':''}" data-dper="${k}" aria-pressed="${f.per===k}">${l}</button>`).join('')}</div>
+  return `<div class="dx-bar"><div class="dx-bl"><select class="br-period" aria-label="Periodo">${DASH_PERS.map(([k,l])=>`<option value="${k}" ${f.per===k?'selected':''}>${l}</option>`).join('')}</select><div class="df-pers dseg" role="group" aria-label="Periodo">${DASH_PERS.map(([k,l])=>`<button type="button" class="df-p${f.per===k?' on':''}" data-dper="${k}" aria-pressed="${f.per===k}">${l}</button>`).join('')}</div>
     <button type="button" class="dh-btn dx-fbtn${active?' on':''}" data-dxf aria-expanded="${dxFOpen}"><svg class="v7i" viewBox="0 0 24 24"><path d="M3 5h18M6 12h12M10 19h4"/></svg>Filtros${active?` <b>${active}</b>`:''}</button></div>
     <button type="button" class="dh-btn dx-cust" data-dw-edit><svg class="v7i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Personalizar</span></button>
     ${dates?`<div class="dx-dates">${dates}</div>`:''}
@@ -16500,6 +16501,19 @@ function dashHeadHtml(){
     <button type="button" class="dh-btn" data-dgo="pendientes">Pendientes${pn?` <b>${pn}</b>`:''}</button><button type="button" class="dh-btn" data-dgo="movimientos">Movimientos</button></div></div>`;
 }
 // recent activity: last bets, last money movements, where the money is
+// Positive balances only. The legend below retains percentages of the net bankroll.
+function allocationRing(rows){
+  if(!rows.length)return '';
+  const total=rows.reduce((sum,row)=>sum+row.total,0);
+  let edge=0;
+  const stops=rows.slice(0,5).map((row,i)=>{
+    const start=edge;
+    edge+=100*row.total/total;
+    return 'var(--slice-'+i+') '+start+'% '+edge+'%';
+  });
+  if(rows.length>5)stops.push('var(--border2) '+edge+'%');
+  return '<div class="br-allocation" aria-hidden="true" style="background:conic-gradient('+stops.join(',')+')"><strong>'+rows.length+'<small>Cuentas</small></strong></div>';
+}
 function dashActivityHtml(g){
   const items=[...visibleBets().map(b=>({k:'sb',x:b})),...visibleNormals().map(n=>({k:'nm',x:n}))].sort((a,b)=>(b.x.id||0)-(a.x.id||0)).slice(0,6);
   const stTxt={pending:'Pendiente',won:'Ganada',lost:'Perdida',anulada:'Anulada'};
@@ -16511,7 +16525,7 @@ function dashActivityHtml(g){
   const moves=mv.length?mv.map(m=>`<div class="da-r"><div class="da-i"><b>${esc(m.label)}</b><span>${esc(m.c.name)} · ${fmtDate(m.date)}${m.pending?' · pendiente':''}</span></div><div class="da-v"><b class="mvc-${m.cls}">${m.cls==='tr'?'':m.amt>0?'+':'−'}${fmt(Math.abs(m.amt))} €</b></div></div>`).join(''):'<div class="dc-empty">Sin depósitos ni retiradas todavía.</div>';
   const br=g.br;
   const hs=br.rows.filter(r=>r.total>0.004),hmax=hs.length?hs[0].total:1,top=hs.slice(0,7);
-  const dist=br.total>0?`<div class="da-top v7">${top.map(r=>`<div data-tip="${esc(r.c.name+': '+fmt(r.total)+' € · libre '+fmt(r.bal||0)+' € · en juego '+fmt(r.play||0)+' €')}"><span>${esc(r.c.name)}${r.bank?'<em>banco</em>':''}</span><i><u style="width:${(r.total/hmax*100).toFixed(1)}%"></u></i><b>${fmt(r.total,0)} €</b><small>${fmt(r.total/br.total*100,0)} %</small></div>`).join('')}</div>${hs.length>top.length?`<button type="button" class="dlink" data-dgo="casas">y ${hs.length-top.length} más</button>`:''}`:'<div class="dc-empty v7e"><b>Sin dinero en casas</b>Añade tus bookmakers para ver dónde está tu dinero.<button type="button" class="dh-btn" data-dgo="casas">Ir a Bookmakers</button></div>';
+  const dist=br.total>0?`${allocationRing(hs)}<div class="da-top v7">${top.map(r=>`<div data-tip="${esc(r.c.name+': '+fmt(r.total)+' € · libre '+fmt(r.bal||0)+' € · en juego '+fmt(r.play||0)+' €')}"><span>${esc(r.c.name)}${r.bank?'<em>banco</em>':''}</span><i><u style="width:${(r.total/hmax*100).toFixed(1)}%"></u></i><b>${fmt(r.total,0)} €</b><small>${fmt(r.total/br.total*100,0)} %</small></div>`).join('')}</div>${hs.length>top.length?`<button type="button" class="dlink" data-dgo="casas">y ${hs.length-top.length} más</button>`:''}`:'<div class="dc-empty v7e"><b>Sin dinero en casas</b>Añade tus bookmakers para ver dónde está tu dinero.<button type="button" class="dh-btn" data-dgo="casas">Ir a Bookmakers</button></div>';
   const A=dashWArrange([['act-bets',`<section class="dcard"><header><h3>Últimas apuestas</h3><button type="button" class="dlink" data-dgo="bets">Ver todas</button></header>${bets}</section>`],
     ['act-moves',`<section class="dcard"><header><h3>Movimientos recientes</h3><button type="button" class="dlink" data-dgo="movimientos">Ver todos</button></header>${moves}</section>`],
     ['act-dist',`<section class="dcard"><header><h3>Por bookmaker</h3><button type="button" class="dlink" data-dgo="casas">Ver todas</button></header>${dist}</section>`]]);
@@ -17742,6 +17756,9 @@ function emailToPath(email) {
         }
       }
       authScreen.classList.add('hidden');authScreen.classList.remove('syncing');
+      if(curPage==='calc' && !hideProfit && !location.search && !location.hash && !document.getElementById('q-event').value){
+        try{navTo('profit:dash');}catch(error){console.error(error);}
+      }
       appRoot.classList.add('ready');
     } else {
       clearProfileUI();
@@ -17756,5 +17773,6 @@ function emailToPath(email) {
   });
 })();
 </script>
+<script src="./interface.js"></script>
 </body>
 </html>
