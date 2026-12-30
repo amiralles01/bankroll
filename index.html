@@ -3638,7 +3638,7 @@ body{font-family:var(--font);font-feature-settings:"tnum" 1,"cv11" 1;-webkit-fon
 .pend-day-h::before{background:var(--tone,var(--border2))!important;box-shadow:none!important}
 
 /* ── v6 navigation: left sidebar on desktop (≥ 821px), icon rail when collapsed or on small laptops ── */
-@media(min-width:821px){
+@media(min-width:601px){
   .app{flex-direction:row!important}
   .sidebar{position:sticky!important;top:0;height:100vh;height:100dvh;width:248px!important;flex:0 0 248px;flex-direction:column!important;align-items:stretch!important;gap:0!important;
     padding:14px 12px 12px!important;background:var(--surface)!important;border-right:1px solid var(--border)!important;color:var(--text);overflow:visible;z-index:30;transition:width var(--dur) var(--ease),flex-basis var(--dur) var(--ease)}
@@ -3678,7 +3678,7 @@ body{font-family:var(--font);font-feature-settings:"tnum" 1,"cv11" 1;-webkit-fon
   html.nav-mini .nav-group+.ni{margin-top:12px!important}
   html.nav-mini .sb-account{padding:6px!important;display:flex;justify-content:center}
 }
-@media(min-width:821px) and (max-width:1100px){
+@media(min-width:601px) and (max-width:1100px){
   .sidebar{width:68px!important;flex-basis:68px}
   .sb-word,.ni-l,.ni .nb,.nav-group,.sb-account .profile-info,.nav-mini-btn{display:none!important}
   .sb-brand{justify-content:center;padding:4px 0 12px!important}
@@ -4010,7 +4010,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{box-shadow:var(-
 
 /* ═════════ SHELL ═════════ */
 .main{background:var(--bg)!important}
-@media(min-width:821px){
+@media(min-width:601px){
   .sidebar{width:244px!important;flex:0 0 244px;background:var(--bg)!important;border-right:1px solid var(--border)!important;padding:16px 12px 12px!important}
   .sb-brand{padding:2px 6px 18px!important;gap:10px;min-height:40px}
   .sb-mark{width:28px;height:28px}
@@ -4036,7 +4036,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{box-shadow:var(-
   .sb-account{border:1px solid var(--border)!important;background:var(--surface)!important;border-radius:var(--r)!important;box-shadow:var(--sh-xs)}
   .sidebar,.sidebar .nav{transition:width var(--dur-2) var(--ease-out),flex-basis var(--dur-2) var(--ease-out)}
 }
-@media(min-width:821px) and (max-width:1100px){.ni.ni-primary::after{display:none}}
+@media(min-width:601px) and (max-width:1100px){.ni.ni-primary::after{display:none}
+  .sidebar{width:68px!important;flex:0 0 68px!important;padding:14px 10px 12px!important}
+  .sb-brand{justify-content:center!important;padding:2px 0 14px!important}
+  .ni,.ni.ni-primary{justify-content:center!important;padding:0!important}
+  .ni.ni-primary{width:44px;margin:0 auto 6px!important}
+  .v7-sync span{display:none}.v7-sync{justify-content:center}}
 /* page header: compact, sticky, quiet */
 .ph{position:sticky;top:0;z-index:20;padding:18px max(32px,calc((100% - 1240px)/2)) 16px!important;min-height:0!important;background:color-mix(in srgb,var(--bg) 86%,transparent)!important;-webkit-backdrop-filter:saturate(1.2) blur(14px);backdrop-filter:saturate(1.2) blur(14px);border-bottom:1px solid var(--border)!important;align-items:center!important}
 .ph-title{font-size:var(--fs-2xl)!important;font-weight:650!important;letter-spacing:-.022em!important;line-height:1.2!important}
@@ -4063,7 +4068,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{box-shadow:var(-
   .tab.active{color:var(--text)!important}
   .tab.active svg{color:var(--text)!important}
   .tab-fab{background:var(--primary)!important;color:var(--primary-ink)!important;border-radius:16px!important;box-shadow:0 0 0 4px var(--surface),0 8px 18px -6px rgba(17,19,22,.45)!important}
-  .tab-fab svg{color:var(--primary-ink)!important}
+  .tab-fab svg,.tab.active .tab-fab svg{color:var(--primary-ink)!important;stroke:var(--primary-ink)!important}
 }
 
 /* ═════════ BUTTONS ═════════ */
@@ -4461,6 +4466,31 @@ html.nav-mini .v7-sync span{display:none}
 @media(max-width:820px){.sk-side{display:none}.sk-main{padding:16px}.sk-row{grid-template-columns:1fr}.sk-card{display:none}.sk-4{grid-template-columns:1fr 1fr}.sk-hero{height:200px}}
 @media(prefers-reduced-motion:reduce){.sk{animation:none!important}}
 .empty .v7-cta svg,.empty .v7-cta .v7i{width:15px!important;height:15px!important;margin:0!important;padding:0!important;background:none!important;border-radius:0!important;color:currentColor!important;opacity:1!important;stroke-width:1.9!important}
+/* Phones: chip rows and tab rows wrap instead of scrolling sideways */
+@media(max-width:820px){
+  #subTabs.subtabs{gap:0!important;justify-content:flex-start}
+  #subTabs.subtabs button{padding:0 7px!important;font-size:13px!important}#subTabs.subtabs button.on::after{left:5px;right:5px}
+  .df-pers.dseg,#statsPer.dt-chips,#betsDays.pend-days,#calcTabs.calc-tabs,.mv-per,.mv-scope{flex-wrap:wrap!important;overflow:visible!important;max-width:100%!important;row-gap:4px}
+  .df-pers.dseg{display:flex!important;height:auto!important}
+
+}
+/* Panel · "Por tipo" table → stacked rows on phones (no sideways scroll) */
+@media(max-width:600px){
+  .dt-wrap{overflow:visible!important}
+  .dt-wrap .dtab,.dt-wrap .dtab tbody{display:block;width:100%!important;min-width:0!important}
+  .dt-wrap .dtab thead{display:none}
+  .dt-wrap .dtab tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;padding:12px 14px;border-top:1px solid var(--border)}
+  .dt-wrap .dtab tr:first-child{border-top:0}
+  .dt-wrap .dtab td{display:flex;flex-direction:column;padding:0!important;border:0!important;text-align:left!important;font-size:13.5px;min-width:0}
+  .dt-wrap .dtab td:first-child{grid-column:1/-1;flex-direction:row;font-weight:600}
+  .dt-wrap .dtab td[colspan]{grid-column:1/-1}
+  .dt-wrap .dtab td:nth-child(n+2)::before{font-size:11px;font-weight:500;color:var(--faint);margin-bottom:1px}
+  .dt-wrap .dtab td:nth-child(2)::before{content:"Apuestas"}.dt-wrap .dtab td:nth-child(3)::before{content:"Apostado"}.dt-wrap .dtab td:nth-child(4)::before{content:"Resultado"}
+  .dt-wrap .dtab td:nth-child(5)::before{content:"Yield"}.dt-wrap .dtab td:nth-child(6)::before{content:"Win rate"}.dt-wrap .dtab td:nth-child(7)::before{content:"Cuota media"}
+}
+/* Bookmakers summary strip: values never cut off on desktop */
+@media(min-width:601px){#casasStats.stats{grid-template-columns:repeat(4,minmax(0,1fr))!important}#casasStats.stats>.sc{box-shadow:-1px 0 0 var(--border),0 -1px 0 var(--border)!important}}
+#casasStats .sv2{font-size:clamp(18px,1.6vw,22px)!important;white-space:nowrap}
 
 /* ══ DESIGN v7 END ══ */
 </style>
