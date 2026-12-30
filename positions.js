@@ -1,5 +1,6 @@
 ﻿// Current commitments are independent of historical performance filters.
 const positions = (() => {
+  let mapMode = false;
   let page = 0, selected = null, snapshot = [];
   const pageSize = 3;
   const money = n => fmt(n) + ' €';
@@ -24,7 +25,11 @@ const positions = (() => {
     }
     visibleBets().forEach(b=>add(b,'sb',b.legs||[]));
     visibleNormals().forEach(n=>add(n,'nm',[n]));
-    return groups.sort((a,b)=>b.value-a.value || b.item.id-a.item.id);
+    function closing(g){
+      const x=g.item;
+      return (x.date||'9999-12-31')+'T'+(x.time||'24:00');
+    }
+    return groups.sort((a,b)=>closing(a).localeCompare(closing(b))||b.value-a.value);
   }
 
   function scenarios({item:x,kind}) {
@@ -50,9 +55,24 @@ const positions = (() => {
   function inspector(g) {
     const name=g.item.event||'Sin evento';
     const rows=scenarios(g).filter(([,n])=>Number.isFinite(n));
-    return '<div class="pv-inspect" aria-live="polite"><small>Neto por escenario</small><h3>'+esc(name)+'</h3>'+
+    const legs=[...g.amounts.values()].map(l=>esc(l.name)+' '+money(l.value)).join(' + ');
+    return '<div class="pv-inspect" aria-live="polite"><small>Neto por escenario</small><h3>'+esc(name)+'</h3><p>'+legs+'</p>'+
       (rows.length?rows.map(([label,n])=>'<div><span>'+esc(label)+'</span><b class="'+(n<0?'pv-loss':n>0?'pv-win':'')+'">'+esc(dSign(n))+'</b></div>').join(''):'<p>Faltan datos para estimar el resultado.</p>')+
       '<button data-dgo="pendientes">Ver pendientes</button></div>';
+  }
+
+  function ledger(shown,active){
+    return '<div class="book-lines"><div class="book-label"><span>Fecha</span><span>Evento</span><span>Casas</span><span>En juego</span></div>'+
+      shown.map((g,i)=>{
+        const x=g.item;
+        const names=[...g.amounts.values()].map(l=>l.name).join(' / ');
+        const type=g.kind==='sb'?(x.mid?'Middle':'Surebet'):(x.type||'Simple');
+        const date=x.date===todayLocalISO()?'Hoy':x.date?fmtDate(x.date):'Sin fecha';
+        return '<button type="button" class="book-item" data-position="'+i+'" aria-pressed="'+(g===active)+'">'+
+          '<span>'+esc(date)+(x.time?'<small>≈ '+esc(String(x.time))+'</small>':'')+'</span>'+
+          '<span><b>'+esc(x.event||'Sin evento')+'</b><small>'+esc(type)+'</small></span>'+
+          '<span>'+names+'</span><b>'+money(g.value)+'</b></button>';
+      }).join('')+'</div>';
   }
 
   function draw(){
@@ -92,7 +112,10 @@ const positions = (() => {
       return '<button aria-label="'+esc([x.event||'Sin evento',t,money(g.value),accounts].join(', '))+'" '+at(g)+' class="pv-c'+i+'" data-position="'+i+'" aria-pressed="'+(g===active)+'"><small>'+esc(t)+'</small><span title="'+esc(x.event||'')+'">'+esc(x.event||'Sin evento')+'</span><b>'+money(g.value)+'</b></button>'
     }).join('');
     const pagination=snapshot.length>pageSize?'<div class="pv-pager"><button data-shift="-1" aria-label="Anteriores" '+(!page?'disabled':'')+'>‹</button><small>'+(page*pageSize+1)+'–'+(page*pageSize+shown.length)+' de '+snapshot.length+' · '+money(total)+'</small><button data-shift="1" aria-label="Siguientes" '+((page+1)*pageSize>=snapshot.length?'disabled':'')+'>›</button></div>':'';
-    return '<div class="pv-map"><div class="pv-title"><h3>Posiciones abiertas</h3>'+pagination+'</div><div class="pv-flow" style="height:'+height+'px"><div>'+source+'</div><svg aria-hidden="true" viewBox="0 0 500 '+height+'" preserveAspectRatio="none">'+paths.join('')+'</svg><div>'+target+'</div></div></div>'+inspector(active);
+    const switcher='<div class="pv-views"><button data-layout="list" aria-pressed="'+!mapMode+'">Lista</button><button data-layout="map" aria-pressed="'+mapMode+'">Mapa</button></div>';
+    const diagram='<div class="pv-flow" style="height:'+height+'px"><div>'+source+'</div><svg aria-hidden="true" viewBox="0 0 500 '+height+'" preserveAspectRatio="none">'+paths.join('')+'</svg><div>'+target+'</div></div>';
+    return '<div class="pv-map"><div class="pv-title"><h3>Posiciones abiertas</h3>'+switcher+'</div>'+
+      (mapMode?diagram:ledger(shown,active))+pagination+'</div>'+inspector(active);
   }
   function html(br){
     snapshot=collect();
@@ -103,15 +126,16 @@ const positions = (() => {
     return note+'<section id="pv">'+draw()+'</section>';
   }
   document.addEventListener('click',e=>{
-    const button=e.target.closest('#pv [data-position],#pv [data-shift]');
+    const button=e.target.closest('#pv [data-position],#pv [data-shift],#pv [data-layout]');
     if(!button)return;
-    const {position,shift}=button.dataset;
-    if(shift){page+=Number(shift);selected=null;}
+    const {position,shift,layout}=button.dataset;
+    if(layout)mapMode=layout==='map';
+    else if(shift){page+=Number(shift);selected=null;}
     else selected=snapshot[page*pageSize+Number(position)].key;
     const el=document.getElementById('pv');
     el.innerHTML=draw();
     const next=shift && el.querySelector('[data-shift="'+shift+'"]:not(:disabled)');
-    (next || el.querySelector('[aria-pressed=true]'))?.focus({preventScroll:true});
+    (next || el.querySelector(layout?'[data-layout][aria-pressed=true]':'[data-position][aria-pressed=true]'))?.focus({preventScroll:true});
   });
   return {html};
 })();

@@ -4499,13 +4499,13 @@ html.nav-mini .v7-sync span{display:none}
 <body>
 
 <div id="authScreen">
-  <div class="auth-box">
+  <div class="auth-box"><div class="ledger-brand">
     <svg class="auth-mark" viewBox="0 0 32 32" aria-hidden="true"><path style="fill:var(--accent)" d="M1 4h6c9 0 10 9 18 9h6v6h-6C13 19 13 10 7 10H1zM1 22h6c3 0 5-2 7-4l5 4c-4 4-7 6-12 6H1z"/></svg>
-    <div class="auth-title">Bankroll</div>
-    <div class="auth-sub">Your bets, bookmakers and profit — synced across devices.</div>
+    <div class="auth-title">Bankroll</div></div><h1>Tu cuenta</h1>
+    <div class="auth-sub">Consulta tus saldos, revisa las posiciones abiertas y registra resultados desde cualquier dispositivo.</div>
     <button class="auth-btn" id="googleLoginBtn">
       <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
-      Sign in with Google
+      Continuar con Google
     </button>
     <div class="auth-status" id="authStatus"></div>
   </div>
@@ -4528,7 +4528,7 @@ html.nav-mini .v7-sync span{display:none}
   <nav class="nav">
     <div class="ni ni-primary active" data-page="calc" title="Nueva apuesta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg><span class="ni-l">Nueva apuesta</span></div>
     <div class="nav-group">General</div>
-    <div class="ni ni-profit" data-page="profit:dash" title="Panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="ni-l">Panel</span></div>
+    <div class="ni ni-profit" data-page="profit:dash" title="Patrimonio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="ni-l">Patrimonio</span></div>
     <div class="ni ni-profit" data-page="perfil" title="Estadísticas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span class="ni-l">Estadísticas</span></div>
     <div class="nav-group">Operativa</div>
     <div class="ni" data-page="bets" title="Apuestas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span class="ni-l">Apuestas</span><span class="nb" id="betsCount">0</span></div>
@@ -4538,7 +4538,7 @@ html.nav-mini .v7-sync span{display:none}
     <div class="ni ni-profit" data-page="profit:overview" title="Bankroll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v14a2 2 0 0 0 2 2h15V7"/><circle cx="16" cy="14" r="1.2"/></svg><span class="ni-l">Bankroll</span></div>
     <div class="ni" data-page="movimientos" title="Movimientos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg><span class="ni-l">Movimientos</span></div>
     <div class="ni ni-profit" data-page="profit:money" title="Dinero y costes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="7" y1="15" x2="10" y2="15"/></svg><span class="ni-l">Dinero y costes</span></div>
-    <div class="nav-group">Herramientas</div>
+    <button class="nav-group ledger-fold" type="button" aria-expanded="true">Herramientas</button>
     <div class="ni" data-page="calculadoras" title="Calculadoras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6.5" x2="16" y2="6.5"/><circle cx="8.5" cy="11.5" r=".6"/><circle cx="12" cy="11.5" r=".6"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="8.5" cy="15" r=".6"/><circle cx="12" cy="15" r=".6"/><circle cx="15.5" cy="15" r=".6"/><circle cx="8.5" cy="18.5" r=".6"/><circle cx="12" cy="18.5" r=".6"/><circle cx="15.5" cy="18.5" r=".6"/></svg><span class="ni-l">Calculadoras</span></div>
     <div class="ni" data-page="presets" title="Stakes guardados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="ni-l">Stakes guardados</span><span class="nb" id="presetsCount">0</span></div>
     <div class="ni" data-page="categorias" title="Categorías"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 11 3.8A2 2 0 0 0 9.6 3.2H4a1 1 0 0 0-1 1v5.6a2 2 0 0 0 .6 1.4l9.6 9.6a2 2 0 0 0 2.8 0l4.6-4.6a2 2 0 0 0 0-2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg><span class="ni-l">Categorías</span></div>
@@ -4576,7 +4576,7 @@ html.nav-mini .v7-sync span{display:none}
       <div class="nbt-wrap" id="nbTypes">
         <button class="nbt active" data-bt="Surebet"><span class="nbt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></span><span class="nbt-tx"><span class="nbt-t">Surebet</span><span class="nbt-d">Arbitrage across bookmakers</span></span></button>
         <button class="nbt" data-bt="Normal"><span class="nbt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg></span><span class="nbt-tx"><span class="nbt-t">Normal</span><span class="nbt-d">Single bet, own money</span></span></button>
-        <button class="nbt" data-bt="Freebet"><span class="nbt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span><span class="nbt-tx"><span class="nbt-t">Freebet</span><span class="nbt-d">Bonus bet, stake not returned</span></span></button>
+        <button class="nbt" data-bt="Freebet"><span class="nbt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg></span><span class="nbt-tx"><span class="nbt-t">Freebet</span><span class="nbt-d">Bono sin devolución</span></span></button>
                 <button class="nbt" data-bt="Middle"><span class="nbt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 8 3 12 7 16"/><polyline points="17 8 21 12 17 16"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="12" y1="6" x2="12" y2="18"/></svg></span><span class="nbt-tx"><span class="nbt-t">Middle</span><span class="nbt-d">Two lines, both can win</span></span></button>
       </div>
       <div style="display:flex;flex-direction:column;gap:13px">
@@ -4668,8 +4668,8 @@ html.nav-mini .v7-sync span{display:none}
                 <div class="rp" id="roundPills">
                   <button class="rpb active" data-mode="exact">Exact</button>
                   <button class="rpb" data-mode="1">1 €</button>
-                  <button class="rpb" data-mode="0.5">0.50</button>
-                  <button class="rpb" data-mode="0.25">0.25</button>
+                  <button class="rpb" data-mode="0.5">0,50</button>
+                  <button class="rpb" data-mode="0.25">0,25</button>
                   <button class="rpb" data-mode="custom">Custom</button>
                 </div>
               </div>
@@ -4692,14 +4692,14 @@ html.nav-mini .v7-sync span{display:none}
     <div id="page-bets" class="fw" style="display:none">
       <div class="seg" id="betsTabs">
         <button class="seg-b active" data-bview="surebets"><svg style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>Surebets <span class="nb" id="sbCount">0</span></button>
-        <button class="seg-b" data-bview="normales"><svg style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>Normal, freebets &amp; combis <span class="nb" id="nbCount">0</span></button>
+        <button class="seg-b" data-bview="normales"><svg style="width:15px;height:15px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg><span class="bet-long">Normal, freebets &amp; combis</span><span class="bet-short">Otras apuestas</span> <span class="nb" id="nbCount">0</span></button>
         <button class="ph-new" id="betsNewBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>New bet</span></button>
       </div>
       <div class="pend-days" id="betsDays"></div>
     <!-- ═══ SUREBETS PAGE ═══ -->
     <div id="page-surebets" class="fw">
-      <div class="stats" id="sbStats"></div>
-      <div class="tb">
+      <details class="book-stats"><summary>Resumen de surebets</summary><div class="stats" id="sbStats"></div></details>
+      <div class="book-tools"><div class="tb">
         <input type="text" id="sbSearch" placeholder="Search event or bookmaker…">
         <button class="btn-s" id="sbCsv" title="Spreadsheet for Excel / Google Sheets (the day filter applies)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="12" y1="3" x2="12" y2="21"/></svg>Excel</button>
         <button class="btn-s tb-morebtn" data-tbmore="sb" title="Export / import JSON">More</button>
@@ -4710,14 +4710,14 @@ html.nav-mini .v7-sync span{display:none}
         <button class="btn-s" id="jsonImportOpenSb" title="Paste JSON manually"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Paste JSON</button>
         </span>
       </div>
-      <div class="bf-row" id="sbFilt"></div>
+      <button type="button" class="book-filter" aria-controls="sbFilt" aria-expanded="false">Filtros</button><div class="bf-row" id="sbFilt"></div></div>
       <div id="sbList"></div>
     </div>
 
     <!-- ═══ NORMALES PAGE ═══ -->
     <div id="page-normales" class="fw" style="display:none">
-      <div class="stats" id="nbStats"></div>
-      <div class="tb">
+      <details class="book-stats"><summary>Resumen de apuestas</summary><div class="stats" id="nbStats"></div></details>
+      <div class="book-tools"><div class="tb">
         <input type="text" id="nbSearch" placeholder="Search event…">
         <button class="btn-s" id="nbCsv" title="Spreadsheet for Excel / Google Sheets (the day filter applies)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="12" y1="3" x2="12" y2="21"/></svg>Excel</button>
         <button class="btn-s tb-morebtn" data-tbmore="nb" title="Export / import JSON">More</button>
@@ -4729,7 +4729,7 @@ html.nav-mini .v7-sync span{display:none}
         <button class="btn-s" id="jsonImportOpenNb" title="Paste JSON manually"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Paste JSON</button>
         </span>
       </div>
-      <div class="bf-row" id="nbFilt"></div>
+      <button type="button" class="book-filter" aria-controls="nbFilt" aria-expanded="false">Filtros</button><div class="bf-row" id="nbFilt"></div></div>
       <div id="nbList"></div>
     </div>
     </div><!-- /page-bets -->
@@ -7315,7 +7315,7 @@ function hiddenPanelHtml(pageKey,hiddenEntries){
 let showHiddenFor={sb:false,nb:false,pend:false,casas:false,notas:false,cat:false,profit:false};
 function sign(n){return n>0?'+':n<0?'':'';}
 // Shared kick-off date+time helpers, used by pending/history/modals
-function fmtWhen(date,time){if(!date)return '';return fmtDate(date)+(time?` · ends ~${String(parseInt(time,10)).padStart(2,'0')}h`:'');}
+function fmtWhen(date,time){if(!date)return '';const [h,m='00']=String(time||'').split(':');return fmtDate(date)+(time&&/^\d{1,2}$/.test(h)?` · fin ≈ ${h.padStart(2,'0')}:${m.slice(0,2).padStart(2,'0')}`:'');}
 function isPlaceholderHouse(s){return /^(bookmaker|casa) \d+$/i.test((s||'').trim());}
 function bkKey(s){return (s||'').trim().toLowerCase();}
 const POPULAR_BOOKS=['Bet365','Bwin','Winamax','William Hill','Betfair','1xBet','Codere','Marathonbet','Pinnacle','Interwetten','Kirolbet','Sportium','Betway','888sport','Unibet','Betsson','Luckia','Retabet','Paf','Versus'];
@@ -7507,8 +7507,8 @@ function renderOutcomes(){
     const row=document.createElement('div');row.className='or'+orGrpCls(rg,idx);row.dataset.row=o.id;
     row.innerHTML=`
       <select data-field="house" data-id="${o.id}">${houseOptionsHtml(o.house,`Bookmaker ${idx+1}`)}</select>
-      <div class="res-wrap"><input type="text" placeholder="${o.sels?'Combi name (optional)':'Outcome (optional) · e.g. Over'}" value="${esc(o.result)}" data-field="result" data-id="${o.id}"><button class="cb-tg${o.sels?' on':''}" data-cbtg="${o.id}" title="${o.sels?'Stop being a combi':'Make this leg a combi (several selections)'}" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button><button class="sp-tg" data-split="${o.id}" title="Add another bookmaker for this same outcome (one side split between bookmakers)" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h12M5 21V10l5-4 5 4v11"/><line x1="19" y1="5" x2="19" y2="13"/><line x1="15" y1="9" x2="23" y2="9"/></svg></button></div>
-      <div class="oi-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="oi${lit?' lit':''}" placeholder="${o.sels?'auto':'1.00'}" value="${o.odd>0?+(+o.odd).toFixed(3):''}" data-field="odd" data-id="${o.id}" min="1.01" step="0.01"${o.sels&&o.sels.some(x=>parseFloat(x.odd)>1)?' readonly title="Product of the combi selections"':''}><span class="oi-frac" data-frac="${o.id}">${legFrac(o)}</span></div>
+      <div class="res-wrap"><input type="text" placeholder="${o.sels?'Combi name (optional)':'Selección'}" value="${esc(o.result)}" data-field="result" data-id="${o.id}"><button class="cb-tg${o.sels?' on':''}" data-cbtg="${o.id}" title="${o.sels?'Stop being a combi':'Make this leg a combi (several selections)'}" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></button><button class="sp-tg" data-split="${o.id}" title="Add another bookmaker for this same outcome (one side split between bookmakers)" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h12M5 21V10l5-4 5 4v11"/><line x1="19" y1="5" x2="19" y2="13"/><line x1="15" y1="9" x2="23" y2="9"/></svg></button></div>
+      <div class="oi-wrap"><input type="text" inputmode="decimal" autocomplete="off" class="oi${lit?' lit':''}" placeholder="${o.sels?'auto':'1.00'}" value="${o.odd>0?(+o.odd).toFixed(3).replace(/0$/,'').replace('.',','):''}" data-field="odd" data-id="${o.id}" min="1.01" step="0.01"${o.sels&&o.sels.some(x=>parseFloat(x.odd)>1)?' readonly title="Product of the combi selections"':''}><span class="oi-frac" data-frac="${o.id}">${legFrac(o)}</span></div>
       <input type="text" inputmode="decimal" autocomplete="off" class="msi${o.fromPreset?' pre':''}" placeholder="${stakeHint(o)}" title="Leave empty to split the total automatically, or type a fixed stake" value="${o.manualStake>0?o.manualStake:''}" data-field="manualStake" data-id="${o.id}" min="0" step="0.01">
       <button class="bd" data-id="${o.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg></button>${o.sels?`
       <div class="or-combi"><div class="or-combi-h"><span>Combi · ${esc(o.house||'Bookmaker '+(idx+1))}</span><span>Odds <b data-cstot="${o.id}">${o.odd>1?fmt(o.odd):'–'}</b></span></div>
@@ -7619,7 +7619,7 @@ function renderResult(){
   const badgeHtml=isMid?`<div class="badge bm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 8 3 12 7 16"/><polyline points="17 8 21 12 17 16"/><line x1="3" y1="12" x2="21" y2="12"/></svg>Middle</div>`:isSurebet?`<div class="badge bg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Surebet</div>`:
     `<div class="badge br"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>No surebet</div>`;
   const bkHtml=valid.map((o,i)=>`<div class="bkr"><div><div class="bkn">${esc(o.house||`Bookmaker ${i+1}`)}${limTagHtml(casaFor(o.house))}</div><div class="bks">${esc(o.result||`Outcome ${i+1}`)} · Odds ${fmt(o.odd)}${fractionLabel(o.house,o.odd)?` <span class="frac-tag" title="This bookmaker pays with the exact fraction behind the odds it shows">pays ${fractionLabel(o.house,o.odd)}</span>`:''}${gN&&gN[i]>1?` <span class="grp-tag g${res.g[i]%4}" title="Same outcome at ${gN[i]} bookmakers: they win together">${gN[i]} bookmakers</span>`:''}</div>${bal[i]!=null?`<div class="bk-left${short[i]?' short':''}">${short[i]?'Only ':''}${fmt(bal[i])} € available</div>`:''}</div><div class="bkv"><div class="bkst">${fmt(stakes[i])} €${o.manualStake>0?` <span style="color:var(--yellow);font-size:10px;font-weight:600">${o.fromPreset?'SAVED':'MANUAL'}</span>`:''}</div><div class="bkr2">return ${fmt(returns[i])} €</div><div class="bkm">${gN&&gN[i]>1?'outcome':'min.'} ${fmt(res.split?res.groupRet[res.g[i]]:returns[i])} €</div></div></div>`).join('');
-  const bW=Math.min(sumPct/1.3,100);
+  const bW=Math.min(sumPct,100);
   const head=isMid?`<div class="card ph2 mid">${badgeHtml}<div class="pp ${both>=0?'pos':'neg'}">${both>=0?'+':''}${fmt(both)} €</div><div class="ps">If both win${winTxt?` (it ends on <b>${winTxt}</b>)`:''} · if only one wins: <span class="hi ${profit>=0?'pos':'neg'}">${s}${fmt(profit)} €</span></div></div>`
     :`<div class="card ph2 ${isSurebet?'sb':''}">${badgeHtml}<div class="pp ${profit>=0?'pos':'neg'}">${s}${fmt(profitPct)} %</div><div class="ps">Guaranteed profit: <span class="hi ${profit>=0?'pos':'neg'}">${s}${fmt(profit)} €</span></div></div>`;
   // a surebet whose lines leave a gap is a middle too (Más de 2.5 / Menos de 3.5): offer to register it as one
@@ -7631,7 +7631,7 @@ function renderResult(){
       <div class="sr"><span class="sl">Minimum return</span><span class="sv ${profit>=0?'pos':'neg'}">${fmt(minReturn)} €</span></div>
       <div class="sr"><span class="sl">${isMid?'Profit if only one wins':'Profit'}</span><span class="sv ${profit>=0?'pos':'neg'}">${s}${fmt(profit)} €</span></div>
       ${isMid?`<div class="sr"><span class="sl">Profit if both win</span><span class="sv ${both>=0?'pos':'neg'}">${both>=0?'+':''}${fmt(both)} €</span></div>`:''}
-      <div class="pw"><div class="pl"><span>Sum of implied probabilities</span><span>${fmt(sumPct)} %</span></div><div class="pt"><div class="pf ${sumPct>100?'over':''}" style="width:${bW}%"></div></div></div>
+      <div class="pw"><div class="pl"><span>Probabilidad implícita · umbral 100 %</span><span>${fmt(sumPct)} %</span></div><div class="pt"><div class="pf ${sumPct>100?'over':''}" style="width:${bW}%"></div></div></div>
     </div>
     ${sbaHtml(res,isMid,both)}
     ${midHint}${balWarn}${limWarn}<div id="dupWarn"></div>
@@ -7991,7 +7991,7 @@ function renderBetsDays(){
   const custom=/^\d{4}-\d{2}-\d{2}$/.test(betsDay);
   el.innerHTML=chip('all','All')+chip('today','Today')+chip('yesterday','Yesterday')+chip('week','Last 7 days')+
     (custom?chip(betsDay,pendDayLabel(betsDay)):'')+
-    `<label class="pd-pick" title="Pick any day"><input type="date" id="betsDayPick" value="${custom?betsDay:''}"></label>`+
+    `<label class="pd-pick ledger-date" title="Elegir fecha"><span>${custom?betsDay.split("-").reverse().join("/"):"Fecha"}</span><input type="date" id="betsDayPick" aria-label="Filtrar por fecha" value="${custom?betsDay:''}"></label>`+
     (flAny?`<span class="pd-sep"></span><button class="pd-chip flg${betsFlag?' active':''}" data-bflag title="Only the bets you flagged">${FLAG_IC}Flagged <span class="pd-n">${flN}</span></button>`:'')+
     (sb?'':`<span class="pd-sep"></span><button class="pd-chip${betsFun==='opp'?' active':''}" data-bfun="opp" title="Bets you placed because the opportunity came up">Opportunity <span class="pd-n">${fuN('opp')}</span></button><button class="pd-chip fun${betsFun==='fun'?' active':''}" data-bfun="fun" title="Bets you placed just because">Funbets <span class="pd-n">${fuN('fun')}</span></button>`);
 }
@@ -8060,6 +8060,11 @@ function renderBetsFilt(kind,src){
   if(betsF.bk&&!hs.has(bkKey(betsF.bk)))houses.unshift(betsF.bk);
   const o=(v,l,cur)=>`<option value="${esc(v)}"${cur===v?' selected':''}>${esc(l)}</option>`;
   const on=betsF.st||betsF.bk||betsF.sort;
+  const toggle=el.previousElementSibling;
+  if(toggle?.classList.contains('book-filter')){
+    const count=[betsF.st,betsF.bk,betsF.sort].filter(Boolean).length;
+    toggle.textContent=count?'Filtros ('+count+')':'Filtros';
+  }
   el.innerHTML=`<select data-bf="st" aria-label="Estado">${o('','Todos los estados',betsF.st)}${o('pending','Pendientes',betsF.st)}${o('won','Ganadas',betsF.st)}${o('lost','Perdidas',betsF.st)}${o('anulada','Anuladas',betsF.st)}</select>`+
     `<select data-bf="bk" aria-label="Casa">${o('','Todas las casas',betsF.bk)}${houses.map(h=>o(h,h,betsF.bk)).join('')}</select>`+
     `<select data-bf="sort" aria-label="Orden">${o('','Más recientes',betsF.sort)}${o('date','Por fecha del partido',betsF.sort)}${o('old','Más antiguas',betsF.sort)}${o('pdesc','Más beneficio',betsF.sort)}${o('pasc','Menos beneficio',betsF.sort)}${o('stake','Mayor stake',betsF.sort)}</select>`+
@@ -8098,18 +8103,21 @@ function renderSurebets(filter=''){
     const winnerIdx=b.winnerLeg!=null?b.winnerLeg:-1,bothWon=winnerIdx==='both'&&!!b.mid;
     const realProfit=hasLegs?sbResultProfit(b,winnerIdx):null;
     const displayProfit=isVoid?0:(realProfit!=null?realProfit:b.profit);
+    const validProfit=Number.isFinite(displayProfit);
+    const minShown=Number.isFinite(b.minReturn)?b.minReturn:
+      hasLegs && b.legs.every(l=>Number.isFinite(l.minReturn))?sbMinReturn(b):null;
     const displayProfitPct=isVoid?0:(realProfit!=null&&(b.totalStake||0)>0?(realProfit/(b.totalStake||1))*100:b.profitPct);
     const hasPct=typeof displayProfitPct==='number'&&!isNaN(displayProfitPct);
     const pctCls=isVoid?'neu':(hasPct?(displayProfitPct>=0?'pos':'neg'):'neu');
     const pctLabel=hasPct?(displayProfitPct>=0?'+':'')+fmt(displayProfitPct)+' %':'—';
     const legsHtml=hasLegs?`<div class="leg-head"><span>Bookmaker</span><span>Outcome</span><span style="text-align:right">Odds</span><span style="text-align:right">Stake</span><span style="text-align:right">Return</span><span></span></div>`+
-      b.legs.map((l,li)=>`<div class="leg${legWins(b,winnerIdx,li)?' leg-winner':''}"><span class="lh">${esc(l.house)}</span><span class="lr">${legRes(l,'',true)}</span><span class="lo">${fmt(l.odd||0)}</span><span class="lk">${fmt(l.stake||0)} €</span><span class="lm">${fmt(l.minReturn||0)} €</span><button class="win-btn${winnerIdx===li||(Array.isArray(winnerIdx)&&winnerIdx.includes(li))?' selected':''}" data-wbid="${b.id}" data-wleg="${li}" title="Mark as the winning outcome">${winnerIdx===li?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Won`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Won`}</button></div>`).join('')+
-      (b.mid?`<div class="leg${bothWon?' leg-winner':''}"><span class="lh">Both</span><span class="lr">Middle hit${(w=>w?' · ends on '+midWindowTxt(w):'')(midWindow(b.legs))}</span><span class="lo"></span><span class="lk"></span><span class="lm">${fmt(midBoth(b)+(b.totalStake||0))} €</span><button class="win-btn${bothWon?' selected':''}" data-wbid="${b.id}" data-wleg="both" title="Both legs won (the middle hit)">${bothWon?'✓ ':''}Both</button></div>`:'')+
+      b.legs.map((l,li)=>`<div class="leg${legWins(b,winnerIdx,li)?' leg-winner':''}"><span class="lh">${esc(l.house)}</span><span class="lr">${legRes(l,'',true)}</span><span class="lo">${fmt(l.odd||0)}</span><span class="lk">${fmt(l.stake||0)} €</span><span class="lm">${fmt(l.minReturn||0)} €</span><button class="win-btn${winnerIdx===li||(Array.isArray(winnerIdx)&&winnerIdx.includes(li))?' selected':''}" data-wbid="${b.id}" data-wleg="${li}" title="Mark as the winning outcome">${winnerIdx===li?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Marcada`:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Marcar ganada`}</button></div>`).join('')+
+      (b.mid?`<div class="leg${bothWon?' leg-winner':''}"><span class="lh">Ambas</span><span class="lr">Acierto doble${(w=>w?' · ends on '+midWindowTxt(w):'')(midWindow(b.legs))}</span><span class="lo"></span><span class="lk"></span><span class="lm">${fmt(midBoth(b)+(b.totalStake||0))} €</span><button class="win-btn${bothWon?' selected':''}" data-wbid="${b.id}" data-wleg="both" title="Both legs won (the middle hit)">${bothWon?'✓ ':''}Marcar ambas</button></div>`:'')+
       (coPartOf(b)?`<div class="real-profit-row"><span class="real-profit-label">Part cashed out · ${b.legs.map((l,i)=>b.coPart[i]!=null?`${esc(l.house)} ${fmt(b.coPart[i])} €`:`${esc(l.house)} still open`).join(' · ')}</span></div>`:'')+
       (b.cashOut!=null&&!isVoid?`<div class="real-profit-row"><span class="real-profit-label">Cash out${Array.isArray(b.cashOutLegs)?' · '+b.legs.map((l,i)=>`${esc(l.house)} ${fmt(b.cashOutLegs[i]||0)} €`).join(' · '):` · ${fmt(b.cashOut)} €`}</span><span class="real-profit-val ${(b.profit||0)>=0?'':'neg'}">${(b.profit||0)>=0?'+':''}${fmt(b.profit||0)} €</span></div>`:'')+
       (realProfit!=null&&!isVoid?`<div class="real-profit-row"><span class="real-profit-label">✓ ${bothWon?'Middle hit · both':b.legs.filter((l,i)=>legWins(b,winnerIdx,i)).map(l=>esc(l.house)).join(' + ')} won — real profit</span><span class="real-profit-val${realProfit<0?' neg':''}">${realProfit>=0?'+':''}${fmt(realProfit)} €</span></div>`:'')
     : `<div style="padding:8px 15px;font-size:12px;color:var(--faint)">No leg breakdown (pre-loaded surebet)</div>`;
-    return`<div class="bi${flagOf(b)?' flagged-row':''}"${flagRowStyle(b)}><div class="bih"><div><div class="bie">${sbTagHtml(b,myTw)}${midPill(b)}${cntPill('sb',b)}${betIssuesChip(b,'sb')}${esc(b.event)}</div>${sbSubHtml(b,myTw)}${b.notes?`<div class="bi-note">${PEND_NOTE_IC}${esc(b.notes)}</div>`:''}${flagTag('sb',b)}<div class="bid">${fmtWhen(b.date,b.time)}${b.resolveDate?' → '+fmtDate(b.resolveDate):''}${catsOf(b).map(id=>` · <span class="type-badge-kind">${esc(catName(id))}</span>`).join('')}</div></div><div class="bim"><span class="pp2 ${pctCls}">${pctLabel}</span><span class="sb2 ${sCls}">${sLabel}</span><select class="ss" data-sid="${b.id}"><option value="pending" ${b.status==='pending'?'selected':''}>Pending</option><option value="won" ${b.status==='won'?'selected':''}>Won</option><option value="lost" ${b.status==='lost'?'selected':''}>Lost</option><option value="anulada" ${b.status==='anulada'?'selected':''}>Void</option></select><details class="br-actions"><summary aria-label="Acciones de la apuesta" title="Acciones"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></summary><div>${flagIconBtn('sb',b)}<button class="bd2" data-edit-bid="${b.id}" title="Edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button>${hideBtnHtml('sb:'+b.id)}<button class="bd2" aria-label="Eliminar" data-bid="${b.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button></div></details></div></div><div class="bl">${legsHtml}</div><div class="bf"><span class="bfl">Staked: ${fmt(b.totalStake||0)} € · Min. return: ${fmt(b.minReturn||0)} €</span><span class="bfr ${isVoid?'neu':(displayProfit>=0?'pos':'neg')}">${displayProfit>=0?'+':''}${fmt(displayProfit)} €</span></div></div>`;
+    return`<div class="bi${flagOf(b)?' flagged-row':''}"${flagRowStyle(b)}><div class="bih"><div><div class="bie">${sbTagHtml(b,myTw)}${midPill(b)}${cntPill('sb',b)}${betIssuesChip(b,'sb')}${esc(b.event)}</div>${sbSubHtml(b,myTw)}${b.notes?`<div class="bi-note">${PEND_NOTE_IC}${esc(b.notes)}</div>`:''}${flagTag('sb',b)}<div class="bid">${fmtWhen(b.date,b.time)}${b.resolveDate?' → '+fmtDate(b.resolveDate):''}${catsOf(b).map(id=>` · <span class="type-badge-kind">${esc(catName(id))}</span>`).join('')}</div></div><div class="bim"><span class="pp2 ${pctCls}" ${hasPct?'':'hidden'}>${pctLabel}</span><span class="sb2 ${sCls}">${sLabel}</span><select class="ss" data-sid="${b.id}"><option value="pending" ${b.status==='pending'?'selected':''}>Pending</option><option value="won" ${b.status==='won'?'selected':''}>Won</option><option value="lost" ${b.status==='lost'?'selected':''}>Lost</option><option value="anulada" ${b.status==='anulada'?'selected':''}>Void</option></select><details class="br-actions"><summary aria-label="Acciones de la apuesta" title="Acciones"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg></summary><div>${flagIconBtn('sb',b)}<button class="bd2" data-edit-bid="${b.id}" title="Edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4Z"/></svg></button>${hideBtnHtml('sb:'+b.id)}<button class="bd2" aria-label="Eliminar" data-bid="${b.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/></svg></button></div></details></div></div><div class="bl">${legsHtml}</div><div class="bf"><span class="bfl">Apostado ${fmt(b.totalStake||0)} € · Retorno mínimo ${minShown==null?'—':fmt(minShown)+' €'}</span><span class="bfr ${isVoid||!validProfit?'neu':(displayProfit>=0?'pos':'neg')}">${validProfit?dSign(displayProfit):'—'}</span></div></div>`;
   }).join('')+betsMoreHtml('sb',visible.length,page.length)+hiddenPanelHtml('sb',hidden.map(b=>({key:'sb:'+b.id,label:b.event||'(No event)'})));
   watchBetsMore(list);
 }
@@ -8698,7 +8706,7 @@ function handleOutcomeFieldChange(el){
   if(el.dataset.csn!=null||el.dataset.cso!=null)return handleComboSel(el);
   const id=+el.dataset.id,field=el.dataset.field;
   if(!id||!field)return;const o=outcomes.find(x=>x.id===id);if(!o)return;
-  if(field==='odd')o.odd=parseFloat(el.value)||0;
+  if(field==='odd')o.odd=parseFloat(el.value.replace(',','.'))||0;
   else if(field==='manualStake'){o.manualStake=el.value===''?null:(parseFloat(el.value)||0);o.fromPreset=false;}
   else o[field]=el.value;
   if(field==='result')markOutcomeGroups();
@@ -9880,7 +9888,7 @@ function pendSbLegs(b,promos){
       if(cpp&&cpp[li]!=null)return`<span class="pc-leg co-done" title="Cashed out — already in the balance"><span class="pc-h"><mark>${esc(l.house||'—')}</mark></span><span class="pc-o">${fmt(l.odd||0)}</span><span class="pc-r">Cashed ${fmt(cpp[li])} €</span></span>`;
       return`<button class="pc-leg${r?' promo':''}${mk===li||(mk!=='both'&&legWins(b,mk,li))?' marked':''}" data-pwinbid="${b.id}" data-pwinleg="${li}" title="${mk===li?'Marked as the winner — tap to unmark':'Tap to mark this as the outcome that happened'}" aria-pressed="${mk===li}" style="--bk:${bkBrand(l.house)}${r?';--hl:'+r.color:''}">
         <span class="pc-h"><mark>${esc(l.house||'—')}</mark></span><span class="pc-o"><mark>${fmt(l.odd||0)}</mark></span><span class="pc-r">${legRes(l)}</span>${legIfWin(b,li)}</button>`;}).join('')
-      +(b.mid?`<button class="pc-leg both${mk==='both'?' marked':''}" data-pwinbid="${b.id}" data-pwinleg="both" title="${mk==='both'?'Marked: both won — tap to unmark':'The middle hit: both legs won'}" aria-pressed="${mk==='both'}"><span class="pc-h"><mark>Both</mark></span><span class="pc-o"></span><span class="pc-r">Middle ${midBoth(b)>=0?'+':''}${fmt(midBoth(b))} €</span></button>`:'')
+      +(b.mid?`<button class="pc-leg both${mk==='both'?' marked':''}" data-pwinbid="${b.id}" data-pwinleg="both" title="${mk==='both'?'Marked: both won — tap to unmark':'The middle hit: both legs won'}" aria-pressed="${mk==='both'}"><span class="pc-h"><mark>Ambas</mark></span><span class="pc-o"></span><span class="pc-r">Middle ${midBoth(b)>=0?'+':''}${fmt(midBoth(b))} €</span></button>`:'')
       :`<button class="pc-mk won pc-act${mk==='won'?' on':''}" data-pid="${b.id}" data-kind="sb" data-action="won">Won</button>`;
 }
 // what a surebet shows as its profit: the marked result's, or the expected one
@@ -10279,7 +10287,7 @@ function renderPendientesInner(){
       }).join('')}${b.mid?`<button class="pend-leg both${b.pendMark==='both'?' selected':''}" aria-pressed="${b.pendMark==='both'}" data-pwinbid="${b.id}" data-pwinleg="both">
           <span class="pl-radio"></span>
           <span class="pl-house"><mark>Both</mark></span>
-          <span class="pl-res">Middle hit${(w=>w?' · ends on '+midWindowTxt(w):'')(midWindow(b.legs))}</span>
+          <span class="pl-res">Acierto doble${(w=>w?' · ends on '+midWindowTxt(w):'')(midWindow(b.legs))}</span>
           <span class="pl-nums"><span>both legs win</span><span class="pl-profit ${midBoth(b)>=0?'pos':'neg'}">${midBoth(b)>=0?'+':''}${fmt(midBoth(b))} €</span></span>
         </button>`:''}</div>`:'';
       return`<div class="pend-item sb${lvIsLive(b)?' lv-on':''}${b.pendMark!=null?' marked':''}${pendTw.has(b.id)?' twin':''}${pr?' promo':''}"${pr?` style="--hl:${pr.color}"`:''}>
@@ -16365,7 +16373,7 @@ function renderDash(){
     ${kOn('br')?`<div>${kcell('br','pv-total')}</div><div><span>Libre en casas</span><strong>${fmt(br.free)} €</strong></div>
     ${br.bank?`<div><span>Banco</span><strong>${fmt(br.bank)} €</strong></div>`:''}
     ${br.transit?`<div><span>En tránsito</span><strong>${fmt(br.transit)} €</strong></div>`:''}`:''}
-    ${kOn('open')?`<div class="pv-share"><div><span>En juego ahora</span><strong>${fmt(br.play)} €</strong></div>${br.total>0&&br.play>0&&br.play<=br.total?`<div class="pv-circle" style="--share:${100*br.play/br.total}%" aria-label="Porcentaje en juego"><b>${fmt(100*br.play/br.total,1)}%</b></div>`: ''}</div>`:''}
+    ${kOn('open')?`<div class="pv-share"><div><span>En juego</span><strong>${fmt(br.play)} €</strong></div></div>`:''}
     </div>
     ${kOn('open') && typeof positions!=='undefined'?positions.html(br):''}`:'';
   const analysis=showK?`<div class="pv-analysis"><div class="pv-kpis">
