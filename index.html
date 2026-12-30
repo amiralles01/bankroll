@@ -3927,6 +3927,16 @@ button.mv-r:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
 .tpl-m{max-width:520px;width:calc(100% - 24px);max-height:86vh;overflow:auto}.tpl-l{display:flex;flex-direction:column}
 .tpl-r{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}.tpl-use{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:none;background:none;font:inherit;color:inherit;padding:11px 4px;cursor:pointer;min-height:48px}
 .tpl-use b{font-size:14px;font-weight:600}.tpl-use small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.tpl-use:hover b{color:var(--accent)}
+.imp-m{max-width:880px;width:calc(100% - 24px);max-height:90vh;overflow:auto}.imp-m h4{margin:16px 0 6px;font-size:14px}
+.imp-drop{display:flex;flex-direction:column;align-items:center;gap:8px;padding:28px 16px;border:1.5px dashed var(--border);border-radius:14px;margin:10px 0}.imp-drop small{color:var(--muted);font-size:12.5px}
+.imp-map{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px 14px}
+.imp-f{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px}.imp-f span{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.imp-f select{max-width:60%;font-size:16px}
+.imp-eff{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--yellow) 10%,var(--surface));font-size:13px}.imp-eff>b{width:100%}
+.imp-tw{overflow:auto;max-height:42vh;border:1px solid var(--border);border-radius:10px}.imp-t{font-size:12.5px;min-width:720px}.imp-t td small{display:block;color:var(--muted)}
+.imp-t tr.bad td{background:color-mix(in srgb,var(--red) 7%,transparent)}.imp-t tr.dup td{background:color-mix(in srgb,var(--yellow) 8%,transparent)}.imp-t em{font-style:normal;font-size:12px}.imp-t .pos{color:var(--green)}.imp-t .neg{color:var(--red)}
+.imp-skip{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13.5px}
+.imp-m .pos{color:var(--green)}.imp-m .neg{color:var(--red)}
+@media (max-width:600px){.imp-map{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -4155,6 +4165,7 @@ button.mv-r:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
         <button class="btn-s" id="nbExport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export</button>
         <button class="btn-s" id="nbImport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Import</button>
         <input type="file" id="nbFile" accept=".json" style="display:none">
+        <button class="btn-s" id="impOpen" title="Importar apuestas desde un CSV o un Excel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 3v18"/></svg>CSV / Excel</button>
         <button class="btn-s" id="jsonImportOpenNb" title="Paste JSON manually"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Paste JSON</button>
         </span>
       </div>
@@ -16183,6 +16194,7 @@ function gsActions(){
     {l:'Descargar el archivo de cierre del año',s:'Todo + resumen del año',run:()=>downloadYearClose()},
     {l:'Cambiar entre tema claro y oscuro',s:'Solo en este dispositivo',run:()=>{const d=document.documentElement.dataset.theme==='dark';themePick=d?'light':'dark';try{localStorage.setItem('sb_theme',themePick);}catch(e){}applyTheme();}},
     {l:'Plantillas de apuesta',s:'Las apuestas que repites',run:()=>{navTo('calc');openTpl();}},
+    {l:'Importar apuestas de un CSV o Excel',s:'Con vista previa y detección de duplicadas',run:()=>{navTo('bets');openImport();}},
     {l:'Límites y descanso',s:'Juego responsable: límites de pérdida, de dinero en juego y descansos',run:()=>openLimits()},
     {l:'Atajos de teclado',s:'Lista de teclas',k:'?',run:()=>gsHelp()}];
   if(!hideProfit)A.splice(5,0,{l:'Informe PDF del Panel',s:'Imprimir o guardar en PDF',run:()=>{navTo('profit:dash');document.documentElement.classList.add('print-dash');setTimeout(()=>window.print(),80);}});
@@ -16199,7 +16211,7 @@ let gsState={q:'',items:[],sel:0};
 function gsOpen(q){
   let m=document.getElementById('gsModal');
   if(!m){m=document.createElement('div');m.id='gsModal';m.className='gs-ov';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Buscar');
-    m.innerHTML=`<div class="gs-box"><div class="gs-in">${GS_ICON}<input id="gsQ" type="search" autocomplete="off" spellcheck="false" placeholder="Busca apuestas, casas, categorías, notas o acciones" aria-label="Buscar" aria-controls="gsList"><button type="button" class="gs-esc" data-gs-close aria-label="Cerrar"><kbd>Esc</kbd><span>Cerrar</span></button></div><div class="gs-list" id="gsList" role="listbox"></div><div class="gs-foot"><span><kbd>↑</kbd><kbd>↓</kbd> moverte</span><span><kbd>Enter</kbd> abrir</span><span><kbd>Ctrl</kbd><kbd>K</kbd> buscar</span><button type="button" class="dlink" data-gs-help>Atajos</button></div></div>`;
+    m.innerHTML=`<div class="gs-box"><div class="gs-in">${GS_ICON}<input id="gsQ" type="search" autocomplete="off" spellcheck="false" placeholder="Busca apuestas, casas, categorías, notas o acciones" aria-label="Buscar" aria-controls="gsList"><button type="button" class="gs-esc" data-gs-close aria-label="Cerrar"><kbd>Esc</kbd><span>Cerrar</span></button></div><div class="gs-list" id="gsList" role="listbox" data-noi18n></div><div class="gs-foot"><span><kbd>↑</kbd><kbd>↓</kbd> moverte</span><span><kbd>Enter</kbd> abrir</span><span><kbd>Ctrl</kbd><kbd>K</kbd> buscar</span><button type="button" class="dlink" data-gs-help>Atajos</button></div></div>`;
     document.body.appendChild(m);
     m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-gs-close]')){gsClose();return;}if(e.target.closest('[data-gs-help]')){gsHelp();return;}const it=e.target.closest('[data-gsi]');if(it)gsRun(+it.dataset.gsi);});
     m.addEventListener('mousemove',e=>{const it=e.target.closest('[data-gsi]');if(it&&+it.dataset.gsi!==gsState.sel){gsState.sel=+it.dataset.gsi;gsMark();}});
@@ -16474,6 +16486,139 @@ function tplPaint(){const el=document.getElementById('tplModal');if(!el||el.styl
       :`<div class="nf-empty"><span>Aún no tienes plantillas. Guarda el formulario actual o, desde una apuesta guardada, «Guardar como plantilla».</span></div>`}
     <div class="dw-foot"><button type="button" class="dh-btn" data-tpl-form>Guardar el formulario actual</button><button type="button" class="dh-btn pri" data-tpl-x>Cerrar</button></div></div>`;}
 document.getElementById('tplBtn').addEventListener('click',openTpl);document.getElementById('tplBtnNf').addEventListener('click',openTpl);
+// ═══ Importar CSV / Excel: preview, column mapping, duplicates and errors, nothing saved until you confirm. Imported bets are Normal / Freebet bets.
+// A bookmaker's balance = deposited + settled bets − pending stakes, so by default imported bets are stored under "<name> (importado)" and leave balances alone.
+function impSplitCsv(text){
+  text=text.replace(/^\uFEFF/,'');const first=(text.split(/\r?\n/).find(l=>l.trim())||'');
+  const d=[';','\t',','].map(c=>[c,(first.match(new RegExp(c==='\t'?'\t':'\\'+c,'g'))||[]).length]).sort((a,b)=>b[1]-a[1])[0][0];
+  const rows=[];let row=[],cur='',q=false;
+  for(let i=0;i<text.length;i++){const ch=text[i];
+    if(q){if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;continue;}
+    if(ch==='"'){q=true;continue;}
+    if(ch===d){row.push(cur);cur='';continue;}
+    if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;row.push(cur);cur='';if(row.some(c=>c.trim()))rows.push(row);row=[];continue;}
+    cur+=ch;}
+  row.push(cur);if(row.some(c=>c.trim()))rows.push(row);return rows;
+}
+// minimal .xlsx reader (zip + XML), first sheet only, no library
+async function impReadXlsx(buf){
+  const u=new Uint8Array(buf),dv=new DataView(buf);let eo=-1;
+  for(let i=u.length-22;i>=Math.max(0,u.length-70000);i--){if(dv.getUint32(i,true)===0x06054b50){eo=i;break;}}
+  if(eo<0)throw new Error('No es un Excel válido');
+  const n=dv.getUint16(eo+10,true);let p=dv.getUint32(eo+16,true);const files={};
+  for(let k=0;k<n;k++){const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=new TextDecoder().decode(u.subarray(p+46,p+46+nl));files[name]={meth,csz,lo};p+=46+nl+xl+cl;}
+  const read=async name=>{const f=files[name];if(!f)return null;const ln=dv.getUint16(f.lo+26,true),lx=dv.getUint16(f.lo+28,true),st=f.lo+30+ln+lx,data=u.subarray(st,st+f.csz);
+    if(f.meth===0)return new TextDecoder().decode(data);
+    if(typeof DecompressionStream==='undefined')throw new Error('Este navegador no puede abrir Excel: guárdalo como CSV');
+    const ds=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(ds).text();};
+  const X=t=>new DOMParser().parseFromString(t,'application/xml');
+  const ss=[];const sst=await read('xl/sharedStrings.xml');if(sst)[...X(sst).getElementsByTagName('si')].forEach(si=>ss.push([...si.getElementsByTagName('t')].map(t=>t.textContent).join('')));
+  let sheet='xl/worksheets/sheet1.xml';
+  try{const wb=X(await read('xl/workbook.xml')),rel=X(await read('xl/_rels/workbook.xml.rels'));const first=wb.getElementsByTagName('sheet')[0];
+    const rid=first&&(first.getAttribute('r:id')||first.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id'));
+    const r=[...rel.getElementsByTagName('Relationship')].find(x=>x.getAttribute('Id')===rid);if(r){const t=r.getAttribute('Target').replace(/^\/?(xl\/)?/,'');sheet='xl/'+t;}}catch(e){}
+  const sx=await read(sheet);if(!sx)throw new Error('El Excel no tiene hojas');
+  const rows=[];[...X(sx).getElementsByTagName('row')].forEach(r=>{const out=[];[...r.getElementsByTagName('c')].forEach(c=>{const ref=c.getAttribute('r')||'';const col=ref.replace(/\d+/g,'').split('').reduce((a,ch)=>a*26+ch.charCodeAt(0)-64,0)-1;
+    const t=c.getAttribute('t'),v=c.getElementsByTagName('v')[0],is=c.getElementsByTagName('is')[0];let val=v?v.textContent:'';
+    if(t==='s')val=ss[+val]||'';else if(t==='inlineStr'&&is)val=[...is.getElementsByTagName('t')].map(x=>x.textContent).join('');else if(t==='b')val=val==='1'?'TRUE':'FALSE';
+    out[col>=0?col:out.length]=val;});for(let i=0;i<out.length;i++)if(out[i]==null)out[i]='';if(out.some(x=>String(x).trim()))rows.push(out);});
+  return rows;
+}
+function impNum(v){if(v==null)return NaN;let t=String(v).replace(/[€\s\u00a0]/g,'').replace(/^\+/,'').replace('−','-');if(!t)return NaN;
+  const c=t.lastIndexOf(','),d=t.lastIndexOf('.');if(c>-1&&d>-1){t=c>d?t.replace(/\./g,'').replace(',','.'):t.replace(/,/g,'');}else if(c>-1)t=t.replace(',','.');return /^-?\d+(\.\d+)?$/.test(t)?parseFloat(t):NaN;}
+function impDate(v){
+  const t=String(v||'').trim();if(!t)return null;let m,tm='';
+  const hm=t.match(/(\d{1,2}):(\d{2})/);if(hm)tm=hm[1].padStart(2,'0')+':'+hm[2];
+  if(/^\d{5}(\.\d+)?$/.test(t)){const ms=Math.round((parseFloat(t)-25569)*864e5),d=new Date(ms);const f=parseFloat(t)%1;return {d:d.toISOString().slice(0,10),t:f?new Date(ms).toISOString().slice(11,16):''};}
+  if(m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))return {d:`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`,t:tm};
+  if(m=t.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{2,4})/)){let y=+m[3];if(y<100)y+=2000;const dd=+m[1],mm=+m[2];if(mm<1||mm>12||dd<1||dd>31)return null;return {d:`${y}-${String(mm).padStart(2,'0')}-${String(dd).padStart(2,'0')}`,t:tm};}
+  return null;
+}
+function impStatus(v,profit){const t=arNorm(v);
+  if(/^(won|win|w|ganada|ganado|gana|acertada|1|si|yes|true|cobrada|ganadora)$/.test(t)||/\bgan|won\b|\bwin/.test(t))return 'won';
+  if(/^(lost|loss|lose|l|perdida|perdido|pierde|fallada|0|no|false|perdedora)$/.test(t)||/perd|lost|loss/.test(t))return 'lost';
+  if(/void|anulad|nula|push|devuelt|reembols|cancel/.test(t))return 'anulada';
+  if(/pend|open|abiert|en juego/.test(t))return 'pending';
+  if(!t&&!isNaN(profit))return profit>0.004?'won':profit<-0.004?'lost':'anulada';
+  return t?null:'pending';
+}
+const IMP_FIELDS=[['date','Fecha',1,/^(fecha|date|dia|day|fecha apuesta|placed|fecha de la apuesta)/],['event','Evento',1,/^(evento|event|partido|match|encuentro|descripcion|description|equipos)/],['house','Casa',0,/^(casa|bookmaker|bookie|casa de apuestas|operador|book|sportsbook)/],
+  ['pick','Selección o mercado',0,/^(seleccion|mercado|market|pick|selection|apuesta|bet|tipo de apuesta|linea)/],['odd','Cuota',0,/^(cuota|odds?|price|cotizacion)/],['stake','Stake',1,/^(stake|importe|apostado|cantidad|amount|inversion|monto)/],
+  ['status','Resultado',0,/^(resultado|estado|status|result|outcome)/],['profit','Beneficio',0,/^(beneficio|profit|ganancia|p ?\/ ?l|pnl|neto|balance|resultado neto)/],['type','Tipo',0,/^(tipo|type|clase)/],['notes','Notas',0,/^(notas?|notes?|comentarios?)/]];
+let imp=null;
+function impGuess(head){const map={},used=new Set();IMP_FIELDS.forEach(([k,,,re])=>{const i=head.findIndex((h,j)=>!used.has(j)&&re.test(arNorm(h)));if(i>=0){map[k]=i;used.add(i);}});return map;}
+function impParse(){
+  const {rows,map,hmap}=imp,body=rows.slice(1),out=[];
+  const have=(D.normals||[]).map(n=>`${n.date}|${bkKey(String(n.house||'').replace(/ \(importado\)$/,''))}|${cents(+n.stake||0)}|${(+n.odd||0).toFixed(2)}|${arNorm(n.event)}`);const seen=new Set(have);const inFile=new Set();
+  body.forEach((r,i)=>{const g=k=>map[k]!=null?String(r[map[k]]??'').trim():'';const errs=[];
+    const dt=impDate(g('date'));if(!dt)errs.push('fecha no válida');
+    const ev=g('event')||g('pick');if(!ev)errs.push('sin evento');
+    const stake=impNum(g('stake'));if(!(stake>0))errs.push('stake no válido');
+    const oddRaw=g('odd'),odd=oddRaw?impNum(oddRaw):NaN;if(oddRaw&&!(odd>=1.01))errs.push('cuota no válida');
+    const prof=g('profit')?impNum(g('profit')):NaN;
+    const st=impStatus(g('status'),prof);if(!st)errs.push(`resultado «${g('status')}» desconocido`);
+    const fb=/free|bono|gratis|regalo/.test(arNorm(g('type')));
+    let profit=null;
+    if(st==='won'){profit=!isNaN(prof)?prof:odd>=1.01?cents(stake*(odd-1)):null;if(profit==null)errs.push('ganada sin cuota ni beneficio');}
+    else if(st==='lost')profit=!isNaN(prof)?prof:(fb?0:-stake);else if(st==='anulada')profit=0;
+    const house0=g('house'),hm=house0?hmap[house0]:null;
+    const house=!house0?'':hm&&hm!=='__imp'?hm:house0+' (importado)';
+    const key=dt?`${dt.d}|${bkKey(house0)}|${cents(stake||0)}|${(odd||0).toFixed(2)}|${arNorm(ev)}`:'';
+    const dup=!errs.length&&(seen.has(key)?'ya está en la app':inFile.has(key)?'repetida en el archivo':'');if(key)inFile.add(key);
+    out.push({i:i+2,errs,dup,n:errs.length?null:{event:ev,type:fb?'Freebet':'Normal',odd:odd>=1.01?odd:0,stake:cents(stake),house,pick:g('event')?g('pick'):'',date:dt.d,time:dt.t||'',status:st,notes:g('notes'),
+      potentialWin:odd>=1.01?cents(stake*(odd-1)):0,potentialLoss:fb?0:cents(stake),...(st!=='pending'?{profit:cents(profit),resolveDate:dt.d}:{}),categoryId:null},raw:r});});
+  return out;
+}
+function impEffect(list){const eff=new Map();list.forEach(x=>{if(!x.n||x.dup&&imp.skipDup)return;const n=x.n;const c=(D.casas||[]).find(c=>bkKey(c.name)===bkKey(n.house));if(!c)return;
+  const d=n.status==='pending'?(n.type==='Freebet'?0:-n.stake):(n.status==='won'||n.status==='lost')?n.profit:0;eff.set(c.name,cents((eff.get(c.name)||0)+d));});return eff;}
+function openImport(){let el=document.getElementById('impModal');
+  if(!el){el=document.createElement('div');el.id='impModal';el.className='modal-ov';el.setAttribute('data-noi18n','');el.style.cssText='display:none;position:fixed;inset:0;z-index:300;align-items:center;justify-content:center';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Importar apuestas');document.body.appendChild(el);
+    el.addEventListener('click',e=>{if(e.target===el||e.target.closest('[data-imp-x]')){el.style.display='none';return;}
+      if(e.target.closest('[data-imp-pick]')){el.querySelector('#impFile').click();return;}
+      if(e.target.closest('[data-imp-go]')){impCommit();return;}
+      if(e.target.closest('[data-imp-reset]')){imp=null;impPaint();return;}});
+    el.addEventListener('change',async e=>{
+      if(e.target.id==='impFile'){const f=e.target.files[0];if(!f)return;try{const isX=/\.xlsx$/i.test(f.name);const rows=isX?await impReadXlsx(await f.arrayBuffer()):impSplitCsv(await f.text());
+          if(rows.length<2)throw new Error('El archivo no tiene filas de datos');imp={name:f.name,rows,map:impGuess(rows[0].map(String)),hmap:{},skipDup:true};impPaint();}catch(err){toast('No se pudo leer: '+(err.message||err));}e.target.value='';return;}
+      const m=e.target.closest('[data-imp-map]');if(m){const k=m.dataset.impMap;if(m.value==='')delete imp.map[k];else imp.map[k]=+m.value;impPaint();return;}
+      const h=e.target.closest('[data-imp-h]');if(h){imp.hmap[h.dataset.impH]=h.value;impPaint();return;}
+      if(e.target.id==='impSkip'){imp.skipDup=e.target.checked;impPaint();}});}
+  el.style.display='flex';impPaint();}
+function impPaint(){const el=document.getElementById('impModal');if(!el)return;
+  const head=`<div class="dhow-h"><h3>Importar apuestas</h3><button type="button" class="dhow-x" data-imp-x aria-label="Cerrar">✕</button></div>`;
+  if(!imp){el.innerHTML=`<div class="modal-inner dhow imp-m">${head}<p>Sube un CSV o un Excel (.xlsx) con una apuesta por fila y una fila de títulos arriba (fecha, evento, casa, cuota, stake, resultado…). Verás una vista previa y nada se guarda hasta que confirmes.</p>
+    <input type="file" id="impFile" accept=".csv,.txt,.tsv,.xlsx" hidden><div class="imp-drop"><button type="button" class="dh-btn pri" data-imp-pick>Elegir archivo</button><small>CSV con ; , o tabulador · Excel: primera hoja</small></div>
+    <p class="gs-note">Se importan como apuestas normales o freebets. Para recuperar una copia de esta app usa «Recuperar apuestas de una copia».</p></div>`;return;}
+  const list=impParse(),ok=list.filter(x=>x.n&&!x.dup),dup=list.filter(x=>x.dup),bad=list.filter(x=>x.errs.length);
+  const head0=imp.rows[0].map(String),opt=(i,cur)=>`<option value="${i}"${cur===i?' selected':''}>${esc(head0[i]||'Columna '+(i+1))}</option>`;
+  const mapUi=IMP_FIELDS.map(([k,l,req])=>`<label class="imp-f"><span>${esc(l)}${req?' *':''}</span><select data-imp-map="${k}"><option value="">—</option>${head0.map((_,i)=>opt(i,imp.map[k])).join('')}</select></label>`).join('');
+  const houses=[...new Set(imp.rows.slice(1).map(r=>imp.map.house!=null?String(r[imp.map.house]??'').trim():'').filter(Boolean))];
+  const cs=visibleCasas().filter(c=>!isBank(c)).sort((a,b)=>a.name.localeCompare(b.name));
+  const hUi=houses.length?`<h4>Casas del archivo</h4><p class="gs-note">Por defecto se guardan como «nombre (importado)» y no cambian el saldo de tus casas. Si eliges una de tus casas, su saldo cambiará con estas apuestas.</p>${houses.map(h=>`<label class="imp-f"><span>${esc(h)}</span><select data-imp-h="${esc(h)}"><option value="__imp">${esc(h)} (importado) · sin tocar saldos</option>${cs.map(c=>`<option value="${esc(c.name)}"${imp.hmap[h]===c.name?' selected':''}>${esc(c.name)} · cuenta en su saldo</option>`).join('')}</select></label>`).join('')}`:'';
+  const eff=impEffect(list);
+  const effUi=eff.size?`<div class="imp-eff"><b>Efecto en el saldo de tus casas</b>${[...eff].map(([n,v])=>`<span>${esc(n)}: <b class="${dCls(v)}">${dSign(v)}</b></span>`).join('')}</div>`:'';
+  const ST={won:'Ganada',lost:'Perdida',anulada:'Anulada',pending:'Pendiente'};
+  const prev=list.slice(0,60).map(x=>`<tr class="${x.errs.length?'bad':x.dup?'dup':''}"><td>${x.i}</td>${x.n?`<td>${fmtDate(x.n.date)}</td><td>${esc(x.n.event)}${x.n.pick?`<small>${esc(x.n.pick)}</small>`:''}</td><td>${esc(x.n.house||'—')}</td><td>${x.n.odd?fmt(x.n.odd,2):'—'}</td><td>${fmt(x.n.stake)} €</td><td>${ST[x.n.status]}${x.n.profit!=null?` <b class="${dCls(x.n.profit)}">${dSign(x.n.profit)}</b>`:''}</td>`:`<td colspan="6">${esc(x.raw.join(' · ').slice(0,90))}</td>`}<td>${x.errs.length?`<em class="neg">${esc(x.errs.join(', '))}</em>`:x.dup?`<em>duplicada: ${esc(x.dup)}</em>`:'<em class="pos">bien</em>'}</td></tr>`).join('');
+  const nGo=ok.length+(imp.skipDup?0:dup.length);
+  const missing=IMP_FIELDS.filter(([k,,req])=>req&&imp.map[k]==null).map(([,l])=>l);
+  el.innerHTML=`<div class="modal-inner dhow imp-m">${head}<p><b>${esc(imp.name)}</b> · ${list.length} filas · <span class="pos">${ok.length} bien</span> · ${dup.length} duplicadas · <span class="${bad.length?'neg':''}">${bad.length} con errores</span></p>
+    <h4>Columnas</h4><div class="imp-map">${mapUi}</div>${missing.length?`<p class="neg">Falta elegir: ${esc(missing.join(', '))}</p>`:''}
+    ${hUi}${effUi}
+    <h4>Vista previa</h4><div class="imp-tw"><table class="dtab imp-t"><thead><tr><th>Fila</th><th>Fecha</th><th>Evento</th><th>Casa</th><th>Cuota</th><th>Stake</th><th>Resultado</th><th>Estado</th></tr></thead><tbody>${prev}</tbody></table></div>${list.length>60?`<p class="gs-note">Se muestran 60 de ${list.length} filas.</p>`:''}
+    <label class="imp-skip"><input type="checkbox" id="impSkip"${imp.skipDup?' checked':''}> Saltar las duplicadas (recomendado)</label>
+    <div class="dw-foot"><button type="button" class="dlink" data-imp-reset>Otro archivo</button><span style="flex:1"></span><button type="button" class="dh-btn" data-imp-x>Cancelar</button><button type="button" class="dh-btn pri" data-imp-go${nGo&&!missing.length?'':' disabled'}>Importar ${nGo} ${nGo===1?'apuesta':'apuestas'}</button></div></div>`;
+}
+function impCommit(){
+  const list=impParse().filter(x=>x.n&&(!x.dup||!imp.skipDup));if(!list.length)return;
+  const eff=impEffect(impParse());if(eff.size&&!confirm(`Esto cambiará el saldo de: ${[...eff].map(([n,v])=>n+' '+dSign(v)).join(', ')}. ¿Importar?`))return;
+  const tag=Date.now();let id=Math.max(tag,...(D.normals||[]).map(n=>+n.id||0),...(D.bets||[]).map(b=>+b.id||0))+1;
+  const added=list.map(x=>Object.assign({id:id++,imp:tag},x.n));D.normals.unshift(...added);save();updateBadges();
+  try{renderNormals(document.getElementById('nbSearch').value);}catch(e){}renderDashSafe();
+  document.getElementById('impModal').style.display='none';const n=added.length;imp=null;
+  toast(`${n} ${n===1?'apuesta importada':'apuestas importadas'}`,'Deshacer',()=>{const ids=new Set(added.map(a=>a.id));D.normals=D.normals.filter(x=>!ids.has(x.id));save();updateBadges();try{renderNormals(document.getElementById('nbSearch').value);}catch(e){}renderDashSafe();});
+}
+document.getElementById('impOpen').addEventListener('click',openImport);
 function closeMoreSheet(){const m=document.getElementById('moreSheet');if(m)m.classList.remove('on');}
 document.getElementById('moreSheet').addEventListener('click',e=>{const b=e.target.closest('[data-ms]');if(!b)return;closeMoreSheet();navTo(b.dataset.ms);document.getElementById('pgBody').scrollTop=0;});
 document.addEventListener('click',e=>{if(!e.target.closest('#moreSheet,.tab[data-tab="more"]'))closeMoreSheet();});
