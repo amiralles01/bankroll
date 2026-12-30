@@ -3809,6 +3809,15 @@ html[data-theme="light"] .q-bar-info .pos{color:color-mix(in srgb,var(--green) 8
  html.print-dash .dcard{break-inside:avoid;box-shadow:none}html.print-dash{background:#fff}
  html.print-dash .dash-kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}html.print-dash .dk{grid-column:auto!important}html.print-dash .dk-v{font-size:22px!important}
  html.print-dash .dash-act{grid-template-columns:repeat(2,minmax(0,1fr))!important}html.print-dash .dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}html.print-dash .dcard.wide{grid-column:1/-1}}
+/* ── v6 · Fase 10: segunda pasada ── */
+@media(max-width:820px){.pend-tools{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;margin-right:-14px;padding-right:14px}
+ .pend-tools::-webkit-scrollbar{display:none}.pend-tools>*{flex:0 0 auto!important;width:auto!important;min-width:max-content!important}}
+.sb2{border-radius:99px;padding:2px 9px;font-weight:650;border:1px solid transparent}
+.sb2.sp{background:color-mix(in srgb,var(--amber,var(--yellow)) 14%,var(--surface));color:var(--yellow);border-color:color-mix(in srgb,var(--amber,var(--yellow)) 30%,transparent)}
+.sb2.sw{background:color-mix(in srgb,var(--green) 12%,var(--surface));color:var(--green);border-color:color-mix(in srgb,var(--green) 28%,transparent)}
+.sb2.sl3{background:color-mix(in srgb,var(--red) 11%,var(--surface));color:var(--red);border-color:color-mix(in srgb,var(--red) 28%,transparent)}
+.sb2.sa{background:var(--sunken);color:var(--muted);border-color:var(--border)}
+.ni2-pnl.zer,.ni2-pnl:not(.pos):not(.neg){font-size:14px;color:var(--muted);font-weight:600}
 </style>
 </head>
 <body>
@@ -5058,7 +5067,7 @@ function i18nT0(t){
   if(r==null){for(const [rx,to] of I18N_ES_RX){if(rx.test(core)){r=core.replace(rx,to);break;}}}
   return r==null?t:m[1]+r+m[3];
 }
-const I18N_ST={Pending:'Pendiente',Won:'Ganada',Lost:'Perdida',Void:'Anulada'},I18N_ST_SEL='select.ns,select.ss,.sb2,.bk-hist-pending,.pb-st';
+const I18N_ST={Pending:'Pendiente',Won:'Ganada',Lost:'Perdida',Void:'Anulada'},I18N_ST_SEL='select.ns,select.ss,.sb2,.bk-hist-pending,.pb-st,.ni2-pnl';
 function i18nNode(n){
   if(n.nodeType===3){const p=n.parentElement;if(!p||p.closest(I18N_SKIP))return;const v=n.nodeValue,st=I18N_ON&&I18N_ST[v.trim()]&&p.closest(I18N_ST_SEL),r=st?v.replace(v.trim(),I18N_ST[v.trim()]):i18nT(v);if(r!==v)n.nodeValue=r;return;}
   if(n.nodeType!==1||n.closest&&n.closest(I18N_SKIP)&&!/^(INPUT|TEXTAREA)$/.test(n.tagName))return;
