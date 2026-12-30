@@ -3777,6 +3777,19 @@ html[data-theme="light"] .q-bar-info .pos{color:color-mix(in srgb,var(--green) 8
 .calc-copy:hover{border-color:var(--border2,var(--border))}
 .calc-copy svg{width:15px;height:15px}
 .sr .sv{white-space:nowrap;font-variant-numeric:tabular-nums}.sr .sl{min-width:0}
+/* ── v6 · Fase 7: tamaño mínimo de texto ── */
+.dd-hc span,.bks-h span,.bks-h{font-size:max(11px,1em)!important}
+.thc-x{overflow:hidden}.thc-x span{font-size:10px!important;letter-spacing:-.2px}
+.cal-daynum{font-size:11px!important}
+.cal-amt{font-size:10.5px!important;letter-spacing:-.2px}
+#casasStats .sc-names,.bkt-sub,.bkt-sub span{font-size:11px!important}
+@media(max-width:600px){.bkt-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.cal-cell.empty{padding:0!important}
+.total-hero .th-sub-item::before{display:none}
+.total-hero .th-sub-item:not(.pt-add){background:var(--surface);border:1px solid var(--border);box-shadow:none}
+.total-hero .th-sub-label{display:inline-flex;align-items:center;gap:6px}
+.mc-head{flex-wrap:wrap;row-gap:4px}
+@media(max-width:600px){.mc-month{white-space:normal;flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -14727,7 +14740,7 @@ function renderPerfChart(){
   const sbGot=series.reduce((a,x)=>a+x.sbGot,0);document.getElementById('perfEV').textContent=(sbGot>=0?'+':'')+fmt(sbGot,0)+' €';
   document.getElementById('perfCLV').textContent=(last.cumCLV>=0?'+':'')+fmt(last.cumCLV,0)+' €';
 
-  const W=900,H=340,padL=46,padR=14,padT=16,padB=26;
+  const W=900,fs=Math.round(Math.min(26,Math.max(10,11*W/Math.max(wrap.clientWidth||W,1)))),H=Math.round(340+(fs-10)*6),padL=Math.round(46*fs/10),padR=Math.round(22*fs/10),padT=16,padB=Math.round(26*fs/10);
   const plotW=W-padL-padR,plotH=H-padT-padB;
   const allVals=[0];
   series.forEach(s=>allVals.push(s.cumProfit,s.cumCLV,s.daily));
@@ -14751,12 +14764,12 @@ function renderPerfChart(){
     return`<rect x="${(x(s.date)-barW/2).toFixed(1)}" y="${by.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" fill="${s.daily>=0?'var(--green)':'var(--red)'}" opacity="0.55"/>`;
   }).join('');
   const svg=`<svg class="perf-chart-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet">
-    ${yTicks.map(v=>`<line x1="${padL}" y1="${y(v).toFixed(1)}" x2="${W-padR}" y2="${y(v).toFixed(1)}" stroke="var(--border)" stroke-width="1"/><text x="${padL-8}" y="${(y(v)+3).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--faint)">${fmtCompact(v)}</text>`).join('')}
+    ${yTicks.map(v=>`<line x1="${padL}" y1="${y(v).toFixed(1)}" x2="${W-padR}" y2="${y(v).toFixed(1)}" stroke="var(--border)" stroke-width="1"/><text x="${padL-8}" y="${(y(v)+3).toFixed(1)}" text-anchor="end" font-size="${fs}" fill="var(--faint)">${fmtCompact(v)}</text>`).join('')}
     ${bars}
-    ${startAt?`<text x="${(padL+4).toFixed(1)}" y="${(y(startAt)-6).toFixed(1)}" font-size="10" fill="var(--faint)">starts at ${startAt>0?'+':''}${fmt(startAt,0)} € (Not in bets)</text>`:''}
+    ${startAt?`<text x="${(padL+4).toFixed(1)}" y="${(y(startAt)-6).toFixed(1)}" font-size="${fs}" fill="var(--faint)">starts at ${startAt>0?'+':''}${fmt(startAt,0)} € (Not in bets)</text>`:''}
     <path d="${path('cumCLV')}" fill="none" stroke="var(--purple)" stroke-width="2" stroke-dasharray="5,4"/>
     <path d="${path('cumProfit')}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>
-    ${xTicks.map(s=>`<text x="${x(s.date).toFixed(1)}" y="${H-8}" text-anchor="middle" font-size="10" fill="var(--faint)">${dLabel(s.date)}</text>`).join('')}
+    ${xTicks.map(s=>`<text x="${x(s.date).toFixed(1)}" y="${H-Math.round(fs*0.8)}" text-anchor="middle" font-size="${fs}" fill="var(--faint)">${dLabel(s.date)}</text>`).join('')}
   </svg>`;
   wrap.innerHTML=svg;
 }
