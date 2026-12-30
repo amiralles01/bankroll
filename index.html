@@ -3851,6 +3851,24 @@ html.gs-lock,html.gs-lock body{overflow:hidden}
 .gs-kr{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:14px}.gs-note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
 @media (max-width:820px){.gs-ov{padding:0;align-items:stretch}.gs-box{max-height:none;height:100%;border-radius:0;width:100%}.gs-foot{display:none}.gs-esc kbd{display:none}.gs-esc span{display:inline;padding:8px 4px}.gs-r small{display:none}.gs-help{height:auto;margin:auto 12px;border-radius:16px}}
 @media print{.gs-btn,.gs-ov{display:none!important}}
+.dash-sum{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.dw-edit{white-space:nowrap}
+.dw{max-width:520px;width:calc(100% - 24px);max-height:86vh;overflow:auto}
+.dw-g{font-size:11.5px;font-weight:650;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:14px 0 4px}
+.dw-r{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);min-height:48px}.dw-r.off .dw-l{opacity:.55}
+.dw-l{flex:1;min-width:0;display:flex;flex-direction:column}.dw-l b{font-size:14px;font-weight:600}.dw-l small{font-size:12px;color:var(--muted)}
+.dw-sw{width:40px;height:24px;border-radius:99px;border:none;background:var(--border);position:relative;cursor:pointer;flex-shrink:0;padding:0}
+.dw-sw i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.dw-sw[aria-checked="true"]{background:var(--accent)}.dw-sw[aria-checked="true"] i{transform:translateX(16px)}
+.dw-mv{display:flex;gap:6px}.dw-mv button{width:36px;height:36px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:15px;cursor:pointer}.dw-mv button:disabled{opacity:.3;cursor:default}
+.dw-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.dd2{margin-top:16px;border-top:1px solid var(--border);padding-top:12px}.dd2-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}.dd2-h b{font-size:14px}.dd2-h small{font-size:12px;color:var(--muted)}
+.dd2-l{max-height:44vh;overflow:auto;display:flex;flex-direction:column}
+.dd2-r{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 6px;border:none;border-bottom:1px solid var(--border);background:none;color:inherit;font:inherit;text-align:left;width:100%;border-radius:0}
+button.dd2-r{cursor:pointer}button.dd2-r:hover{background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.dd2-r span{display:flex;flex-direction:column;min-width:0}.dd2-r span b{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dd2-r span small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dd2-r em{font-style:normal;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13.5px}.dd2-r em.pos{color:var(--green)}.dd2-r em.neg{color:var(--red)}
+.dd2-s{display:flex;justify-content:space-between;padding:10px 6px 0;font-size:13px;color:var(--muted)}.dd2-s b{color:var(--text)}
+.dhow{max-height:88vh;overflow:auto}
 </style>
 </head>
 <body>
@@ -7891,8 +7909,8 @@ document.addEventListener('click',e=>{
 // every dated money entry that makes up Total Profit: bet results, monthly costs, software, balance corrections, bank expenses
 function profitEntries(){
   const all=[];
-  visibleBets().forEach(b=>{const rd=b.date||b.resolveDate;if(rd&&b.profit!==undefined)all.push({date:rd,profit:betProfit(b),cat:statCat('sb',b),cid:b.categoryId||null,cid2:b.cat2||null})});
-  visibleNormals().forEach(n=>{const rd=n.date||n.resolveDate;if(rd&&n.profit!==undefined&&n.profit!==0)all.push({date:rd,profit:n.profit,cat:statCat('nm',n),cid:n.categoryId||null,cid2:n.cat2||null})});
+  visibleBets().forEach(b=>{const rd=b.date||b.resolveDate;if(rd&&b.profit!==undefined)all.push({date:rd,profit:betProfit(b),cat:statCat('sb',b),cid:b.categoryId||null,cid2:b.cat2||null,rk:'sb',ref:b})});
+  visibleNormals().forEach(n=>{const rd=n.date||n.resolveDate;if(rd&&n.profit!==undefined&&n.profit!==0)all.push({date:rd,profit:n.profit,cat:statCat('nm',n),cid:n.categoryId||null,cid2:n.cat2||null,rk:'nm',ref:n})});
   trackedCosts().forEach(a=>all.push({date:a.date,profit:a.profit,cat:'cost'}));
   softwareCharges().forEach(a=>all.push({date:a.date,profit:a.profit,cat:'software'}));
   migrateBanks();ensureAdjLogs();
@@ -15496,7 +15514,7 @@ function renderDash(){
   // with a bookmaker, category or type picked there's no capital of its own to divide by: no ROI then
   const roi=cap>0&&!dashF.bk&&!dashF.cat&&!dashF.type?prof/cap*100:null;
   const open=filtered?m.open:g.br.play;
-  dashLast={r,g,m,pm,roi,cap,prof,open};
+  dashLast={r,g,m,pm,roi,cap,prof,open,rows};
   const kpis=[
     dashKpi('br','Bankroll actual',fmt(g.br.total)+' €','',`libre ${fmt(g.br.free,0)} · en juego ${fmt(g.br.play,0)}${g.br.bank?` · banco ${fmt(g.br.bank,0)}`:''}`),
     (dashF.per==='year'&&!dashF.bk&&!dashF.cat&&!dashF.type)?dashKpi('total','Beneficio neto del año',dSign(since),dCls(since),'apuestas, ajustes y costes desde el 1 de enero'):dashKpi('total','Beneficio neto total',dSign(g.total),dCls(g.total),'casas − costes, todo el historial'),
@@ -15556,27 +15574,28 @@ function renderDash(){
   const cmp=pm?(()=>{const row=(l,a,b,f,better)=>{const d=a-b;return `<div class="dcmp-r"><span>${l}</span><b>${f(a)}</b><small>antes ${f(b)}</small><em class="${Math.abs(d)<1e-9?'':(better?d>0:d<0)?'pos':'neg'}">${d>0?'▲':d<0?'▼':'='}</em></div>`;};
     return row('Resultado',m.R,pm.R,dSign,1)+row('Yield',m.y||0,pm.y||0,v=>dPct(v,2),1)+row('Apostado',m.S,pm.S,v=>fmt(v,0)+' €',1)+row('Apuestas',m.n,pm.n,v=>String(v),1);})()
     :`<div class="dc-empty">Elige un periodo (este mes, 30 días…) para compararlo con el anterior de la misma duración.</div>`;
+    const W=[
+      ['risk',`${riskHtml(g)}`],
+      ['evo',`<section class="dcard wide"><header><h3>Evolución</h3><div class="dseg" role="group"><button type="button" class="${dashEvo==='profit'?'on':''}" data-devo="profit">Beneficio acumulado</button><button type="button" class="${dashEvo==='br'?'on':''}" data-devo="br">Bankroll</button></div></header>${evo}</section>`],
+      ['daily',`<section class="dcard"><header><h3>Beneficio diario</h3><small>${lastDays.length<m.days.length?'últimos 60 días con apuestas':'días con apuestas liquidadas'}</small></header>${daily}</section>`],
+      ['monthly',`<section class="dcard"><header><h3>Beneficio mensual</h3></header>${monthly}</section>`],
+      ['type',`<section class="dcard"><header><h3>Por tipo de apuesta</h3></header>${byType}</section>`],
+      ['bk',`<section class="dcard"><header><h3>Rentabilidad por bookmaker</h3><small>lo que hizo cada pata en su casa</small></header>${byBk}</section>`],
+      ['cat',`<section class="dcard"><header><h3>Rentabilidad por categoría</h3></header>${byCat}</section>`],
+      ['yieldevo',`<section class="dcard"><header><h3>Evolución del yield</h3><small>acumulado mes a mes</small></header>${roiChart}</section>`],
+      ['spread',`<section class="dcard wide"><header><h3>Resultados positivos y negativos</h3><small>cuántas apuestas, y de cuánto</small></header>${spread}</section>`],
+      ['adv',`<section class="dcard wide"><header><h3>Estadísticas avanzadas</h3><button type="button" class="dlink" data-dk="how">Cómo se calcula</button></header><div class="ds-grid">${adv}</div>
+        <div class="dt-wrap"><table class="dtab"><thead><tr><th>Tipo</th><th>Apuestas</th><th>Apostado</th><th>Resultado</th><th>Yield</th><th>Win rate</th><th>Cuota media</th></tr></thead><tbody>${typeRows||'<tr><td colspan="7">Sin apuestas en este filtro.</td></tr>'}</tbody></table></div>
+        <p class="dnote">El CLV (cuota de cierre) no se calcula: la app no guarda las cuotas de cierre y no se podría comprobar.</p></section>`],
+      ['cmp',`<section class="dcard wide"><header><h3>Comparación con el periodo anterior</h3>${pr?`<small>${dDay(pr.from)} → ${dDay(pr.to)}</small>`:''}</header><div class="dcmp">${cmp}</div></section>`]];
   box.innerHTML=`
     ${dashHeadHtml()}
     ${yearCloseBannerHtml()}
-    <div class="dash-kpis">${kpis.join('')}</div>
+    ${dashWHidden('kpis')?'':`<div class="dash-kpis">${dashKArrange(kpis)}</div>`}
     ${dashFiltersHtml()}
-    <div class="dash-sum">Mostrando <b>${m.n}</b> apuestas de ${esc(r.label)}${dashF.bk?` en <b>${esc(((D.casas||[]).find(x=>String(x.id)===String(dashF.bk))||{}).name||'')}</b>`:''} · resultado <b class="${dCls(m.R)}">${dSign(m.R)}</b></div>
+    <div class="dash-sum"><span>Mostrando <b>${m.n}</b> apuestas de ${esc(r.label)}${dashF.bk?` en <b>${esc(((D.casas||[]).find(x=>String(x.id)===String(dashF.bk))||{}).name||'')}</b>`:''} · resultado <b class="${dCls(m.R)}">${dSign(m.R)}</b></span><button type="button" class="dlink dw-edit" data-dw-edit>Personalizar panel</button></div>
     ${dashActivityHtml(g)}
-    <div class="dash-grid">
-      ${riskHtml(g)}
-      <section class="dcard wide"><header><h3>Evolución</h3><div class="dseg" role="group"><button type="button" class="${dashEvo==='profit'?'on':''}" data-devo="profit">Beneficio acumulado</button><button type="button" class="${dashEvo==='br'?'on':''}" data-devo="br">Bankroll</button></div></header>${evo}</section>
-      <section class="dcard"><header><h3>Beneficio diario</h3><small>${lastDays.length<m.days.length?'últimos 60 días con apuestas':'días con apuestas liquidadas'}</small></header>${daily}</section>
-      <section class="dcard"><header><h3>Beneficio mensual</h3></header>${monthly}</section>
-      <section class="dcard"><header><h3>Por tipo de apuesta</h3></header>${byType}</section>
-      <section class="dcard"><header><h3>Rentabilidad por bookmaker</h3><small>lo que hizo cada pata en su casa</small></header>${byBk}</section>
-      <section class="dcard"><header><h3>Rentabilidad por categoría</h3></header>${byCat}</section>
-      <section class="dcard"><header><h3>Evolución del yield</h3><small>acumulado mes a mes</small></header>${roiChart}</section>
-      <section class="dcard wide"><header><h3>Resultados positivos y negativos</h3><small>cuántas apuestas, y de cuánto</small></header>${spread}</section>
-      <section class="dcard wide"><header><h3>Estadísticas avanzadas</h3><button type="button" class="dlink" data-dk="how">Cómo se calcula</button></header><div class="ds-grid">${adv}</div>
-        <div class="dt-wrap"><table class="dtab"><thead><tr><th>Tipo</th><th>Apuestas</th><th>Apostado</th><th>Resultado</th><th>Yield</th><th>Win rate</th><th>Cuota media</th></tr></thead><tbody>${typeRows||'<tr><td colspan="7">Sin apuestas en este filtro.</td></tr>'}</tbody></table></div>
-        <p class="dnote">El CLV (cuota de cierre) no se calcula: la app no guarda las cuotas de cierre y no se podría comprobar.</p></section>
-      <section class="dcard wide"><header><h3>Comparación con el periodo anterior</h3>${pr?`<small>${dDay(pr.from)} → ${dDay(pr.to)}</small>`:''}</header><div class="dcmp">${cmp}</div></section>
+    <div class="dash-grid">${dashWArrange(W)}
     </div><div class="dtip" id="dashTip" role="tooltip" hidden></div>`;
 }
 // Fase 9 · Riesgo y control: read-only checks over data the app already has (nothing is saved except the monthly goal, on this device).
@@ -15694,10 +15713,10 @@ function dashActivityHtml(g){
   const dist=br.total>0?`<div class="da-bar">${parts.map(([l,v,c])=>`<i style="width:${(v/tot*100).toFixed(2)}%;background:${c}" data-tip="${esc(l)}: ${fmt(v)} €"></i>`).join('')}</div>
     <div class="da-leg">${parts.map(([l,v,c])=>`<span><i style="background:${c}"></i>${esc(l)}<b>${fmt(v)} €</b><small>${fmt(v/tot*100,0)} %</small></span>`).join('')}</div>
     <div class="da-top">${top.map(r=>`<div><span>${esc(r.c.name)}${r.bank?' · banco':''}</span><i><u style="width:${(r.total/(top[0].total||1)*100).toFixed(1)}%"></u></i><b>${fmt(r.total,0)} €</b></div>`).join('')}</div>`:'<div class="dc-empty">Añade tus bookmakers para ver dónde está tu dinero.</div>';
-  return `<div class="dash-act">
-    <section class="dcard"><header><h3>Últimas apuestas</h3><button type="button" class="dlink" data-dgo="bets">Ver todas</button></header>${bets}</section>
-    <section class="dcard"><header><h3>Movimientos recientes</h3><button type="button" class="dlink" data-dgo="movimientos">Ver todos</button></header>${moves}</section>
-    <section class="dcard"><header><h3>Distribución del capital</h3><small>${fmt(br.total)} €</small></header>${dist}</section></div>`;
+  const A=dashWArrange([['act-bets',`<section class="dcard"><header><h3>Últimas apuestas</h3><button type="button" class="dlink" data-dgo="bets">Ver todas</button></header>${bets}</section>`],
+    ['act-moves',`<section class="dcard"><header><h3>Movimientos recientes</h3><button type="button" class="dlink" data-dgo="movimientos">Ver todos</button></header>${moves}</section>`],
+    ['act-dist',`<section class="dcard"><header><h3>Distribución del capital</h3><small>${fmt(br.total)} €</small></header>${dist}</section>`]]);
+  return A?`<div class="dash-act">${A}</div>`:'';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dgo]');if(!b||!b.closest('#dashBox'))return;navTo(b.dataset.dgo);const pb=document.getElementById('pgBody');if(pb)pb.scrollTop=0;});
 const DASH_HOW={
@@ -15712,6 +15731,79 @@ const DASH_HOW={
   n:['Apuestas','Cada apuesta registrada en el filtro: una surebet cuenta como una (con una bookmaker elegida, cuenta cada pata que hiciste en ella).','n'],
   open:['Capital comprometido','Dinero tuyo metido en apuestas que aún no se han resuelto. Sin filtros es el «In pending bets» de la tarjeta Bankroll; con filtros, la suma de los stakes pendientes que entran en el filtro. Las freebets pendientes se muestran aparte porque no son dinero tuyo.','open'],
   how:['Cómo se calcula','<b>Resultado</b> = suma del beneficio de las apuestas liquidadas (ganadas, perdidas, cash out), freebets incluidas.<br><b>Apostado</b> = suma de los stakes liquidados con tu dinero.<br><b>Yield</b> = resultado con tu dinero ÷ apostado × 100.<br><b>ROI</b> = beneficio ÷ capital (ver ROI).<br><b>Win rate</b> = ganadas ÷ (ganadas + perdidas), solo simples y combinadas.<br><b>Cuota media</b> = media de las cuotas de simples y combinadas liquidadas.<br><b>Profit factor</b> = suma de lo ganado ÷ suma de lo perdido (más de 1 = ganas).<br><b>Drawdown máximo</b> = la mayor caída del resultado acumulado desde un máximo anterior.<br><b>Rachas</b> = días seguidos que acabaron en positivo o en negativo (los días sin apuestas no las cortan).<br><b>Por bookmaker</b> = lo que hizo cada pata en su casa (en una surebet una gana y otras pierden), igual que las tarjetas de Bookmakers.<br><b>Combinadas y promos</b> se muestran también aparte, pero ya están dentro de Normales o Freebets: no se suman dos veces.<br><b>CLV</b> no se calcula sin cuotas de cierre verificables.',null]};
+// ═══ Panel personalizable: order and show/hide its blocks and indicators (this device only, localStorage sb_dash_w) ═══
+const DASH_W=[['kpis','Indicadores','beneficio, ROI, yield, bankroll…'],['act-bets','Últimas apuestas'],['act-moves','Movimientos recientes'],['act-dist','Distribución del capital'],['risk','Riesgo y control'],['evo','Evolución'],['daily','Beneficio diario'],['monthly','Beneficio mensual'],['type','Por tipo de apuesta'],['bk','Rentabilidad por bookmaker'],['cat','Rentabilidad por categoría'],['yieldevo','Evolución del yield'],['spread','Resultados positivos y negativos'],['adv','Estadísticas avanzadas'],['cmp','Comparación con el periodo anterior']];
+const DASH_K=[['br','Bankroll actual'],['total','Beneficio neto'],['month','Beneficio del mes'],['week','Últimos 7 días'],['roi','ROI'],['yield','Yield'],['n','Apuestas'],['open','Capital comprometido'],['free','Capital disponible'],['transit','Pendiente de recibir']];
+let dashW=(()=>{try{const v=JSON.parse(localStorage.getItem('sb_dash_w')||'{}');return {order:Array.isArray(v.order)?v.order:[],hide:Array.isArray(v.hide)?v.hide:[],korder:Array.isArray(v.korder)?v.korder:[],khide:Array.isArray(v.khide)?v.khide:[]};}catch(e){return {order:[],hide:[],korder:[],khide:[]};}})();
+function dashWSave(){try{localStorage.setItem('sb_dash_w',JSON.stringify(dashW));}catch(e){}}
+function dashWHidden(k){return dashW.hide.includes(k);}
+function dashRank(order,defs,k){const i=order.indexOf(k);return i>=0?i:1000+defs.findIndex(d=>d[0]===k);}
+function dashWArrange(list){return list.filter(([k])=>!dashW.hide.includes(k)).sort((a,b)=>dashRank(dashW.order,DASH_W,a[0])-dashRank(dashW.order,DASH_W,b[0])).map(x=>x[1]).join('');}
+function dashKArrange(kpis){const L=kpis.map(h=>[(h.match(/data-dk="([^"]+)"/)||[])[1],h]);
+  return L.filter(([k])=>!dashW.khide.includes(k)).sort((a,b)=>dashRank(dashW.korder,DASH_K,a[0])-dashRank(dashW.korder,DASH_K,b[0])).map(x=>x[1]).join('');}
+function dashWSorted(defs,order){return [...defs].sort((a,b)=>dashRank(order,defs,a[0])-dashRank(order,defs,b[0]));}
+function openDashW(){
+  let el=document.getElementById('dashWModal');
+  if(!el){el=document.createElement('div');el.id='dashWModal';el.className='modal-ov';el.style.cssText='display:none;position:fixed;inset:0;z-index:300;align-items:center;justify-content:center';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Personalizar panel');document.body.appendChild(el);
+    el.addEventListener('click',e=>{
+      if(e.target===el||e.target.closest('[data-dw-x]')){el.style.display='none';return;}
+      const t=e.target.closest('[data-dw-t]');if(t){const [grp,k]=t.dataset.dwT.split(':'),L=grp==='k'?dashW.khide:dashW.hide,i=L.indexOf(k);if(i>=0)L.splice(i,1);else L.push(k);dashWSave();renderDash();dashWPaint();return;}
+      const mv=e.target.closest('[data-dw-mv]');if(mv){const [grp,k,dir]=mv.dataset.dwMv.split(':'),defs=grp==='k'?DASH_K:DASH_W,key=grp==='k'?'korder':'order';
+        const L=dashWSorted(defs,dashW[key]).map(d=>d[0]),i=L.indexOf(k),j=i+(+dir);if(j<0||j>=L.length)return;[L[i],L[j]]=[L[j],L[i]];dashW[key]=L;dashWSave();renderDash();dashWPaint(grp+':'+k+':'+dir);return;}
+      if(e.target.closest('[data-dw-reset]')){const old=JSON.stringify(dashW);dashW={order:[],hide:[],korder:[],khide:[]};dashWSave();renderDash();dashWPaint();
+        toast('Panel como al principio','Deshacer',()=>{dashW=JSON.parse(old);dashWSave();renderDash();dashWPaint();});}
+    });}
+  el.style.display='flex';dashWPaint();
+}
+function dashWPaint(focus){
+  const el=document.getElementById('dashWModal');if(!el)return;
+  const row=(grp,[k,l,sub],i,n,hidden)=>`<div class="dw-r${hidden?' off':''}"><button type="button" class="dw-sw" role="switch" aria-checked="${!hidden}" data-dw-t="${grp}:${k}" aria-label="Mostrar ${esc(l)}"><i></i></button><span class="dw-l"><b>${esc(l)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>
+    <span class="dw-mv"><button type="button" data-dw-mv="${grp}:${k}:-1" aria-label="Subir ${esc(l)}"${i===0?' disabled':''}>↑</button><button type="button" data-dw-mv="${grp}:${k}:1" aria-label="Bajar ${esc(l)}"${i===n-1?' disabled':''}>↓</button></span></div>`;
+  const W=dashWSorted(DASH_W,dashW.order),K=dashWSorted(DASH_K,dashW.korder);
+  el.innerHTML=`<div class="modal-inner dhow dw"><div class="dhow-h"><h3>Personalizar panel</h3><button type="button" class="dhow-x" data-dw-x aria-label="Cerrar">✕</button></div>
+    <p>Elige qué bloques ver y en qué orden. Se guarda en este dispositivo; los datos no cambian.</p>
+    <div class="dw-g">Bloques</div>${W.map((d,i)=>row('w',d,i,W.length,dashW.hide.includes(d[0]))).join('')}
+    <div class="dw-g">Indicadores de arriba</div>${K.map((d,i)=>row('k',d,i,K.length,dashW.khide.includes(d[0]))).join('')}
+    <div class="dw-foot"><button type="button" class="dlink" data-dw-reset>Restablecer</button><button type="button" class="dh-btn pri" data-dw-x>Hecho</button></div></div>`;
+  if(focus){const b=el.querySelector(`[data-dw-mv="${focus}"]`);if(b&&!b.disabled)b.focus();else{const o=el.querySelector(`[data-dw-mv="${focus.replace(/:-?1$/,'')}:${focus.endsWith(':-1')?'1':'-1'}"]`);if(o)o.focus();}}
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-dw-edit]'))openDashW();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const el=document.getElementById('dashWModal');if(el&&el.style.display!=='none')el.style.display='none';}});
+// ═══ Tap a figure → the data behind it ═══
+function dashDrill(k){
+  const L=dashLast;if(!L)return null;const g=L.g,t=todayLocalISO();
+  const betRow=(x,kind,v,d,extra)=>({l:x.event||'(sin evento)',sub:[d?dDay(d):'',kind==='sb'?(x.legs||[]).map(l=>l.house).filter(Boolean).join(' / '):(x.house||''),extra].filter(Boolean).join(' · '),v,open:kind+':'+x.id});
+  const ents=f=>g.all.filter(e=>!isHidden('month:'+e.date.slice(0,7))&&f(e));
+  const fromEnts=list=>{const rows=[],grp=new Map(),GL={cost:'Costes mensuales',software:'Software',expense:'Gastos',adjust:'Ajustes de saldo'};
+    list.forEach(e=>{if(e.ref)rows.push(betRow(e.ref,e.rk,e.profit,e.date));else grp.set(e.cat,(grp.get(e.cat)||0)+e.profit);});
+    grp.forEach((v,c)=>rows.push({l:GL[c]||c,sub:'suma del periodo',v,fixed:1}));return rows;};
+  if(k==='br'||k==='free'||k==='transit'){const f=k==='br'?r=>r.total+r.transit:k==='free'?r=>r.bank?0:r.bal:r=>r.transit;
+    return {what:'Por bookmaker',rows:g.br.rows.map(r=>({l:r.c.name+(r.bank?' · banco':''),sub:k==='br'?(r.bank?'cuenta de banco':`libre ${fmt(r.bal)} € · en juego ${fmt(r.play)} €`)+(r.transit?` · de camino ${fmt(r.transit)} €`:''):'',v:f(r),casa:r.c.id})).filter(r=>Math.abs(r.v)>0.004),sum:k==='br'?g.br.total:k==='free'?g.br.free:g.br.transit};}
+  if(k==='total'){const real=realProfitInfo(g.all);
+    if(real){const led=bookmakerLedger();const rows=visibleCasas().filter(c=>!isBank(c)).map(c=>({l:c.name,sub:'retirado − depositado + saldo + en juego',v:casaReal(c,led),casa:c.id})).filter(r=>Math.abs(r.v)>0.004);
+      if(real.costs)rows.push({l:'Costes',sub:'software, costes mensuales y gastos',v:-real.costs,fixed:1});return {what:'Por bookmaker, menos los costes',rows,sum:g.total};}
+    return {what:'Apuestas y ajustes',rows:fromEnts(ents(()=>true)),sum:g.total};}
+  if(k==='month'){const ym=t.slice(0,7);return {what:'Apuestas y costes de este mes',rows:fromEnts(ents(e=>e.date.slice(0,7)===ym&&e.date<=t)),sum:g.month};}
+  if(k==='week'){const w=shiftedISO(-6),daily=e=>e.cat!=='software'&&e.cat!=='cost'&&e.cat!=='expense'&&e.cat!=='adjust';return {what:'Apuestas de los últimos 7 días',rows:fromEnts(ents(e=>daily(e)&&e.date>=w&&e.date<=t)),sum:g.week};}
+  const rows=L.rows||[];
+  if(k==='open'){const p=rows.filter(x=>x.st==='pending');return {what:'Apuestas pendientes',rows:p.map(x=>betRow(x.x,x.kind,x.stake,x.d,x.free?'freebet':'')),sum:null,unit:'stake'};}
+  if(k==='yield'||k==='roi'){const d=rows.filter(x=>x.done&&!x.free);return {what:'Apuestas liquidadas con tu dinero',rows:d.map(x=>betRow(x.x,x.kind,x.pl,x.d,`${fmt(x.stake)} € apostados`)),sum:null};}
+  if(k==='n')return {what:'Apuestas del filtro',rows:rows.map(x=>betRow(x.x,x.kind,x.done?x.pl:null,x.d,x.st==='pending'?'pendiente':x.st==='anulada'?'anulada':'')),sum:null};
+  return null;
+}
+function dashDrillHtml(k){
+  const d=dashDrill(k);if(!d)return '';
+  const all=d.rows,n=all.length,sumAll=all.reduce((a,r)=>a+(r.v||0),0);
+  const L=[...all].sort((a,b)=>(b.fixed||0)-(a.fixed||0)||Math.abs(b.v||0)-Math.abs(a.v||0)).slice(0,40);
+  if(!n)return `<div class="dd2"><div class="dd2-h"><b>${esc(d.what)}</b></div><div class="dc-empty">No hay nada que mostrar en este filtro.</div></div>`;
+  return `<div class="dd2"><div class="dd2-h"><b>${esc(d.what)}</b><small>${n} ${n===1?'fila':'filas'}${n>40?' · las 40 más grandes':''}</small></div>
+    <div class="dd2-l">${L.map(r=>`<${r.open||r.casa?'button type="button"':'div'} class="dd2-r" ${r.open?`data-ddo="${r.open}"`:r.casa?`data-ddc="${r.casa}"`:''}><span><b>${esc(r.l)}</b>${r.sub?`<small>${esc(r.sub)}</small>`:''}</span><em class="${r.v==null?'':d.unit==='stake'||k==='br'||k==='free'||k==='transit'?'':dCls(r.v)}">${r.v==null?'—':d.unit==='stake'||k==='br'||k==='free'||k==='transit'?fmt(r.v)+' €':dSign(r.v)}</em></${r.open||r.casa?'button':'div'}>`).join('')}</div>
+    ${d.sum!=null?`<div class="dd2-s"><span>Suma de todas las filas</span><b>${k==='br'||k==='free'||k==='transit'?fmt(sumAll)+' €':dSign(sumAll)}</b></div>`:''}</div>`;
+}
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-ddo]');if(o&&o.closest('#dashHow')){const [kind,id]=o.dataset.ddo.split(':');document.getElementById('dashHow').style.display='none';if(kind==='sb')openSbEditModal(+id);else openNormalModal(+id);return;}
+  const c=e.target.closest('[data-ddc]');if(c&&c.closest('#dashHow')){document.getElementById('dashHow').style.display='none';navTo('casas');setTimeout(()=>{const t=document.querySelector(`[data-bk-focus="${c.dataset.ddc}"]`);if(t){t.click();t.scrollIntoView({block:'center'});}},60);}
+});
 function openDashHow(k){
   const h=DASH_HOW[k];if(!h)return;const L=dashLast;
   let chart='';
@@ -15731,7 +15823,7 @@ function openDashHow(k){
   let el=document.getElementById('dashHow');
   if(!el){el=document.createElement('div');el.id='dashHow';el.className='modal-ov';el.style.cssText='display:none;position:fixed;inset:0;z-index:300;align-items:center;justify-content:center';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');document.body.appendChild(el);
     el.addEventListener('click',e=>{if(e.target===el||e.target.closest('[data-dhow-x]'))el.style.display='none';});}
-  el.innerHTML=`<div class="modal-inner dhow"><div class="dhow-h"><h3>${h[0]}</h3><button type="button" class="dhow-x" data-dhow-x aria-label="Cerrar">✕</button></div><p>${h[1]}</p>${chart?`<div class="dhow-c"><small>Evolución</small>${chart}</div>`:''}</div>`;
+  el.innerHTML=`<div class="modal-inner dhow"><div class="dhow-h"><h3>${h[0]}</h3><button type="button" class="dhow-x" data-dhow-x aria-label="Cerrar">✕</button></div><p>${h[1]}</p>${chart?`<div class="dhow-c"><small>Evolución</small>${chart}</div>`:''}${dashDrillHtml(k)}</div>`;
   el.style.display='flex';el.querySelector('.dhow-x').focus();
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const el=document.getElementById('dashHow');if(el&&el.style.display!=='none')el.style.display='none';}});
