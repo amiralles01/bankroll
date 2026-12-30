@@ -13,6 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <script>(function(){var r=document.documentElement,t="light";try{t=localStorage.getItem("sb_theme")||"light";}catch(e){}var d=t==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t;r.dataset.theme=d==="dark"?"dark":"light";r.dataset.themePref=t;})();var APP_LANG=(function(){try{return localStorage.getItem("sb_lang")||"es";}catch(e){return "es";}})(),APP_LOC_N=APP_LANG==="es"?"es-ES":"en-US",APP_LOC_D=APP_LANG==="es"?"es-ES":"en-GB";document.documentElement.lang=APP_LANG;</script>
 <style>
 :root{
@@ -4600,6 +4601,11 @@ html[data-theme="light"] .q-bar-info .pos{color:color-mix(in srgb,var(--green) 8
 </div>
 
 <script>
+// Fase 8 · keep the last 20 script errors on this device only (localStorage sb_errlog) to help find bugs; nothing is sent anywhere.
+(function(){const log=(m)=>{try{const a=JSON.parse(localStorage.getItem('sb_errlog')||'[]');a.unshift({t:new Date().toISOString(),m:String(m).slice(0,300),p:typeof curPage!=='undefined'?curPage:''});localStorage.setItem('sb_errlog',JSON.stringify(a.slice(0,20)));}catch(e){}};
+ window.addEventListener('error',e=>{if(e&&e.message)log(e.message+' @'+(e.lineno||''));});
+ window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;if(r&&!/dynamically imported|Failed to fetch/i.test(r.message||''))log('promise: '+(r.message||r));});})();
+
 const I18N_ES={
 "Freebet turned into money":"Freebet convertida en dinero",
 "E.g. {#}":"P. ej. {#}",
