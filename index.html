@@ -3516,6 +3516,40 @@ input[type=date],input[type=time]{color-scheme:dark}
 .bf-clear{height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:12.5px;cursor:pointer}
 .bf-clear:hover{color:var(--text);background:var(--hover)}
 @media(max-width:820px){.bf-row select{font-size:16px;flex:1 1 calc(50% - 8px);max-width:none}.bf-row select[data-bf="sort"]{flex-basis:100%}}
+
+/* ── Movimientos (Phase 5) ── */
+.mv{display:flex;flex-direction:column;gap:14px;width:100%;min-width:0}
+.mv-f{display:flex;flex-direction:column;gap:10px}
+.mv-per{display:flex;gap:4px;padding:4px;background:var(--sunken);border:1px solid var(--border);border-radius:12px;overflow-x:auto;scrollbar-width:none;max-width:100%;align-self:flex-start}
+.mv-per::-webkit-scrollbar{display:none}
+.mv-per button{flex:none;height:32px;padding:0 12px;border-radius:9px;border:0;background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+.mv-per button.on{background:var(--raised);color:var(--text);box-shadow:0 0 0 1px var(--border2)}
+.mv-dates{display:flex;align-items:center;gap:8px;color:var(--muted)}.mv-dates input{max-width:180px}
+.mv-sel{display:flex;flex-wrap:wrap;gap:8px}
+.mv-sel select,.mv-sel input{flex:1 1 170px;min-width:0;max-width:260px;height:38px;font-size:13px}
+.mv-sel .btn-s{flex:none}
+.mv-sel input[type=search]{-webkit-appearance:none;appearance:none;background:var(--inp);border:1px solid var(--border);border-radius:10px;padding:0 12px;color:var(--text);outline:none}
+.mv-sel input[type=search]:focus{border-color:var(--focus)}
+.mv-sel input[type=search]::placeholder{color:var(--faint)}
+.mv-ks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.mv-k{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;min-width:0;display:flex;flex-direction:column;gap:3px}
+.mv-k span{font-size:11.5px;font-weight:600;color:var(--muted)}
+.mv-k b{font-size:19px;font-variant-numeric:tabular-nums;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv-k small{font-size:11px;color:var(--faint);line-height:1.3}
+.mv-k.dep b{color:var(--green)}.mv-k.wd b{color:var(--text)}.mv-k.exp b{color:var(--red)}.mv-k.tr b{color:var(--blue)}.mv-k.adj b{color:var(--yellow)}.mv-k.net.neg b{color:var(--red)}
+.mv-pendl{font-size:12.5px;color:var(--yellow);padding:0 2px}
+.mv-list{padding:4px 0;overflow:hidden}
+.mv-r{display:grid;grid-template-columns:82px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 16px;border-left:3px solid transparent}
+.mv-r+.mv-r{border-top:1px solid var(--border)}
+.mv-r.dep{border-left-color:var(--green)}.mv-r.wd{border-left-color:var(--muted)}.mv-r.exp{border-left-color:var(--red)}.mv-r.tr{border-left-color:var(--blue)}.mv-r.adj{border-left-color:var(--yellow)}
+.mv-d{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.mv-i{min-width:0}.mv-i b{display:block;font-size:13.5px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mv-i span{display:block;font-size:11.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mv-i em{font-style:normal;color:var(--yellow)}
+.mv-a{font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.mv-r.dep .mv-a{color:var(--green)}.mv-r.exp .mv-a{color:var(--red)}.mv-r.tr .mv-a{color:var(--blue)}.mv-r.adj .mv-a{color:var(--yellow)}
+.mv-r.pend{opacity:.85}
+@media(max-width:1100px){.mv-ks{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:820px){.mv-sel select,.mv-sel input,.mv-dates input{font-size:16px}.mv-sel select,.mv-sel input{flex:1 1 calc(50% - 8px);max-width:none}.mv-ks{grid-template-columns:repeat(2,minmax(0,1fr))}.mv-r{grid-template-columns:58px minmax(0,1fr) auto;padding:10px 12px;gap:10px}.mv-k b{font-size:17px}}
 </style>
 </head>
 <body>
@@ -3900,6 +3934,8 @@ input[type=date],input[type=time]{color-scheme:dark}
     </div>
 
     <!-- ═══ BLACKLIST PAGE ═══ -->
+    <div id="page-movimientos" class="fw" style="display:none"><div id="mvBox" class="mv"></div></div>
+
     <div id="page-blacklist" class="fw" style="display:none">
       <div class="card">
         <div class="ch"><span class="ct" id="blFormTitle">Add a team</span><span style="font-size:11.5px;color:var(--faint)">Teams you don't want to bet on</span></div>
@@ -6693,6 +6729,108 @@ function renderSurebets(filter=''){
   }).join('')+betsMoreHtml('sb',visible.length,page.length)+hiddenPanelHtml('sb',hidden.map(b=>({key:'sb:'+b.id,label:b.event||'(No event)'})));
   watchBetsMore(list);
 }
+
+// ══════════════════════════════════════════
+//  MOVIMIENTOS: every deposit, withdrawal, transfer, expense and balance correction, all houses
+// ══════════════════════════════════════════
+// Read-only: it never changes a movement. Each transfer between your own accounts shows once.
+const MV_TYPES=[['','Todos'],['dep','Depósitos'],['wd','Retiradas'],['exp','Gastos'],['tr','Entre tus cuentas'],['adj','Correcciones'],['pend','Pendientes de llegar']];
+const MV_PERS=[['all','Todo'],['m','Este mes'],['pm','Mes pasado'],['y','Este año'],['py','Año pasado'],['custom','Fechas']];
+const mvF=(()=>{try{return Object.assign({per:'all',from:'',to:'',bk:'',type:'',q:''},JSON.parse(localStorage.getItem('sb_mv')||'{}'),{q:''});}catch(e){return{per:'all',from:'',to:'',bk:'',type:'',q:''};}})();
+function mvSave(){const {q,...k}=mvF;localStorage.setItem('sb_mv',JSON.stringify(k));}
+function mvRange(){
+  const t=todayLocalISO(),ym=t.slice(0,7),y=t.slice(0,4);
+  switch(mvF.per){
+    case 'm':return{from:ym+'-01',to:t};
+    case 'pm':{const p=ymAdd(ym,-1);return{from:p+'-01',to:p+'-31'};}
+    case 'y':return{from:y+'-01-01',to:t};
+    case 'py':return{from:(+y-1)+'-01-01',to:(+y-1)+'-12-31'};
+    case 'custom':return{from:mvF.from||'',to:mvF.to||''};
+    default:return{from:'',to:''};
+  }
+}
+function mvName(id){return (D.casas.find(x=>x.id===id)||{}).name||'banco';}
+// all movements as rows {date,id,c,kind,cls,amt(signed for the house),label,pending,note}
+function mvRows(){
+  const out=[],cs=visibleCasas();
+  cs.forEach(c=>(c.history||[]).forEach(h=>{
+    if(!(h.amount>0))return;
+    const k=moveKind(c,h);
+    // the bank side of a transfer mirrors the bookmaker side: show it once (the bookmaker's)
+    if(k==='out-transfer'){const o=D.casas.find(x=>x.id===h.toId);if(o&&!isHidden('casa:'+o.id)&&(o.history||[]).some(x=>x.type==='dep'&&x.fromBank===c.id&&Math.abs(x.amount-h.amount)<0.005))return;}
+    if(k==='in-transfer'){const o=D.casas.find(x=>x.id===h.fromId);if(o&&!isHidden('casa:'+o.id)&&(o.history||[]).some(x=>x.type==='wd'&&x.toBank===c.id&&Math.abs(x.amount-h.amount)<0.005))return;}
+    const pend=h.type==='wd'&&h.status==='pending';
+    let cls,label;
+    if(k==='in-personal'){cls='dep';label=h.init?'Saldo inicial':'Depósito de tu bolsillo';}
+    else if(k==='out-personal'){cls='wd';label='Retirada para ti';}
+    else if(k==='expense'){cls='exp';label='Gasto';}
+    else if(k==='out-to-bank'){cls='tr';label=`${c.name} → ${mvName(h.toBank)}`;}
+    else if(k==='in-from-bank'){cls='tr';label=`${mvName(h.fromBank)} → ${c.name}`;}
+    else if(k==='out-transfer'){cls='tr';label=`${c.name} → ${mvName(h.toId)}`;}
+    else {cls='tr';label=`${mvName(h.fromId)} → ${c.name}`;}
+    out.push({date:h.date||'',id:h.id||0,c,kind:k,cls,amt:h.type==='dep'?h.amount:-h.amount,label,pending:pend,note:h.note||''});
+  }));
+  cs.forEach(c=>(c.adjLog||[]).forEach(a=>{if(a.delta)out.push({date:a.date||'',id:a.id||0,c,kind:'adj',cls:'adj',amt:a.delta,label:'Corrección de saldo',pending:false,note:''});}));
+  return out.sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.id-a.id));
+}
+function mvFiltered(){
+  const r=mvRange(),q=mvF.q.trim().toLowerCase();
+  return mvRows().filter(m=>(!r.from||m.date>=r.from)&&(!r.to||m.date<=r.to)&&
+    (!mvF.bk||String(m.c.id)===mvF.bk)&&
+    (!mvF.type||(mvF.type==='pend'?m.pending:m.cls===mvF.type))&&
+    (!q||[m.c.name,m.label,m.note].some(v=>String(v).toLowerCase().includes(q))));
+}
+// totals: personal in / out, expenses, internal moves (never profit), corrections
+function mvTotals(list){
+  const t={dep:0,wd:0,exp:0,tr:0,adj:0,pend:0,n:list.length};
+  list.forEach(m=>{const a=Math.abs(m.amt);
+    if(m.cls==='dep')t.dep+=a;else if(m.cls==='wd')t.wd+=a;else if(m.cls==='exp')t.exp+=a;else if(m.cls==='tr')t.tr+=a;else if(m.cls==='adj')t.adj+=m.amt;
+    if(m.pending)t.pend+=a;});
+  Object.keys(t).forEach(k=>{if(k!=='n')t[k]=cents(t[k]);});
+  t.net=cents(t.dep-t.wd-t.exp);
+  return t;
+}
+const MV_LIMIT_STEP=80;let mvLimit=MV_LIMIT_STEP;
+function renderMovimientos(){
+  const el=document.getElementById('mvBox');if(!el)return;
+  const list=mvFiltered(),t=mvTotals(list);
+  const o=(v,l,cur)=>`<option value="${esc(v)}"${cur===v?' selected':''}>${esc(l)}</option>`;
+  const houses=visibleCasas().slice().sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  const tile=(l,v,cls,h)=>`<div class="mv-k ${cls}"><span>${l}</span><b>${v}</b><small>${h}</small></div>`;
+  const e=v=>`${fmt(v)} €`;
+  const rows=list.slice(0,mvLimit).map(m=>`<div class="mv-r ${m.cls}${m.pending?' pend':''}"><div class="mv-d">${fmtDate(m.date)}</div><div class="mv-i"><b>${esc(m.label)}</b><span>${esc(m.c.name)}${isBank(m.c)?' · banco':''}${m.note?' · '+esc(m.note):''}${m.pending?' · <em>pendiente de llegar</em>':''}</span></div><div class="mv-a">${m.cls==='tr'?'':m.amt>0?'+':'−'}${fmt(Math.abs(m.amt))} €</div></div>`).join('');
+  el.innerHTML=`
+    <div class="mv-f">
+      <div class="mv-per">${MV_PERS.map(([k,l])=>`<button type="button" data-mvper="${k}" class="${mvF.per===k?'on':''}">${l}</button>`).join('')}</div>
+      ${mvF.per==='custom'?`<div class="mv-dates"><input type="date" data-mvdate="from" value="${esc(mvF.from)}" aria-label="Desde"><span>→</span><input type="date" data-mvdate="to" value="${esc(mvF.to)}" aria-label="Hasta"></div>`:''}
+      <div class="mv-sel"><select data-mvf="bk" aria-label="Cuenta">${o('','Todas las cuentas',mvF.bk)}${houses.map(c=>o(String(c.id),c.name+(isBank(c)?' (banco)':''),mvF.bk)).join('')}</select>
+      <select data-mvf="type" aria-label="Tipo">${MV_TYPES.map(([k,l])=>o(k,l,mvF.type)).join('')}</select>
+      <input type="search" id="mvQ" placeholder="Buscar cuenta o nota…" value="${esc(mvF.q)}" autocomplete="off">
+      <button type="button" class="btn-s" id="mvCsv" title="Hoja para Excel / Google Sheets con los movimientos filtrados">Excel</button></div>
+    </div>
+    <div class="mv-ks">
+      ${tile('Depositado',e(t.dep),'dep','de tu bolsillo (incluye saldos iniciales)')}
+      ${tile('Retirado para ti',e(t.wd),'wd','uso personal: no es un gasto')}
+      ${tile('Gastos',e(t.exp),'exp','restan del beneficio')}
+      ${tile('Neto aportado',`${t.net>=0?'':'−'}${fmt(Math.abs(t.net))} €`,t.net>=0?'net':'net neg','depositado − retirado − gastos')}
+      ${tile('Entre tus cuentas',e(t.tr),'tr','solo cambia de sitio: ni beneficio ni aportación')}
+      ${tile('Correcciones',`${t.adj>0?'+':t.adj<0?'−':''}${fmt(Math.abs(t.adj))} €`,'adj','ajustes de saldo a mano')}
+    </div>
+    ${t.pend?`<div class="mv-pendl">${e(t.pend)} en retiradas que aún no han llegado</div>`:''}
+    <div class="card mv-list">${list.length?rows+(list.length>mvLimit?`<button type="button" class="bets-more" data-mvmore>Ver ${Math.min(MV_LIMIT_STEP,list.length-mvLimit)} más<span>${mvLimit} de ${list.length}</span></button>`:''):`<div class="empty"><p>No hay movimientos con estos filtros.</p></div>`}</div>`;
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('#mvBox'))return;
+  const p=e.target.closest('[data-mvper]');if(p){mvF.per=p.dataset.mvper;mvLimit=MV_LIMIT_STEP;mvSave();renderMovimientos();return;}
+  if(e.target.closest('[data-mvmore]')){mvLimit+=MV_LIMIT_STEP;renderMovimientos();return;}
+  if(e.target.closest('#mvCsv')){const L=mvFiltered();csvDownload(`movimientos_${todayLocalISO()}.csv`,['Fecha','Cuenta','Tipo','Detalle','Importe (€)','Estado','Nota'],
+    L.map(m=>[m.date,m.c.name,{dep:'Depósito',wd:'Retirada',exp:'Gasto',tr:'Entre tus cuentas',adj:'Corrección'}[m.cls],m.label,m.cls==='tr'?Math.abs(m.amt):m.amt,m.pending?'Pendiente':'Hecho',m.note]));}
+});
+document.addEventListener('change',e=>{
+  const s=e.target.closest('#mvBox [data-mvf]');if(s){mvF[s.dataset.mvf]=s.value;mvLimit=MV_LIMIT_STEP;mvSave();renderMovimientos();return;}
+  const d=e.target.closest('#mvBox [data-mvdate]');if(d){mvF[d.dataset.mvdate]=d.value;mvSave();renderMovimientos();}
+});
+document.addEventListener('input',e=>{if(e.target.id!=='mvQ')return;mvF.q=e.target.value;mvLimit=MV_LIMIT_STEP;const pos=e.target.selectionStart;renderMovimientos();const q=document.getElementById('mvQ');if(q){q.focus();try{q.setSelectionRange(pos,pos);}catch(_){}}});
 
 // ══════════════════════════════════════════
 //  NORMALES/FREEBETS PAGE
@@ -14734,7 +14872,8 @@ const pgMeta={
 const PAGE_GROUPS={
   bets:[['bets','All bets'],['categorias','Categories'],['blacklist','Blacklist']],
   profit:[['profit:dash','Panel'],['profit:overview','Overview'],['perfil','Stats'],['profit:money','Money & costs']],
-  calculadoras:[['calculadoras','Calculators'],['presets','Saved stakes']]};
+  calculadoras:[['calculadoras','Calculators'],['presets','Saved stakes']],
+  casas:[['casas','Bookmakers'],['movimientos','Movimientos']]};
 const GROUP_OF={};Object.entries(PAGE_GROUPS).forEach(([g,l])=>l.forEach(([k])=>{GROUP_OF[k.split(':')[0]]=g;}));
 let curPage='calc',profitTab='dash';
 function renderSubTabs(page,tab){
@@ -14767,7 +14906,7 @@ function mergeProfitPages(){
   ['profitMesVal','statGanadoSB','statGanadoFB'].forEach(id=>{const e=document.getElementById(id);const box=e&&e.closest('.profit-mes-box,.statbox');if(box)box.hidden=true;});
   const s3=[...pf.querySelectorAll('.stats3')];if(s3.length>1){s3.slice(1).forEach(x=>{[...x.children].forEach(c=>s3[0].appendChild(c));x.remove();});s3[0].classList.add('stats4');}
 }
-const ALL_PAGES=['calc','bets','profit','pendientes','casas','notas','categorias','blacklist','perfil','calculadoras','presets'];
+const ALL_PAGES=['calc','bets','profit','pendientes','casas','notas','categorias','blacklist','perfil','calculadoras','presets','movimientos'];
 // ── background court: football grass, clay, hard court, tennis grass or basketball; 'auto' = each section its own ──
 const COURTS=[['none','Plain'],['auto','Auto'],['football','Football'],['clay','Clay'],['hard','Hard court'],['grass','Grass'],['basket','Basketball']];
 const COURT_OF={pendientes:'football',bets:'clay',calc:'hard',profit:'basket',perfil:'basket',casas:'grass',calculadoras:'hard',presets:'hard',notas:'clay',categorias:'clay',blacklist:'clay'};
@@ -14810,6 +14949,7 @@ function navTo(page){
     else if(page==='notas')renderNotas();
     else if(page==='categorias')renderCategorias();
     else if(page==='blacklist')renderBlacklist();
+    else if(page==='movimientos')renderMovimientos();
     else if(page==='perfil'){renderPerfil();renderBkStats();}
     else if(page==='presets')renderPresets();
     else if(page==='calculadoras')renderCalcTab(document.querySelector('.calc-tab.active')?.dataset.calc||'kelly');
@@ -15177,6 +15317,7 @@ function emailToPath(email) {
     else if (activePage === 'categorias') renderCategorias();
     else if (activePage === 'perfil') renderPerfil();
     else if (activePage === 'presets') renderPresets();
+    else if (activePage === 'movimientos') renderMovimientos();
   }
 
   // Saves take turns: the changes are worked out against what this device last got from the
