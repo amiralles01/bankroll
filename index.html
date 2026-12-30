@@ -3877,6 +3877,16 @@ button.mv-r:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
 .mv-r.bet{border-left-color:color-mix(in srgb,var(--blue) 45%,transparent)}.mv-r.res{border-left-color:var(--accent)}.mv-r.ref{border-left-color:var(--purple,#7C5CFA)}.mv-r.cost{border-left-color:var(--red)}
 .mv-r.bet .mv-a{color:var(--muted);font-weight:600}.mv-r .mv-a small{font-weight:500;font-size:11.5px;color:var(--muted)}.mv-a.pos{color:var(--green)}.mv-a.neg{color:var(--red)}
 .mv-note{font-size:12.5px;color:var(--muted);margin:4px 2px 10px;line-height:1.45}
+.an-st{display:flex;flex-direction:column;gap:6px}
+.an-sr{display:grid;grid-template-columns:92px minmax(40px,1fr) 34px 84px 54px;gap:10px;align-items:center;font-size:13px}
+.an-sr span{color:var(--muted);white-space:nowrap}.an-sr i{height:8px;border-radius:99px;background:var(--bg);overflow:hidden;display:block}.an-sr u{display:block;height:100%;background:var(--blue);border-radius:99px}
+.an-sr b{text-align:right;font-variant-numeric:tabular-nums}.an-sr em{font-style:normal;text-align:right;font-weight:650;font-variant-numeric:tabular-nums}.an-sr em.pos{color:var(--green)}.an-sr em.neg{color:var(--red)}
+.an-sr small{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.an-pat{display:grid;grid-template-columns:1fr 1fr;gap:18px}.an-pat h4{margin:0 0 6px;font-size:13px;color:var(--muted);font-weight:650}
+.an-pat ul{list-style:none;margin:0;padding:0}.an-pat li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
+.an-pat li span{display:flex;flex-direction:column;min-width:0}.an-pat li b{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.an-pat li small{font-size:12px;color:var(--muted)}
+.an-pat li em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}.an-pat li em.pos{color:var(--green)}.an-pat li em.neg{color:var(--red)}
+@media (max-width:600px){.an-pat{grid-template-columns:1fr}.an-sr{grid-template-columns:78px minmax(30px,1fr) 28px 74px 0;gap:8px;font-size:12.5px}.an-sr small{display:none}}
 </style>
 </head>
 <body>
@@ -15542,6 +15552,59 @@ function dashFiltersHtml(){
       ${active?`<button type="button" class="df-clear" data-dclear>Quitar filtros (${active})</button>`:''}
     </div></div>`;
 }
+// ═══ Analítica avanzada: by sport, competition and market, stake sizes, weak and strong spots — always with the sample size ═══
+const AN_MIN=30; // fewer settled bets than this: the yield may be luck
+const AN_SPORT_ES={tennis:'Tenis',basket:'Baloncesto',football:'Fútbol',amfootball:'Fútbol americano',hockey:'Hockey',baseball:'Béisbol',volley:'Voleibol',tabletennis:'Tenis de mesa',esports:'eSports',darts:'Dardos'};
+const AN_MARKETS=[
+  ['Props de jugador',/\b(de jugador|player|jugador)\b|\b(rebotes|asistencias|triples|rebounds|assists)\b/],
+  ['Goleador',/goleador|anytime|scorer|marca(r|ra)? (gol|en cualquier)/],
+  ['Tiros a puerta',/tiros a puerta|remates a puerta|shots on (target|goal)|\bsot\b/],
+  ['Tiros',/\btiros?\b|\bremates?\b|\bshots?\b/],
+  ['Córners',/c[oó]rners?|saques? de esquina/],
+  ['Tarjetas',/tarjetas?|\bcards?\b|amonestac|apercib|bookings?/],
+  ['Faltas',/\bfaltas?\b|\bfouls?\b/],
+  ['Ambos marcan',/ambos (equipos )?marcan|\bbtts\b|both teams/],
+  ['Hándicap',/h[aá]ndicap|\bah\b|spread/],
+  ['Juegos y sets',/\bjuegos?\b|\bsets?\b|\bgames?\b|tie ?break/],
+  ['Puntos',/\bpuntos\b|\bpoints\b/],
+  ['Goles (más / menos)',/goles?|goals?|total|m[aá]s de|menos de|\bover\b|\bunder\b/],
+  ['Ganador / 1X2',/1x2|ganador|winner|moneyline|resultado final|match result|\bdoble oportunidad\b|double chance|draw no bet|empate/]];
+function anText(r){const x=r.x;return arNorm(r.kind==='sb'?[x.market,(x.legs||[]).map(l=>l.result).join(' ')].join(' '):[x.market,x.pick,(x.selections||[]).map(z=>z.name).join(' ')].join(' '));}
+function anMarket(r){if(r.kind==='nm'&&isCombi(r.x))return 'Combinadas';const t=anText(r);const m=AN_MARKETS.find(([,re])=>re.test(t));return m?m[0]:'Otros';}
+function anSport(r){
+  const x=r.x;let sp=null;try{sp=catSportOf(String(x.comp||''),anText(r)+' '+arNorm(x.event||''));}catch(e){}
+  if(!sp){const roots=catsOf(x).map(id=>catRootOf(id)).map(id=>catName(id)||'').map(arNorm);sp=(CAT_SPORTS.find(S=>roots.some(n=>S[3].test(n)&&!(S[4]&&S[4].test(n))))||[])[0]||null;}
+  return sp?(AN_SPORT_ES[sp]||sp):'Sin identificar';
+}
+function anComp(r){const c=String(r.x.comp||'').trim();return c||'';}
+const AN_STAKES=[[0,5],[5,10],[10,25],[25,50],[50,100],[100,250],[250,Infinity]];
+function anStakeBin(v){const b=AN_STAKES.find(([lo,hi])=>v>=lo&&v<hi)||AN_STAKES[AN_STAKES.length-1];return b[1]===Infinity?`más de ${b[0]} €`:`${b[0]}–${b[1]} €`;}
+function anGroup(rows,keyFn){
+  const M=new Map();rows.forEach(r=>{const k=keyFn(r);if(k==null||k==='')return;const e=M.get(k)||{k,n:0,set:0,s:0,r:0,ro:0,w:0,l:0};e.n++;if(r.done){e.set++;e.r+=r.pl;if(!r.free){e.s+=r.stake;e.ro+=r.pl;}if(r.pl>0.004)e.w++;else if(r.pl<-0.004)e.l++;}M.set(k,e);});
+  return [...M.values()].map(e=>Object.assign(e,{y:e.s>0?e.ro/e.s*100:null,small:e.set<AN_MIN}));
+}
+function anItems(G){return G.filter(e=>e.set>0).sort((a,b)=>b.r-a.r).map(e=>({lab:e.k,v:e.r,sub:`${e.set} liquidadas${e.small?' · muestra pequeña':''}`,ytxt:e.y==null?'':(e.small?'≈ ':'')+'yield '+dPct(e.y,1),tip:`${e.k}: ${dSign(e.r)} en ${e.set} apuestas liquidadas${e.y!=null?` · yield ${dPct(e.y,2)} sobre ${fmt(e.s,0)} €`:''}${e.small?` · menos de ${AN_MIN}: puede ser casualidad`:''}`}));}
+function anHtml(rows){
+  const sports=anGroup(rows,anSport),markets=anGroup(rows,anMarket),comps=anGroup(rows,anComp);
+  const own=rows.filter(r=>!r.free&&r.stake>0),stakes=anGroup(own,r=>anStakeBin(r.stake));
+  const withComp=rows.filter(r=>anComp(r)).length;
+  const order=AN_STAKES.map(([lo,hi])=>hi===Infinity?`más de ${lo} €`:`${lo}–${hi} €`);
+  const smax=Math.max(...stakes.map(e=>e.n),1);
+  const stakeHtml=stakes.length?`<div class="an-st">${order.map(k=>stakes.find(e=>e.k===k)).filter(Boolean).map(e=>`<div class="an-sr" data-tip="${esc(`${e.k}: ${e.n} apuestas · ${e.set} liquidadas · ${dSign(e.r)}${e.y!=null?' · yield '+dPct(e.y,2):''}`)}"><span>${esc(e.k)}</span><i><u style="width:${(e.n/smax*100).toFixed(1)}%"></u></i><b>${e.n}</b><em class="${e.set?dCls(e.r):''}">${e.set?dSign(e.r):'—'}</em><small>${e.y==null?'':(e.small?'≈ ':'')+dPct(e.y,1)}</small></div>`).join('')}</div>`:'<div class="dc-empty">Sin apuestas con tu dinero en este filtro.</div>';
+  // weak and strong spots: only groups with enough settled bets
+  const pool=[...sports.map(e=>['Deporte',e]),...markets.map(e=>['Mercado',e]),...comps.map(e=>['Competición',e]),...stakes.map(e=>['Stake',e])].filter(([,e])=>!e.small&&e.y!=null);
+  const weak=pool.filter(([,e])=>e.y<-1).sort((a,b)=>a[1].y-b[1].y).slice(0,5),strong=pool.filter(([,e])=>e.y>1).sort((a,b)=>b[1].y-a[1].y).slice(0,5);
+  const li=([t,e])=>`<li><span><b>${esc(e.k)}</b><small>${t} · ${e.set} liquidadas</small></span><em class="${dCls(e.y)}">${dPct(e.y,1)}</em></li>`;
+  const pat=pool.length?`<div class="an-pat"><div><h4>Peor rendimiento</h4>${weak.length?`<ul>${weak.map(li).join('')}</ul>`:'<p class="dc-empty">Nada claramente negativo con muestra suficiente.</p>'}</div><div><h4>Mejor rendimiento</h4>${strong.length?`<ul>${strong.map(li).join('')}</ul>`:'<p class="dc-empty">Nada claramente positivo con muestra suficiente.</p>'}</div></div>
+    <p class="dnote">Solo cuentan grupos con ${AN_MIN} apuestas liquidadas o más, y yield con tu dinero. Un resultado pasado no garantiza el siguiente: úsalo para revisar, no para subir stakes.</p>`
+    :`<div class="dc-empty">Aún no hay ningún grupo con ${AN_MIN} apuestas liquidadas: con menos, cualquier conclusión podría ser casualidad.</div>`;
+  return {
+    sport:`<section class="dcard"><header><h3>Por deporte</h3><small>según competición, mercado o categoría</small></header>${dcHBars(anItems(sports).slice(0,10))}</section>`,
+    market:`<section class="dcard"><header><h3>Por mercado</h3><small>leído del mercado y la selección</small></header>${dcHBars(anItems(markets).slice(0,12))}</section>`,
+    comp:`<section class="dcard"><header><h3>Por competición</h3><small>${withComp} de ${rows.length} apuestas la tienen guardada</small></header>${dcHBars(anItems(comps).slice(0,12),{empty:'Ninguna apuesta de este filtro tiene la competición guardada (se guarda al registrar desde Telegram o con la liga escrita).'})}</section>`,
+    stakes:`<section class="dcard"><header><h3>Distribución de stakes</h3><small>apuestas · resultado · yield</small></header>${stakeHtml}</section>`,
+    weak:`<section class="dcard wide"><header><h3>Puntos fuertes y débiles</h3><small>con muestra suficiente</small></header>${pat}</section>`};
+}
 let dashLast=null;
 function renderDash(){
   const box=document.getElementById('dashBox');if(!box)return;
@@ -15617,6 +15680,7 @@ function renderDash(){
   const cmp=pm?(()=>{const row=(l,a,b,f,better)=>{const d=a-b;return `<div class="dcmp-r"><span>${l}</span><b>${f(a)}</b><small>antes ${f(b)}</small><em class="${Math.abs(d)<1e-9?'':(better?d>0:d<0)?'pos':'neg'}">${d>0?'▲':d<0?'▼':'='}</em></div>`;};
     return row('Resultado',m.R,pm.R,dSign,1)+row('Yield',m.y||0,pm.y||0,v=>dPct(v,2),1)+row('Apostado',m.S,pm.S,v=>fmt(v,0)+' €',1)+row('Apuestas',m.n,pm.n,v=>String(v),1);})()
     :`<div class="dc-empty">Elige un periodo (este mes, 30 días…) para compararlo con el anterior de la misma duración.</div>`;
+    const AN=anHtml(rows);
     const W=[
       ['risk',`${riskHtml(g)}`],
       ['evo',`<section class="dcard wide"><header><h3>Evolución</h3><div class="dseg" role="group"><button type="button" class="${dashEvo==='profit'?'on':''}" data-devo="profit">Beneficio acumulado</button><button type="button" class="${dashEvo==='br'?'on':''}" data-devo="br">Bankroll</button></div></header>${evo}</section>`],
@@ -15630,7 +15694,8 @@ function renderDash(){
       ['adv',`<section class="dcard wide"><header><h3>Estadísticas avanzadas</h3><button type="button" class="dlink" data-dk="how">Cómo se calcula</button></header><div class="ds-grid">${adv}</div>
         <div class="dt-wrap"><table class="dtab"><thead><tr><th>Tipo</th><th>Apuestas</th><th>Apostado</th><th>Resultado</th><th>Yield</th><th>Win rate</th><th>Cuota media</th></tr></thead><tbody>${typeRows||'<tr><td colspan="7">Sin apuestas en este filtro.</td></tr>'}</tbody></table></div>
         <p class="dnote">El CLV (cuota de cierre) no se calcula: la app no guarda las cuotas de cierre y no se podría comprobar.</p></section>`],
-      ['cmp',`<section class="dcard wide"><header><h3>Comparación con el periodo anterior</h3>${pr?`<small>${dDay(pr.from)} → ${dDay(pr.to)}</small>`:''}</header><div class="dcmp">${cmp}</div></section>`]];
+      ['cmp',`<section class="dcard wide"><header><h3>Comparación con el periodo anterior</h3>${pr?`<small>${dDay(pr.from)} → ${dDay(pr.to)}</small>`:''}</header><div class="dcmp">${cmp}</div></section>`],
+      ['sport',AN.sport],['market',AN.market],['comp',AN.comp],['stakes',AN.stakes],['weak',AN.weak]];
   box.innerHTML=`
     ${dashHeadHtml()}
     ${yearCloseBannerHtml()}
@@ -15775,7 +15840,7 @@ const DASH_HOW={
   open:['Capital comprometido','Dinero tuyo metido en apuestas que aún no se han resuelto. Sin filtros es el «In pending bets» de la tarjeta Bankroll; con filtros, la suma de los stakes pendientes que entran en el filtro. Las freebets pendientes se muestran aparte porque no son dinero tuyo.','open'],
   how:['Cómo se calcula','<b>Resultado</b> = suma del beneficio de las apuestas liquidadas (ganadas, perdidas, cash out), freebets incluidas.<br><b>Apostado</b> = suma de los stakes liquidados con tu dinero.<br><b>Yield</b> = resultado con tu dinero ÷ apostado × 100.<br><b>ROI</b> = beneficio ÷ capital (ver ROI).<br><b>Win rate</b> = ganadas ÷ (ganadas + perdidas), solo simples y combinadas.<br><b>Cuota media</b> = media de las cuotas de simples y combinadas liquidadas.<br><b>Profit factor</b> = suma de lo ganado ÷ suma de lo perdido (más de 1 = ganas).<br><b>Drawdown máximo</b> = la mayor caída del resultado acumulado desde un máximo anterior.<br><b>Rachas</b> = días seguidos que acabaron en positivo o en negativo (los días sin apuestas no las cortan).<br><b>Por bookmaker</b> = lo que hizo cada pata en su casa (en una surebet una gana y otras pierden), igual que las tarjetas de Bookmakers.<br><b>Combinadas y promos</b> se muestran también aparte, pero ya están dentro de Normales o Freebets: no se suman dos veces.<br><b>CLV</b> no se calcula sin cuotas de cierre verificables.',null]};
 // ═══ Panel personalizable: order and show/hide its blocks and indicators (this device only, localStorage sb_dash_w) ═══
-const DASH_W=[['kpis','Indicadores','beneficio, ROI, yield, bankroll…'],['act-bets','Últimas apuestas'],['act-moves','Movimientos recientes'],['act-dist','Distribución del capital'],['risk','Riesgo y control'],['evo','Evolución'],['daily','Beneficio diario'],['monthly','Beneficio mensual'],['type','Por tipo de apuesta'],['bk','Rentabilidad por bookmaker'],['cat','Rentabilidad por categoría'],['yieldevo','Evolución del yield'],['spread','Resultados positivos y negativos'],['adv','Estadísticas avanzadas'],['cmp','Comparación con el periodo anterior']];
+const DASH_W=[['kpis','Indicadores','beneficio, ROI, yield, bankroll…'],['act-bets','Últimas apuestas'],['act-moves','Movimientos recientes'],['act-dist','Distribución del capital'],['risk','Riesgo y control'],['evo','Evolución'],['daily','Beneficio diario'],['monthly','Beneficio mensual'],['type','Por tipo de apuesta'],['bk','Rentabilidad por bookmaker'],['cat','Rentabilidad por categoría'],['yieldevo','Evolución del yield'],['spread','Resultados positivos y negativos'],['adv','Estadísticas avanzadas'],['cmp','Comparación con el periodo anterior'],['sport','Por deporte'],['market','Por mercado'],['comp','Por competición'],['stakes','Distribución de stakes'],['weak','Puntos fuertes y débiles']];
 const DASH_K=[['br','Bankroll actual'],['total','Beneficio neto'],['month','Beneficio del mes'],['week','Últimos 7 días'],['roi','ROI'],['yield','Yield'],['n','Apuestas'],['open','Capital comprometido'],['free','Capital disponible'],['transit','Pendiente de recibir']];
 let dashW=(()=>{try{const v=JSON.parse(localStorage.getItem('sb_dash_w')||'{}');return {order:Array.isArray(v.order)?v.order:[],hide:Array.isArray(v.hide)?v.hide:[],korder:Array.isArray(v.korder)?v.korder:[],khide:Array.isArray(v.khide)?v.khide:[]};}catch(e){return {order:[],hide:[],korder:[],khide:[]};}})();
 function dashWSave(){try{localStorage.setItem('sb_dash_w',JSON.stringify(dashW));}catch(e){}}
