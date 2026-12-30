@@ -3869,6 +3869,14 @@ button.dd2-r{cursor:pointer}button.dd2-r:hover{background:color-mix(in srgb,var(
 .dd2-r em{font-style:normal;font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13.5px}.dd2-r em.pos{color:var(--green)}.dd2-r em.neg{color:var(--red)}
 .dd2-s{display:flex;justify-content:space-between;padding:10px 6px 0;font-size:13px;color:var(--muted)}.dd2-s b{color:var(--text)}
 .dhow{max-height:88vh;overflow:auto}
+.mv-scope{display:flex;width:100%;max-width:420px;gap:4px;padding:4px;border-radius:12px;background:var(--bg);border:1px solid var(--border);margin-bottom:10px}
+.mv-scope button{flex:1;border:none;background:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--muted);padding:7px 14px;border-radius:9px;cursor:pointer;min-height:36px}
+.mv-scope button.on{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+button.mv-r{width:100%;background:none;border-top:none;border-right:none;border-bottom:none;font:inherit;color:inherit;text-align:left;cursor:pointer}button.mv-r+.mv-r,div.mv-r+button.mv-r,button.mv-r+div.mv-r{border-top:1px solid var(--border)}
+button.mv-r:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.mv-r.bet{border-left-color:color-mix(in srgb,var(--blue) 45%,transparent)}.mv-r.res{border-left-color:var(--accent)}.mv-r.ref{border-left-color:var(--purple,#7C5CFA)}.mv-r.cost{border-left-color:var(--red)}
+.mv-r.bet .mv-a{color:var(--muted);font-weight:600}.mv-r .mv-a small{font-weight:500;font-size:11.5px;color:var(--muted)}.mv-a.pos{color:var(--green)}.mv-a.neg{color:var(--red)}
+.mv-note{font-size:12.5px;color:var(--muted);margin:4px 2px 10px;line-height:1.45}
 </style>
 </head>
 <body>
@@ -7481,9 +7489,10 @@ function renderSurebets(filter=''){
 //  MOVIMIENTOS: every deposit, withdrawal, transfer, expense and balance correction, all houses
 // ══════════════════════════════════════════
 // Read-only: it never changes a movement. Each transfer between your own accounts shows once.
-const MV_TYPES=[['','Todos'],['dep','Depósitos'],['wd','Retiradas'],['exp','Gastos'],['tr','Entre tus cuentas'],['adj','Correcciones'],['pend','Pendientes de llegar']];
+const MV_TYPES=[['','Todos'],['dep','Depósitos'],['wd','Retiradas'],['exp','Gastos'],['tr','Entre tus cuentas'],['adj','Correcciones'],['pend','Pendientes de llegar'],['bet','Apuestas registradas'],['res','Apuestas liquidadas'],['ref','Reembolsos de promos'],['cost','Costes y software']];
+const MV_SCOPES=[['all','Todo'],['money','Dinero'],['bets','Apuestas']];
 const MV_PERS=[['all','Todo'],['m','Este mes'],['pm','Mes pasado'],['y','Este año'],['py','Año pasado'],['custom','Fechas']];
-const mvF=(()=>{try{return Object.assign({per:'all',from:'',to:'',bk:'',type:'',q:''},JSON.parse(localStorage.getItem('sb_mv')||'{}'),{q:''});}catch(e){return{per:'all',from:'',to:'',bk:'',type:'',q:''};}})();
+const mvF=(()=>{try{return Object.assign({per:'all',from:'',to:'',bk:'',type:'',q:'',scope:'all'},JSON.parse(localStorage.getItem('sb_mv')||'{}'),{q:''});}catch(e){return{per:'all',from:'',to:'',bk:'',type:'',q:'',scope:'all'};}})();
 function mvSave(){const {q,...k}=mvF;localStorage.setItem('sb_mv',JSON.stringify(k));}
 function mvRange(){
   const t=todayLocalISO(),ym=t.slice(0,7),y=t.slice(0,4);
@@ -7520,12 +7529,37 @@ function mvRows(){
   cs.forEach(c=>(c.adjLog||[]).forEach(a=>{if(a.delta)out.push({date:a.date||'',id:a.id||0,c,kind:'adj',cls:'adj',amt:a.delta,label:'Corrección de saldo',pending:false,note:''});}));
   return out.sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.id-a.id));
 }
+// Activity centre: bets registered / settled, promo refunds and costs, next to the money moves (read-only)
+const MV_ACT=new Set(['bet','res','ref','cost']);
+function idDay(id){return id>1.5e12&&id<4e12?(()=>{const d=new Date(id);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;})():'';}
+function actRows(){
+  const out=[],ST={won:'Ganada',lost:'Perdida',anulada:'Anulada',cashout:'Cash out'};
+  const one=(kind,x)=>{
+    const sb=kind==='sb',houses=sb?(x.legs||[]).map(l=>l.house).filter(Boolean):[x.house].filter(Boolean),hs=houses.join(' / ');
+    const type=sb?(x.mid?'Middle':'Surebet'):({fun:'Funbet',freebet:'Freebet',boost:'Supercuota',normal:isCombi(x)?'Combinada':'Normal'})[nmCat(x)];
+    const stake=sb?(x.totalStake||betStake(x)||0):(x.stake||0),ev=x.event||'(sin evento)';
+    const reg=idDay(x.id)||x.date||'';
+    out.push({date:reg,id:x.id||0,c:null,cls:'bet',label:`${type} registrada · ${ev}`,sub:hs+(x.pick?' · '+x.pick:''),amt:stake,neutral:1,open:kind+':'+x.id,hs,note:x.notes||''});
+    const st=x.status;
+    if(st&&st!=='pending'){const pl=sb?betProfit(x):(x.profit||0);
+      out.push({date:x.resolveDate||x.date||reg,id:(x.id||0)+0.5,c:null,cls:'res',label:`${ST[st]||'Liquidada'} · ${ev}`,sub:type+(hs?' · '+hs:''),amt:pl,open:kind+':'+x.id,hs,note:''});}
+    const rf=!sb&&x.refund&&x.refund.done;
+    if(rf)out.push({date:x.resolveDate||x.date||reg,id:(x.id||0)+0.7,c:null,cls:'ref',label:`Reembolso de promo · ${ev}`,sub:(rf.kind==='fb'?'en freebet':'en dinero')+(hs?' · '+hs:''),amt:+rf.amt||0,neutral:rf.kind==='fb',open:kind+':'+x.id,hs,note:''});
+  };
+  visibleBets().forEach(b=>one('sb',b));visibleNormals().forEach(n=>one('nm',n));
+  trackedCosts().forEach((k,i)=>out.push({date:k.date,id:i,c:null,cls:'cost',label:k.name||'Coste mensual',sub:k.casa?'pagado desde '+k.casa:'coste mensual',amt:k.profit,hs:k.casa||'',note:''}));
+  softwareCharges().forEach((k,i)=>out.push({date:k.date,id:i,c:null,cls:'cost',label:k.name||'Software',sub:'software',amt:k.profit,hs:'',note:''}));
+  return out;
+}
 function mvFiltered(){
   const r=mvRange(),q=mvF.q.trim().toLowerCase();
-  return mvRows().filter(m=>(!r.from||m.date>=r.from)&&(!r.to||m.date<=r.to)&&
-    (!mvF.bk||String(m.c.id)===mvF.bk)&&
+  const sc=mvF.scope||'all',bkName=mvF.bk?(((D.casas||[]).find(c=>String(c.id)===mvF.bk)||{}).name||'').toLowerCase():'';
+  let src=sc==='bets'?[]:mvRows();
+  if(sc!=='money'&&(!mvF.type||MV_ACT.has(mvF.type)))src=src.concat(actRows()).sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.id-a.id));
+  return src.filter(m=>(!r.from||m.date>=r.from)&&(!r.to||m.date<=r.to)&&
+    (!mvF.bk||(m.c?String(m.c.id)===mvF.bk:String(m.hs||'').toLowerCase().split(' / ').includes(bkName)))&&
     (!mvF.type||(mvF.type==='pend'?m.pending:m.cls===mvF.type))&&
-    (!q||[m.c.name,m.label,m.note].some(v=>String(v).toLowerCase().includes(q))));
+    (!q||[m.c?m.c.name:m.hs,m.label,m.note,m.sub].some(v=>String(v||'').toLowerCase().includes(q))));
 }
 // totals: personal in / out, expenses, internal moves (never profit), corrections
 function mvTotals(list){
@@ -7540,19 +7574,24 @@ function mvTotals(list){
 const MV_LIMIT_STEP=80;let mvLimit=MV_LIMIT_STEP;
 function renderMovimientos(){
   const el=document.getElementById('mvBox');if(!el)return;
-  const list=mvFiltered(),t=mvTotals(list);
+  const list=mvFiltered(),t=mvTotals(list.filter(m=>!MV_ACT.has(m.cls)));
   const o=(v,l,cur)=>`<option value="${esc(v)}"${cur===v?' selected':''}>${esc(l)}</option>`;
   const houses=visibleCasas().slice().sort((a,b)=>(a.name||'').localeCompare(b.name||''));
   const tile=(l,v,cls,h)=>`<div class="mv-k ${cls}"><span>${l}</span><b>${v}</b><small>${h}</small></div>`;
   const e=v=>`${fmt(v)} €`;
-  const rows=list.slice(0,mvLimit).map(m=>`<div class="mv-r ${m.cls}${m.pending?' pend':''}"><div class="mv-d">${fmtDate(m.date)}</div><div class="mv-i"><b>${esc(m.label)}</b><span>${esc(m.c.name)}${isBank(m.c)?' · banco':''}${m.note?' · '+esc(m.note):''}${m.pending?' · <em>pendiente de llegar</em>':''}</span></div><div class="mv-a">${m.cls==='tr'?'':m.amt>0?'+':'−'}${fmt(Math.abs(m.amt))} €</div></div>`).join('');
+  const rows=list.slice(0,mvLimit).map(m=>{const tag=m.open?'button type="button"':m.c?'button type="button"':'div',end=m.open||m.c?'button':'div';
+    const at=m.open?` data-mvo="${m.open}"`:m.c?` data-mvc="${m.c.id}"`:'';
+    const amt=m.neutral?`${fmt(Math.abs(m.amt))} €`:m.cls==='res'||m.cls==='cost'?dSign(m.amt):`${m.cls==='tr'?'':m.amt>0?'+':'−'}${fmt(Math.abs(m.amt))} €`;
+    const ac=m.cls==='res'||m.cls==='cost'?dCls(m.amt):'';
+    return `<${tag} class="mv-r ${m.cls}${m.pending?' pend':''}"${at}><div class="mv-d">${fmtDate(m.date)}</div><div class="mv-i"><b>${esc(m.label)}</b><span>${m.c?esc(m.c.name)+(isBank(m.c)?' · banco':''):esc(m.sub||'')}${m.note?' · '+esc(m.note):''}${m.pending?' · <em>pendiente de llegar</em>':''}</span></div><div class="mv-a ${ac}">${m.cls==='bet'?'<small>stake</small> ':''}${amt}</div></${end}>`;}).join('');
   el.innerHTML=`
     <div class="mv-f">
+      <div class="mv-scope" role="group" aria-label="Qué ver">${MV_SCOPES.map(([k,l])=>`<button type="button" data-mvscope="${k}" class="${(mvF.scope||'all')===k?'on':''}" aria-pressed="${(mvF.scope||'all')===k}">${l}</button>`).join('')}</div>
       <div class="mv-per">${MV_PERS.map(([k,l])=>`<button type="button" data-mvper="${k}" class="${mvF.per===k?'on':''}">${l}</button>`).join('')}</div>
       ${mvF.per==='custom'?`<div class="mv-dates"><input type="date" data-mvdate="from" value="${esc(mvF.from)}" aria-label="Desde"><span>→</span><input type="date" data-mvdate="to" value="${esc(mvF.to)}" aria-label="Hasta"></div>`:''}
       <div class="mv-sel"><select data-mvf="bk" aria-label="Cuenta">${o('','Todas las cuentas',mvF.bk)}${houses.map(c=>o(String(c.id),c.name+(isBank(c)?' (banco)':''),mvF.bk)).join('')}</select>
-      <select data-mvf="type" aria-label="Tipo">${MV_TYPES.map(([k,l])=>o(k,l,mvF.type)).join('')}</select>
-      <input type="search" id="mvQ" placeholder="Buscar cuenta o nota…" value="${esc(mvF.q)}" autocomplete="off">
+      <select data-mvf="type" aria-label="Tipo">${MV_TYPES.filter(([k])=>!k||(mvF.scope==='money'?!MV_ACT.has(k):mvF.scope==='bets'?MV_ACT.has(k):true)).map(([k,l])=>o(k,l,mvF.type)).join('')}</select>
+      <input type="search" id="mvQ" placeholder="Buscar equipo, casa o nota…" value="${esc(mvF.q)}" autocomplete="off">
       <button type="button" class="btn-s" id="mvCsv" title="Hoja para Excel / Google Sheets con los movimientos filtrados">Excel</button></div>
     </div>
     <div class="mv-ks">
@@ -7563,15 +7602,19 @@ function renderMovimientos(){
       ${tile('Entre tus cuentas',e(t.tr),'tr','solo cambia de sitio: ni beneficio ni aportación')}
       ${tile('Correcciones',`${t.adj>0?'+':t.adj<0?'−':''}${fmt(Math.abs(t.adj))} €`,'adj','ajustes de saldo a mano')}
     </div>
+    ${(mvF.scope||'all')!=='money'?`<div class="mv-note">Las cifras de arriba son solo dinero (depósitos, retiradas, gastos…). Las apuestas aparecen en la lista: «registrada» con su stake y «ganada / perdida» con su resultado.</div>`:''}
     ${t.pend?`<div class="mv-pendl">${e(t.pend)} en retiradas que aún no han llegado</div>`:''}
     <div class="card mv-list">${list.length?rows+(list.length>mvLimit?`<button type="button" class="bets-more" data-mvmore>Ver ${Math.min(MV_LIMIT_STEP,list.length-mvLimit)} más<span>${mvLimit} de ${list.length}</span></button>`:''):`<div class="empty"><p>No hay movimientos con estos filtros.</p></div>`}</div>`;
 }
 document.addEventListener('click',e=>{
   if(!e.target.closest('#mvBox'))return;
+  const sc=e.target.closest('[data-mvscope]');if(sc){mvF.scope=sc.dataset.mvscope;if(mvF.type&&(mvF.scope==='money'?MV_ACT.has(mvF.type):mvF.scope==='bets'?!MV_ACT.has(mvF.type):false))mvF.type='';mvLimit=MV_LIMIT_STEP;mvSave();renderMovimientos();return;}
+  const mo=e.target.closest('[data-mvo]');if(mo){const [k,id]=mo.dataset.mvo.split(':');if(k==='sb')openSbEditModal(+id);else openNormalModal(+id);return;}
+  const mc=e.target.closest('[data-mvc]');if(mc){const id=mc.dataset.mvc;navTo('casas');setTimeout(()=>{const t=document.querySelector(`[data-bk-focus="${id}"]`);if(t){t.click();t.scrollIntoView({block:'center'});}},60);return;}
   const p=e.target.closest('[data-mvper]');if(p){mvF.per=p.dataset.mvper;mvLimit=MV_LIMIT_STEP;mvSave();renderMovimientos();return;}
   if(e.target.closest('[data-mvmore]')){mvLimit+=MV_LIMIT_STEP;renderMovimientos();return;}
   if(e.target.closest('#mvCsv')){const L=mvFiltered();csvDownload(`movimientos_${todayLocalISO()}.csv`,['Fecha','Cuenta','Tipo','Detalle','Importe (€)','Estado','Nota'],
-    L.map(m=>[m.date,m.c.name,{dep:'Depósito',wd:'Retirada',exp:'Gasto',tr:'Entre tus cuentas',adj:'Corrección'}[m.cls],m.label,m.cls==='tr'?Math.abs(m.amt):m.amt,m.pending?'Pendiente':'Hecho',m.note]));}
+    L.map(m=>[m.date,m.c?m.c.name:m.hs||'',{dep:'Depósito',wd:'Retirada',exp:'Gasto',tr:'Entre tus cuentas',adj:'Corrección',bet:'Apuesta registrada (stake)',res:'Apuesta liquidada',ref:'Reembolso',cost:'Coste'}[m.cls],m.label,m.cls==='tr'||m.neutral?Math.abs(m.amt):m.amt,m.pending?'Pendiente':'Hecho',m.note]));}
 });
 document.addEventListener('change',e=>{
   const s=e.target.closest('#mvBox [data-mvf]');if(s){mvF[s.dataset.mvf]=s.value;mvLimit=MV_LIMIT_STEP;mvSave();renderMovimientos();return;}
@@ -15870,7 +15913,7 @@ const pgMeta={
 // pages that live inside another one, reached with the tabs at the top of it
 const PAGE_HEAD={calc:['Nueva apuesta','Surebets, middles, apuestas normales y freebets, sueltas o combinadas'],bets:['Apuestas','Todo lo que has registrado, por tipo'],pendientes:['Pendientes','Apuestas a la espera de resultado'],
   'profit:dash':['Panel','Tu centro de control: bankroll, resultados y tendencias'],'profit:overview':['Bankroll','Tu dinero, el beneficio total y su evolución por meses'],perfil:['Estadísticas','Rendimiento detallado por tipo, bookmaker y categoría'],'profit:money':['Dinero y costes','Depósitos, retiradas, gastos y costes de software'],
-  casas:['Bookmakers','Saldo y actividad de cada casa'],movimientos:['Movimientos','Depósitos, retiradas, transferencias y correcciones de todas tus cuentas'],calculadoras:['Calculadoras','Kelly, no-vig, hedge, freebets y exchange'],presets:['Stakes guardados','Cuotas que ves a menudo con los stakes que usas siempre'],
+  casas:['Bookmakers','Saldo y actividad de cada casa'],movimientos:['Movimientos','Toda tu actividad: apuestas, depósitos, retiradas, transferencias, correcciones y costes'],calculadoras:['Calculadoras','Kelly, no-vig, hedge, freebets y exchange'],presets:['Stakes guardados','Cuotas que ves a menudo con los stakes que usas siempre'],
   categorias:['Categorías','Organiza tus apuestas por competición o estrategia'],blacklist:['Lista negra','Equipos en los que no quieres apostar'],notas:['Notas','Tus apuntes, organizados en carpetas']};
 const PAGE_GROUPS={
   bets:[['bets','All bets'],['categorias','Categories'],['blacklist','Blacklist']],
