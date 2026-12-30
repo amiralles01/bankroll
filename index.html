@@ -6,7 +6,7 @@
 <title>Bankroll</title>
 <meta name="apple-mobile-web-app-title" content="Bankroll">
 <meta name="application-name" content="Bankroll">
-<link rel="icon" type="image/png" href="icon-apuestas.png?v=4">
+<link rel="icon" type="image/svg+xml" href="./mark.svg">
 <link rel="shortcut icon" href="icon-apuestas.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-apuestas.png?v=4">
 <meta name="theme-color" content="#F5F7FA">
@@ -4500,7 +4500,7 @@ html.nav-mini .v7-sync span{display:none}
 
 <div id="authScreen">
   <div class="auth-box">
-    <svg class="auth-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill:var(--accent)"/><g style="fill:var(--on-solid)"><rect x="7.5" y="17.5" width="4.2" height="7.5" rx="1.6"/><rect x="13.9" y="12.5" width="4.2" height="12.5" rx="1.6"/><rect x="20.3" y="7" width="4.2" height="18" rx="1.6"/></g></svg>
+    <svg class="auth-mark" viewBox="0 0 32 32" aria-hidden="true"><path style="fill:var(--accent)" d="M1 4h6c9 0 10 9 18 9h6v6h-6C13 19 13 10 7 10H1zM1 22h6c3 0 5-2 7-4l5 4c-4 4-7 6-12 6H1z"/></svg>
     <div class="auth-title">Bankroll</div>
     <div class="auth-sub">Your bets, bookmakers and profit — synced across devices.</div>
     <button class="auth-btn" id="googleLoginBtn">
@@ -4524,7 +4524,7 @@ html.nav-mini .v7-sync span{display:none}
 <div class="app">
 <!-- ══ SIDEBAR ══ -->
 <aside class="sidebar" id="sidebar">
-  <div class="sb-brand"><svg class="sb-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill:var(--accent)"/><g style="fill:var(--on-solid)"><rect x="7.5" y="17.5" width="4.2" height="7.5" rx="1.6"/><rect x="13.9" y="12.5" width="4.2" height="12.5" rx="1.6"/><rect x="20.3" y="7" width="4.2" height="18" rx="1.6"/></g></svg><div class="sb-word">Bankroll<small>Control de bankroll</small></div><button type="button" class="nav-mini-btn" id="navMini" title="Contraer menú" aria-label="Contraer menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="9" y1="4" x2="9" y2="20"/></svg></button></div>
+  <div class="sb-brand"><svg class="sb-mark" viewBox="0 0 32 32" aria-hidden="true"><path style="fill:var(--accent)" d="M1 4h6c9 0 10 9 18 9h6v6h-6C13 19 13 10 7 10H1zM1 22h6c3 0 5-2 7-4l5 4c-4 4-7 6-12 6H1z"/></svg><div class="sb-word">Bankroll<small>Control de bankroll</small></div><button type="button" class="nav-mini-btn" id="navMini" title="Contraer menú" aria-label="Contraer menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="9" y1="4" x2="9" y2="20"/></svg></button></div>
   <nav class="nav">
     <div class="ni ni-primary active" data-page="calc" title="Nueva apuesta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg><span class="ni-l">Nueva apuesta</span></div>
     <div class="nav-group">General</div>
@@ -5310,6 +5310,7 @@ html.nav-mini .v7-sync span{display:none}
 
 </div>
 
+<script src="./positions.js"></script>
 <script>
 // Fase 8 · keep the last 20 script errors on this device only (localStorage sb_errlog) to help find bugs; nothing is sent anywhere.
 (function(){const log=(m)=>{try{const a=JSON.parse(localStorage.getItem('sb_errlog')||'[]');a.unshift({t:new Date().toISOString(),m:String(m).slice(0,300),p:typeof curPage!=='undefined'?curPage:''});localStorage.setItem('sb_errlog',JSON.stringify(a.slice(0,20)));}catch(e){}};
@@ -11168,7 +11169,7 @@ function renderCasas(filter=''){
     if(!L.length)return '';const tb=L.reduce((a,x)=>a+x.b,0),tp=L.reduce((a,x)=>a+x.p,0);
     return `<div class="bk-stale bk-limmoney"><div><b>${fmt(tb+tp)} € still inside limited bookmakers</b><small>${L.map(x=>`${esc(x.c.name)} ${fmt(x.b)} €${x.p>=0.01?` + ${fmt(x.p)} € in pending bets`:''}`).join(' · ')}. ${tb>=0.01?`Balance you could withdraw now: ${fmt(tb)} €.`:''}</small></div></div>`;})():'';
   const bar=staleHtml+credHtml+limHtml+`<div class="bk-vbar">
-    <div class="bks-per" id="bkViewSeg"><button data-bkview="grid" class="${bkView==='grid'?'on':''}">Grid</button><button data-bkview="cards" class="${bkView==='cards'?'on':''}">Cards</button></div>
+    <div class="bks-per" id="bkViewSeg"><button data-bkview="grid" class="${bkView==='grid'?'on':''}">Lista</button><button data-bkview="cards" class="${bkView==='cards'?'on':''}">Cards</button></div>
     <div class="bks-per" id="bkSortSeg">${BK_SORTS.map(([k,l])=>`<button data-bksort="${k}" class="${bkSort===k?'on':''}">${l}</button>`).join('')}</div>
     <div class="bk-vtot">${sorted.length} bookmaker${sorted.length===1?'':'s'} · <b class="${visTot>=0?'pos':'neg'}">${fmt(visTot)} €</b></div>
   </div>`;
@@ -11180,12 +11181,13 @@ function renderCasas(filter=''){
       const idle=!!(a&&a.last&&daysAgo(a.last)>IDLE_DAYS);
       const pend=casaPendIn(c);
       const sub=isBank(c)?`<span>Bank account</span>`
-        :m.inPlay>0?`<span class="yel">${fmt(m.inPlay)} € in play${m.open>1?` (${m.open})`:''}</span>`
+        :m.inPlay>0?`<span class="yel">${fmt(m.inPlay)} € en juego${m.open>1?` (${m.open})`:''}</span>`
         :a&&a.last?`<span class="${idle?'yel':''}">${idle?'idle · ':''}${agoLabel(a.last)}</span>`:`<span>no bets yet</span>`;
       return `<div class="bk-tile ${cls}${bkFocus===c.id?' on':''}${idle?' idle':''}" data-bk-focus="${c.id}" role="button" tabindex="0" title="${esc(c.name)}">
         <div class="bkt-top">${bkTickHtml(c)}${bkAv(c.name)}<span class="bkt-name">${esc(c.name)}</span>${limTagHtml(c,true)}${credTagHtml(c,'bkt-cred')}${pend>0?`<span class="bkt-pend" title="Pending to receive: ${fmt(pend)} €">+${fmt(pend,0)}</span>`:''}</div>
-        <div class="bkt-bal ${cls}">${fmt(b)} €</div>
+        <div class="bkt-bal ${cls}"><span>Disponible</span>${fmt(b)} €</div>
         <div class="bkt-sub">${sub}</div>
+        <div class="pv-account"><span>Total</span><b>${fmt(b+m.inPlay)} €</b></div>
         <div class="bkt-bar"><i style="width:${b>0?Math.max(2,b/maxBal*100).toFixed(1):0}%"></i></div>
       </div>`;
     }).join('')+(bkFocus!=null?`<div class="bk-open" id="bkOpen">${cardHtml(sorted.find(c=>c.id===bkFocus))}</div>`:'')+`</div>`
@@ -16357,30 +16359,25 @@ function renderDash(){
   const kOn=k=>showK&&KM[k]&&!dashW.khide.includes(k);
   const HERO=['br','total','roi','yield','open'],rest=dashWSorted(DASH_K,dashW.korder).map(x=>x[0]).filter(k=>kOn(k)&&!HERO.includes(k));
   const kcell=(k,cls)=>{const a=KM[k];return `<button type="button" class="dk ${cls||''}" data-dk="${k}" aria-label="${esc(a[1]+': '+a[2]+'. Ver cómo se calcula')}"><span class="dk-l">${esc(a[1])}${a[5]?'<em title="Sigue los filtros">filtro</em>':''}</span><b class="dk-v ${a[3]||''}">${esc(a[2])}</b><small class="dk-s">${a[4]||''}</small></button>`;};
-  const br=g.br,btot=br.total>0?br.total:0;
-  const parts=[['Libre','free',br.free,'var(--chart-1)'],['En juego','play',br.play,'var(--chart-3)'],['Banco','bank',br.bank,'var(--chart-2)'],['De camino','transit',br.transit,'var(--chart-4)']].filter(x=>x[2]>0.004);
-  const chip=(v,l)=>`<span class="v7-badge ${v>0.004?'pos':v<-0.004?'neg':'mute'}">${v>0.004?'↑':v<-0.004?'↓':''} ${esc(dSign(v))}<i>${esc(l)}</i></span>`;
+  const br=g.br;
   const heroChart=`<div class="dx-chart"><header><div><h3>${dashEvo==='br'?'Bankroll':'Beneficio acumulado'}</h3><small>${esc(r.label)}${dashEvo==='br'?' · guardado cada día':' · apuestas liquidadas'}</small></div><div class="dseg" role="group" aria-label="Gráfico"><button type="button" class="${dashEvo==='profit'?'on':''}" data-devo="profit">Beneficio</button><button type="button" class="${dashEvo==='br'?'on':''}" data-devo="br">Bankroll</button></div></header>${evo}</div>`;
-  const pct=btot?Math.min(100,open/btot*100):0;
-  const hero=showK?`<div class="dx-top${kOn('br')?'':' nobr'}">
-    <section class="dx-hero">
-      ${kOn('br')?`<div class="dx-hh">${kcell('br','dx-br')}<div class="dx-chips">${chip(g.month,'este mes')}${chip(g.week,'7 días')}</div></div>
-      ${btot?`<div class="dx-comp"><div class="dx-cbar" role="img" aria-label="${esc(parts.map(x=>x[0]+' '+fmt(x[2])+' €').join(', '))}">${parts.map(([l,k,v,c])=>`<i style="flex:${(v/btot*100).toFixed(3)};background:${c}" data-tip="${esc(l)}: ${fmt(v)} € · ${fmt(v/btot*100,0)} %"></i>`).join('')}</div>
-        <div class="dx-cleg">${parts.map(([l,k,v,c])=>`<span><i style="background:${c}"></i>${esc(l)}<b>${fmt(v,0)} €</b></span>`).join('')}</div></div>`:''}`:''}
-      ${heroChart}
-    </section>
-    <div class="dx-side">
-      ${kOn('total')?kcell('total','dx-net'):''}
-      ${kOn('roi')||kOn('yield')?`<div class="dx-pair">${kOn('roi')?kcell('roi'):''}${kOn('yield')?kcell('yield'):''}</div>`:''}
-      ${kOn('open')?`<button type="button" class="dk dx-exp" data-dk="open" aria-label="${esc(KM.open[1]+': '+KM.open[2])}"><span class="dk-l">Exposición${KM.open[5]?'<em title="Sigue los filtros">filtro</em>':''}</span><b class="dk-v">${esc(KM.open[2])}</b>
-        <span class="dx-meter" data-tip="${esc(fmt(pct,1)+' % del bankroll en apuestas pendientes')}"><i style="width:${pct.toFixed(1)}%" class="${pct>=60?'bad':pct>=35?'warn':''}"></i></span><small class="dk-s">${fmt(pct,0)} % del bankroll · ${esc(KM.open[4]||'')}</small></button>`:''}
-    </div></div>
+  const hero=showK?`<div class="pv-wealth">
+    ${kOn('br')?`<div>${kcell('br','pv-total')}</div><div><span>Libre en casas</span><strong>${fmt(br.free)} €</strong></div>
+    ${br.bank?`<div><span>Banco</span><strong>${fmt(br.bank)} €</strong></div>`:''}
+    ${br.transit?`<div><span>En tránsito</span><strong>${fmt(br.transit)} €</strong></div>`:''}`:''}
+    ${kOn('open')?`<div class="pv-share"><div><span>En juego ahora</span><strong>${fmt(br.play)} €</strong></div>${br.total>0&&br.play>0&&br.play<=br.total?`<div class="pv-circle" style="--share:${100*br.play/br.total}%" aria-label="Porcentaje en juego"><b>${fmt(100*br.play/br.total,1)}%</b></div>`: ''}</div>`:''}
+    </div>
+    ${kOn('open') && typeof positions!=='undefined'?positions.html(br):''}`:'';
+  const analysis=showK?`<div class="pv-analysis"><div class="pv-kpis">
+    ${['total','roi','yield','open'].filter(k=>kOn(k)&&(k!=='open'||filtered||m.openFree)).map(k=>kcell(k)).join('')}
+    </div>${heroChart}</div>
     ${rest.length?`<div class="dx-strip">${rest.map(k=>kcell(k)).join('')}</div>`:''}`:'';
   const Wv=showK?W.filter(([k])=>k!=='evo'):W;
   box.innerHTML=`
+    ${hero}
     ${dashHeadHtml()}
     ${dxBarHtml(m,r)}
-    ${hero}
+    ${analysis}
     ${yearCloseBannerHtml()}
     ${dashActivityHtml(g)}
     <div class="dash-grid">${dashWArrange(Wv)}
@@ -16496,7 +16493,7 @@ function dashHeadHtml(){
   const nm=((document.getElementById('sbName')||{}).textContent||'').trim().split(/\s+/)[0];
   const day=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
   const pn=visibleBets().filter(b=>b.status==='pending').length+visibleNormals().filter(n=>n.status==='pending').length;
-  return `<div class="dash-head"><div><h2>${esc(hi)}${nm&&nm!=='Surebets'?', '+esc(nm):''}</h2><p>${esc(day.charAt(0).toUpperCase()+day.slice(1))} · así va tu bankroll</p></div>
+  return `<div class="dash-head"><div><h2>${esc(hi)}${nm&&nm!=='Surebets'?', '+esc(nm):''}</h2><p>${esc(day.charAt(0).toUpperCase()+day.slice(1))}</p></div>
     <div class="dash-acts"><button type="button" class="dh-btn pri" data-dgo="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Nueva apuesta</button>
     <button type="button" class="dh-btn" data-dgo="pendientes">Pendientes${pn?` <b>${pn}</b>`:''}</button><button type="button" class="dh-btn" data-dgo="movimientos">Movimientos</button></div></div>`;
 }
@@ -16695,7 +16692,7 @@ const pgMeta={
 };
 // pages that live inside another one, reached with the tabs at the top of it
 const PAGE_HEAD={calc:['Nueva apuesta','Surebets, middles, apuestas normales y freebets, sueltas o combinadas'],bets:['Apuestas','Todo lo que has registrado, por tipo'],pendientes:['Pendientes','Apuestas a la espera de resultado'],
-  'profit:dash':['Panel','Tu centro de control: bankroll, resultados y tendencias'],'profit:overview':['Bankroll','Tu dinero, el beneficio total y su evolución por meses'],perfil:['Estadísticas','Rendimiento detallado por tipo, bookmaker y categoría'],'profit:money':['Dinero y costes','Depósitos, retiradas, gastos y costes de software'],
+  'profit:dash':['Patrimonio',new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long'}).format(new Date())],'profit:overview':['Bankroll','Tu dinero, el beneficio total y su evolución por meses'],perfil:['Estadísticas','Rendimiento detallado por tipo, bookmaker y categoría'],'profit:money':['Dinero y costes','Depósitos, retiradas, gastos y costes de software'],
   casas:['Bookmakers','Saldo y actividad de cada casa'],movimientos:['Movimientos','Toda tu actividad: apuestas, depósitos, retiradas, transferencias, correcciones y costes'],calculadoras:['Calculadoras','Kelly, no-vig, hedge, freebets y exchange'],presets:['Stakes guardados','Cuotas que ves a menudo con los stakes que usas siempre'],
   categorias:['Categorías','Organiza tus apuestas por competición o estrategia'],blacklist:['Lista negra','Equipos en los que no quieres apostar'],notas:['Notas','Tus apuntes, organizados en carpetas']};
 const PAGE_GROUPS={
