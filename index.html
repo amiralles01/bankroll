@@ -3887,6 +3887,29 @@ button.mv-r:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
 .an-pat li span{display:flex;flex-direction:column;min-width:0}.an-pat li b{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.an-pat li small{font-size:12px;color:var(--muted)}
 .an-pat li em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}.an-pat li em.pos{color:var(--green)}.an-pat li em.neg{color:var(--red)}
 @media (max-width:600px){.an-pat{grid-template-columns:1fr}.an-sr{grid-template-columns:78px minmax(30px,1fr) 28px 74px 0;gap:8px;font-size:12.5px}.an-sr small{display:none}}
+.nf-btn{position:relative;width:38px;height:38px;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--muted);display:grid;place-items:center;cursor:pointer;padding:0;flex-shrink:0}
+.nf-btn svg{width:18px;height:18px}.nf-btn:hover{color:var(--text);border-color:color-mix(in srgb,var(--accent) 45%,var(--border))}
+.nf-badge{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--red);color:#fff;font:700 11px/18px Inter,system-ui,sans-serif;font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+@media (max-width:820px){.nf-btn{width:40px;height:40px;border-radius:12px}.nf-btn svg{width:19px;height:19px}}
+.nf-ov{position:fixed;inset:0;z-index:1150;background:rgba(15,23,30,.32);display:none;justify-content:flex-end}.nf-ov.on{display:flex}
+.nf-box{width:min(440px,100%);height:100%;background:var(--surface);color:var(--text);border-left:1px solid var(--border);display:flex;flex-direction:column;box-shadow:-20px 0 50px -24px rgba(0,0,0,.35)}
+.nf-h{display:flex;align-items:center;gap:12px;padding:16px 18px 10px}.nf-h b{font-size:18px;flex:1}
+.nf-tabs{display:flex;gap:4px;padding:0 14px 10px;border-bottom:1px solid var(--border);overflow-x:auto}
+.nf-tabs button{border:none;background:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--muted);padding:8px 12px;border-radius:9px;cursor:pointer;white-space:nowrap;min-height:36px}
+.nf-tabs button.on{background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--text)}
+.nf-list{flex:1;overflow:auto;padding:8px 10px 20px;overscroll-behavior:contain}
+.nf-it{display:flex;gap:12px;padding:12px 10px;border-radius:12px}.nf-it+.nf-it{border-top:1px solid var(--border);border-radius:0}
+.nf-dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex-shrink:0;background:var(--blue)}.nf-it.warn .nf-dot{background:var(--yellow)}.nf-it.ok .nf-dot{background:var(--green)}.nf-it.read .nf-dot{background:var(--border)}
+.nf-it.read .nf-tx b{font-weight:500;color:var(--muted)}
+.nf-tx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}.nf-tx b{font-size:14px;font-weight:650;line-height:1.35}.nf-tx small{font-size:12.5px;color:var(--muted);line-height:1.45}
+.nf-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.nf-a{border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px;cursor:pointer;min-height:32px}
+.nf-a.pri{background:var(--accent);border-color:var(--accent);color:var(--aink,#fff)}
+.nf-empty{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;padding:48px 20px;color:var(--muted);font-size:13.5px;line-height:1.5}.nf-empty b{color:var(--text);font-size:15px}
+.nf-set{padding:6px 6px 0}.nf-set h4{margin:14px 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.nf-rem{display:grid;grid-template-columns:1fr 150px auto;gap:8px}.nf-rem input{min-width:0;font-size:16px}
+.nf-rl{margin-top:8px}.nf-rr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}.nf-rr span{display:flex;flex-direction:column;min-width:0}.nf-rr b{font-size:13.5px;font-weight:600}.nf-rr small{font-size:12px;color:var(--muted)}.nf-rr.done b{text-decoration:line-through;color:var(--muted)}
+@media (max-width:820px){.nf-box{width:100%;border-left:none}.nf-rem{grid-template-columns:1fr 1fr}.nf-rem input:first-child{grid-column:1/-1}}
+@media print{.nf-btn,.nf-ov{display:none!important}}
 </style>
 </head>
 <body>
@@ -5209,7 +5232,7 @@ const byIdDesc=(a,b)=>(+b.id||0)-(+a.id||0);
 // cheap "untouched since" test); fd = the same for every other field, taken whole. loc and docs =
 // which document holds each bet, parts = archive part → h, rev = the main document's revision,
 // seen = device → the newest {s, t} of its saves this device has seen in data.sync.
-const SYNC_LISTS={casas:'id',notes:'id',notesFolders:'id',categories:'id',bkProfiles:'id',presets:'id',tgInbox:'uid',software:'id',promoRules:'id',blacklist:'id'};
+const SYNC_LISTS={casas:'id',notes:'id',notesFolders:'id',categories:'id',bkProfiles:'id',presets:'id',tgInbox:'uid',software:'id',promoRules:'id',blacklist:'id',reminders:'id'};
 const SYNC_INTERNAL=new Set(['bets','normals','arc','rev','sync']);
 const SYNC_COLLS=['bets','normals'];
 function syncBase(){
@@ -16225,12 +16248,80 @@ document.addEventListener('keydown',e=>{
   const b=document.createElement('button');b.type='button';b.id='gsBtn';b.className='gs-btn';b.setAttribute('aria-label','Buscar (Ctrl+K)');b.title='Buscar y acciones rápidas (Ctrl/⌘ K)';
   b.innerHTML=GS_ICON+'<span>Buscar</span><kbd>'+(/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)?'⌘K':'Ctrl K')+'</kbd>';b.addEventListener('click',()=>gsOpen());
   const nb=document.getElementById('phNewBet');const wrap=document.createElement('div');wrap.className='ph-acts';ph.insertBefore(wrap,nb);wrap.appendChild(b);wrap.appendChild(nb);})();
+// ═══ Centro de avisos: built from the data each time (nothing is invented), read / archived / which types per device (localStorage sb_notif). Own reminders sync (D.reminders) ═══
+const NF_TYPES=[['late','Apuestas por liquidar','pendientes cuyo día ya pasó'],['fb','Freebets que caducan','en los próximos 3 días'],['promo','Promociones que terminan','reglas de promo que acaban en 3 días'],
+  ['rev','Apuestas por revisar','les falta algo (⚠ Revisar)'],['wd','Retiradas sin llegar','pendientes desde hace más de 5 días'],['bal','Saldos que no cuadran','una casa con saldo negativo: falta algún movimiento'],
+  ['goal','Objetivos y límites','objetivo del mes y límites que tú pones'],['rem','Recordatorios','los que creas tú']];
+let nfState=(()=>{try{const v=JSON.parse(localStorage.getItem('sb_notif')||'{}');return {read:v.read||{},arch:v.arch||{},off:v.off||{}};}catch(e){return {read:{},arch:{},off:{}};}})();
+function nfSave(){const cut=Date.now()-120*864e5;['read','arch'].forEach(k=>Object.keys(nfState[k]).forEach(id=>{if(nfState[k][id]<cut)delete nfState[k][id];}));try{localStorage.setItem('sb_notif',JSON.stringify(nfState));}catch(e){}}
+function reminders(){if(!Array.isArray(D.reminders))D.reminders=[];return D.reminders;}
+let nfExtra=[]; // other parts of the app (limits) add their notices here: fn → [notice]
+function nfBuild(){
+  const out=[],t=todayLocalISO(),ev=x=>x.event||'(sin evento)';
+  const pend=[...visibleBets().filter(b=>b.status==='pending').map(b=>['sb',b]),...visibleNormals().filter(n=>n.status==='pending').map(n=>['nm',n])];
+  const late=pend.filter(([,x])=>x.date&&x.date<t);
+  if(late.length){const mx=Math.max(...late.map(([,x])=>x.id||0));out.push({id:`late:${late.length}:${mx}`,type:'late',lv:'warn',title:`${late.length} ${late.length===1?'apuesta sigue pendiente':'apuestas siguen pendientes'} y su día ya pasó`,body:late.slice(0,3).map(([,x])=>ev(x)).join(' · ')+(late.length>3?` y ${late.length-3} más`:''),act:['Ver pendientes',()=>navTo('pendientes')]});}
+  (D.casas||[]).filter(c=>!isBank(c)&&!isHidden('casa:'+c.id)).forEach(c=>{const L=credLive(c).filter(k=>k.exp&&daysAgo(k.exp)>=-3);if(!L.length)return;const exp=L[0].exp,a=cents(L.filter(k=>k.exp===exp).reduce((s,k)=>s+(+k.amount||0),0));
+    const n=-daysAgo(exp);out.push({id:`fb:${c.id}:${exp}`,type:'fb',lv:n<=1?'warn':'info',title:`${fmt(a)} € de freebets en ${c.name} ${n===0?'caducan hoy':n===1?'caducan mañana':`caducan en ${n} días`}`,body:L[0].note||'Úsalas antes de que caduquen.',act:['Nueva freebet',()=>{navTo('calc');setBetType('Freebet');}]});});
+  promoRules().filter(r=>r.on&&r.until&&r.until>=t&&daysAgo(r.until)>=-3).forEach(r=>{const n=-daysAgo(r.until);out.push({id:`promo:${r.id}:${r.until}`,type:'promo',lv:'info',title:`La promo de ${r.house} termina ${n===0?'hoy':n===1?'mañana':`en ${n} días`}`,body:`Cuota mínima ${fmt(r.minOdd,2)}${r.minStake?` · stake mínimo ${fmt(r.minStake)} €`:''}`,act:['Ver pendientes',()=>navTo('pendientes')]});});
+  const rev=pend.filter(([k,x])=>{try{return betIssues(x,k).length>0;}catch(e){return false;}});
+  if(rev.length){const mx=Math.max(...rev.map(([,x])=>x.id||0));out.push({id:`rev:${rev.length}:${mx}`,type:'rev',lv:'warn',title:`${rev.length} ${rev.length===1?'apuesta pendiente necesita':'apuestas pendientes necesitan'} revisión`,body:rev.slice(0,3).map(([k,x])=>ev(x)+': '+betIssues(x,k)[0]).join(' · '),act:['Ver pendientes',()=>navTo('pendientes')]});}
+  visibleCasas().forEach(c=>(c.history||[]).forEach(h=>{if(h.type==='wd'&&h.status==='pending'&&h.date&&daysAgo(h.date)>5)out.push({id:`wd:${c.id}:${h.id||h.date}`,type:'wd',lv:'info',title:`Retirada de ${fmt(h.amount)} € en ${c.name} sin llegar`,body:`Pedida el ${fmtDate(h.date)}, hace ${daysAgo(h.date)} días.`,act:['Ver movimientos',()=>navTo('movimientos')]});}));
+  try{const led=bookmakerLedger();visibleCasas().filter(c=>!isBank(c)).forEach(c=>{const m=casaMoney(c,led);if(m.balance<-0.01)out.push({id:`bal:${c.id}:${Math.round(m.balance)}`,type:'bal',lv:'warn',title:`${c.name} tiene saldo negativo (${fmt(m.balance)} €)`,body:'Falta algún depósito o apuesta por apuntar. No se corrige solo: revisa sus movimientos.',act:['Ver la casa',()=>{navTo('casas');setTimeout(()=>{const x=document.querySelector(`[data-bk-focus="${c.id}"]`);if(x)x.click();},60);}]});});}catch(e){}
+  try{const goal=riskGoal();if(goal){const g=dashGlobal();if(g.month>=goal)out.push({id:`goal:${t.slice(0,7)}`,type:'goal',lv:'ok',title:'Has llegado a tu objetivo del mes',body:`${dSign(g.month)} de ${fmt(goal)} €. No hace falta apostar más para mantenerlo.`,act:['Ver panel',()=>navTo('profit:dash')]});}}catch(e){}
+  nfExtra.forEach(f=>{try{out.push(...(f()||[]));}catch(e){}});
+  reminders().filter(r=>!r.done&&r.date&&r.date<=t).forEach(r=>out.push({id:`rem:${r.id}`,type:'rem',lv:'info',title:r.text,body:r.date<t?`Era para el ${fmtDate(r.date)}`:'Para hoy',rem:r.id,act:['Hecho',()=>{const x=reminders().find(z=>z.id===r.id);if(x){x.done=1;save();}}]}));
+  return out.filter(n=>!nfState.off[n.type]);
+}
+function nfCount(){return nfBuild().filter(n=>!nfState.read[n.id]&&!nfState.arch[n.id]).length;}
+function nfBadge(){const b=document.getElementById('nfBtn');if(!b)return;let n=0;try{n=nfCount();}catch(e){}const i=b.querySelector('.nf-badge');i.textContent=n>9?'9+':n||'';i.hidden=!n;b.setAttribute('aria-label',n?`Avisos: ${n} sin leer`:'Avisos');}
+let nfTab='new',nfCache=[];
+function nfOpen(tab){nfTab=tab||'new';let el=document.getElementById('nfPanel');
+  if(!el){el=document.createElement('div');el.id='nfPanel';el.className='nf-ov';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Avisos');document.body.appendChild(el);
+    el.addEventListener('click',nfClick);el.addEventListener('submit',e=>{if(e.target.id==='nfRemForm'){e.preventDefault();const tx=el.querySelector('#nfRemT').value.trim(),d=el.querySelector('#nfRemD').value;if(!tx||!d){toast('Escribe el recordatorio y elige un día');return;}reminders().push({id:Date.now(),text:tx.slice(0,200),date:d,at:Date.now()});save();toast('Recordatorio guardado para el '+fmtDate(d));nfPaint();nfBadge();}});}
+  el.classList.add('on');document.documentElement.classList.add('gs-lock');nfPaint();setTimeout(()=>{const x=el.querySelector('.nf-x');if(x)x.focus();},30);}
+function nfClose(){const el=document.getElementById('nfPanel');if(el)el.classList.remove('on');document.documentElement.classList.remove('gs-lock');nfBadge();}
+function nfPaint(){
+  const el=document.getElementById('nfPanel');if(!el)return;nfCache=nfBuild();
+  const live=nfCache.filter(n=>!nfState.arch[n.id]),arch=nfCache.filter(n=>nfState.arch[n.id]),unread=live.filter(n=>!nfState.read[n.id]).length;
+  const item=n=>`<div class="nf-it ${n.lv}${nfState.read[n.id]?' read':''}"><i class="nf-dot" aria-hidden="true"></i><div class="nf-tx"><b>${esc(n.title)}</b>${n.body?`<small>${esc(n.body)}</small>`:''}<div class="nf-acts">${n.act?`<button type="button" class="nf-a pri" data-nf-act="${esc(n.id)}">${esc(n.act[0])}</button>`:''}${nfTab==='new'?`<button type="button" class="nf-a" data-nf-read="${esc(n.id)}">${nfState.read[n.id]?'Marcar no leído':'Marcar leído'}</button><button type="button" class="nf-a" data-nf-arch="${esc(n.id)}">Archivar</button>`:`<button type="button" class="nf-a" data-nf-unarch="${esc(n.id)}">Recuperar</button>`}</div></div></div>`;
+  let body='';
+  if(nfTab==='new')body=live.length?live.map(item).join(''):`<div class="nf-empty"><b>Todo en orden</b><span>No hay avisos ahora mismo. Aparecen aquí cuando algo necesita tu atención.</span></div>`;
+  else if(nfTab==='arch')body=arch.length?arch.map(item).join(''):`<div class="nf-empty"><span>No has archivado ningún aviso.</span></div>`;
+  else{const R=reminders().slice().sort((a,b)=>(a.done?1:0)-(b.done?1:0)||a.date.localeCompare(b.date));
+    body=`<div class="nf-set"><h4>Recordatorio nuevo</h4><form id="nfRemForm" class="nf-rem"><input id="nfRemT" maxlength="200" placeholder="p. ej. Pedir el extracto de Betway" aria-label="Recordatorio"><input id="nfRemD" type="date" value="${shiftedISO(1)}" aria-label="Día"><button type="submit" class="dh-btn pri">Guardar</button></form>
+      ${R.length?`<div class="nf-rl">${R.map(r=>`<div class="nf-rr${r.done?' done':''}"><span><b>${esc(r.text)}</b><small>${fmtDate(r.date)}${r.done?' · hecho':''}</small></span><button type="button" class="nf-a" data-nf-rdel="${r.id}">Borrar</button></div>`).join('')}</div>`:''}
+      <h4>Qué avisos ver</h4>${NF_TYPES.map(([k,l,sub])=>`<div class="dw-r"><button type="button" class="dw-sw" role="switch" aria-checked="${!nfState.off[k]}" data-nf-type="${k}" aria-label="${esc(l)}"><i></i></button><span class="dw-l"><b>${esc(l)}</b><small>${esc(sub)}</small></span></div>`).join('')}
+      <p class="gs-note">Los avisos se calculan con tus datos al abrir la app. Leídos, archivados y tipos se guardan en este dispositivo; los recordatorios, en tu cuenta.</p></div>`;}
+  el.innerHTML=`<div class="nf-box"><div class="nf-h"><b>Avisos</b>${nfTab==='new'&&unread?`<button type="button" class="dlink" data-nf-allread>Marcar todo leído</button>`:''}<button type="button" class="dhow-x nf-x" data-nf-x aria-label="Cerrar">✕</button></div>
+    <div class="nf-tabs" role="tablist">${[['new',`Nuevos${unread?` (${unread})`:''}`],['arch','Archivados'],['set','Ajustes']].map(([k,l])=>`<button type="button" role="tab" aria-selected="${nfTab===k}" class="${nfTab===k?'on':''}" data-nf-tab="${k}">${l}</button>`).join('')}</div>
+    <div class="nf-list">${body}</div></div>`;
+}
+function nfClick(e){
+  const el=document.getElementById('nfPanel'),q=a=>e.target.closest(a);
+  if(e.target===el||q('[data-nf-x]')){nfClose();return;}
+  let b;
+  if(b=q('[data-nf-tab]')){nfTab=b.dataset.nfTab;nfPaint();return;}
+  if(b=q('[data-nf-act]')){const n=nfCache.find(x=>x.id===b.dataset.nfAct);if(!n)return;nfState.read[n.id]=Date.now();nfSave();if(n.type==='rem'){n.act[1]();nfPaint();nfBadge();return;}nfClose();n.act[1]();return;}
+  if(b=q('[data-nf-read]')){const id=b.dataset.nfRead;if(nfState.read[id])delete nfState.read[id];else nfState.read[id]=Date.now();nfSave();nfPaint();nfBadge();return;}
+  if(b=q('[data-nf-arch]')){const id=b.dataset.nfArch;nfState.arch[id]=Date.now();nfSave();nfPaint();nfBadge();toast('Aviso archivado','Deshacer',()=>{delete nfState.arch[id];nfSave();nfPaint();nfBadge();});return;}
+  if(b=q('[data-nf-unarch]')){delete nfState.arch[b.dataset.nfUnarch];nfSave();nfPaint();nfBadge();return;}
+  if(q('[data-nf-allread]')){const now=Date.now(),ids=nfCache.filter(n=>!nfState.arch[n.id]&&!nfState.read[n.id]).map(n=>n.id);ids.forEach(id=>nfState.read[id]=now);nfSave();nfPaint();nfBadge();toast('Todo marcado como leído','Deshacer',()=>{ids.forEach(id=>delete nfState.read[id]);nfSave();nfPaint();nfBadge();});return;}
+  if(b=q('[data-nf-type]')){const k=b.dataset.nfType;if(nfState.off[k])delete nfState.off[k];else nfState.off[k]=1;nfSave();nfPaint();nfBadge();return;}
+  if(b=q('[data-nf-rdel]')){const id=+b.dataset.nfRdel,L=reminders(),i=L.findIndex(r=>r.id===id);if(i<0)return;const [r]=L.splice(i,1);save();nfPaint();nfBadge();toast('Recordatorio borrado','Deshacer',()=>{reminders().splice(Math.min(i,reminders().length),0,r);save();nfPaint();nfBadge();});return;}
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const el=document.getElementById('nfPanel');if(el&&el.classList.contains('on'))nfClose();}});
+(function(){const w=document.querySelector('.ph-acts');if(!w||document.getElementById('nfBtn'))return;
+  const b=document.createElement('button');b.type='button';b.id='nfBtn';b.className='nf-btn';b.title='Avisos';b.setAttribute('aria-label','Avisos');
+  b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><i class="nf-badge" hidden></i>';
+  b.addEventListener('click',()=>nfOpen());w.insertBefore(b,w.firstChild);
+  setTimeout(nfBadge,1500);setInterval(nfBadge,60000);})();
 function closeMoreSheet(){const m=document.getElementById('moreSheet');if(m)m.classList.remove('on');}
 document.getElementById('moreSheet').addEventListener('click',e=>{const b=e.target.closest('[data-ms]');if(!b)return;closeMoreSheet();navTo(b.dataset.ms);document.getElementById('pgBody').scrollTop=0;});
 document.addEventListener('click',e=>{if(!e.target.closest('#moreSheet,.tab[data-tab="more"]'))closeMoreSheet();});
 document.addEventListener('click',e=>{const m=document.getElementById('acctMenu');if(m.classList.contains('on')&&!e.target.closest('#acctMenu'))m.classList.remove('on');});
 
-function updateBadges(){
+function updateBadges(){try{if(typeof nfBadge==='function')setTimeout(nfBadge,0);}catch(e){}
   document.getElementById('sbCount').textContent=visibleBets().length;
   document.getElementById('nbCount').textContent=visibleNormals().length;
   document.getElementById('betsCount').textContent=visibleBets().length+visibleNormals().length;
