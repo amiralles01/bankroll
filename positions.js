@@ -71,7 +71,7 @@ const positions = (() => {
         return '<button type="button" class="book-item" data-position="'+i+'" aria-pressed="'+(g===active)+'">'+
           '<span>'+esc(date)+(x.time?'<small>≈ '+esc(String(x.time))+'</small>':'')+'</span>'+
           '<span><b>'+esc(x.event||'Sin evento')+'</b><small>'+esc(type)+'</small></span>'+
-          '<span>'+names+'</span><b>'+money(g.value)+'</b></button>';
+          '<span>'+esc(names)+'</span><b>'+money(g.value)+'</b></button>';
       }).join('')+'</div>';
   }
 
