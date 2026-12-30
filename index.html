@@ -3475,6 +3475,47 @@ input[type=date],input[type=time]{color-scheme:dark}
   .dd-hist{gap:3px}
   .dd-hc span{font-size:9.5px}
 }
+
+/* ── New bet · Análisis (Phase 4) ── */
+.sba{padding:0;overflow:hidden}
+.sba>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 17px;font-weight:700;font-size:13px;color:var(--text)}
+.sba>summary::-webkit-details-marker{display:none}
+.sba>summary::after{content:'';width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin-left:4px;transition:transform .15s}
+.sba[open]>summary::after{transform:rotate(-135deg)}
+.sba>summary em{font-style:normal;font-weight:500;font-size:12px;color:var(--muted);margin-left:auto;display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sba-dot{width:7px;height:7px;border-radius:50%;background:var(--yellow);flex:none}
+.sba-sec{padding:10px 17px 12px;border-top:1px solid var(--border)}
+.sba-h{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin-bottom:8px}
+.sba-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:6px 0}
+.sba-r+.sba-r{border-top:1px dashed var(--border)}
+.sba-n{min-width:0}.sba-n b{display:block;font-size:13px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sba-n span{display:block;font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sba-v{text-align:right;font-variant-numeric:tabular-nums}.sba-v span{display:block;font-size:11px;color:var(--muted)}.sba-v b{font-size:14px}
+.sba-m{grid-column:1/-1;height:4px;border-radius:4px;background:var(--sunken);overflow:hidden}
+.sba-m i{display:block;height:100%;border-radius:4px}.sba-m i.p{background:var(--green)}.sba-m i.n{background:var(--red)}
+.sba-r.mid .sba-n b{color:var(--blue)}
+.sba-bar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--sunken);gap:2px}
+.sba-bar i{display:block;height:100%;min-width:2px}
+.sba-lg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12px;color:var(--text)}
+.sba-lg span{display:flex;align-items:center;gap:6px;min-width:0}
+.sba-lg b{width:8px;height:8px;border-radius:2px;flex:none}.sba-lg em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
+.sba-kv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0}
+.sba-kv+.sba-kv{border-top:1px dashed var(--border)}
+.sba-kv span{display:block;font-size:13px;color:var(--text)}.sba-kv small{display:block;font-size:11px;color:var(--muted);line-height:1.35}
+.sba-kv>b{font-size:13px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--text)}
+.sba-w{padding:0 17px 12px;display:grid;gap:6px}
+.sba-wi{font-size:12px;line-height:1.4;padding:8px 10px;border-radius:8px;border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.08);color:#FDE68A}
+.sba-wi.round{border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.08);color:#FECACA}
+.sba-wi.nosb{border-color:var(--border2);background:var(--sunken);color:var(--muted)}
+.sba .pos{color:var(--green)}.sba .neg{color:var(--red)}
+
+/* ── My bets filters (Phase 4) ── */
+.bf-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px;align-items:center}
+.bf-row select{flex:1 1 150px;min-width:0;max-width:240px;height:36px;padding:0 30px 0 12px;font-size:13px;border-radius:10px;background-color:var(--inp);border:1px solid var(--border);color:var(--text)}
+.bf-row select:has(option:checked:not([value=""])){border-color:var(--aline,rgba(16,185,129,.5));color:var(--green)}
+.bf-clear{height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:12.5px;cursor:pointer}
+.bf-clear:hover{color:var(--text);background:var(--hover)}
+@media(max-width:820px){.bf-row select{font-size:16px;flex:1 1 calc(50% - 8px);max-width:none}.bf-row select[data-bf="sort"]{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -3720,6 +3761,7 @@ input[type=date],input[type=time]{color-scheme:dark}
         <button class="btn-s" id="jsonImportOpenSb" title="Paste JSON manually"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Paste JSON</button>
         </span>
       </div>
+      <div class="bf-row" id="sbFilt"></div>
       <div id="sbList"></div>
     </div>
 
@@ -3737,6 +3779,7 @@ input[type=date],input[type=time]{color-scheme:dark}
         <button class="btn-s" id="jsonImportOpenNb" title="Paste JSON manually"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Paste JSON</button>
         </span>
       </div>
+      <div class="bf-row" id="nbFilt"></div>
       <div id="nbList"></div>
     </div>
     </div><!-- /page-bets -->
@@ -6069,6 +6112,72 @@ function splitOutcome(id,house){
   if(house&&o.alts)o.alts=o.alts.filter(h=>bkKey(h)!==bkKey(house));
   render();return n;
 }
+// ── Surebet analysis (New bet): per-outcome result, stake split, rounding, margin, checks ──
+// Read-only view of calculate(): it never changes a stake or a formula.
+const SBA_COL=['#10B981','#60A5FA','#FBBF24','#A78BFA','#F472B6','#22D3EE'];
+function sbaData(res,isMid,both){
+  const{valid,stakes,returns,actualTotal,profit,g,G,split,groupRet,hasManual}=res;
+  const po=valid.map(o=>legPay(o));
+  // one row per outcome (legs on the same outcome win together)
+  const outs=Array.from({length:G},(_,k)=>{
+    const idx=valid.map((o,i)=>g[i]===k?i:-1).filter(i=>i>=0);
+    const first=valid[idx[0]];
+    const ret=split?groupRet[k]:returns[idx[0]];
+    return{k,idx,name:first.result||('Resultado '+(k+1)),houses:idx.map(i=>valid[i].house||('Casa '+(i+1))),
+      stake:cents(idx.reduce((a,i)=>a+stakes[i],0)),ret,profit:cents(ret-actualTotal)};
+  });
+  const rows=outs.slice();
+  if(isMid&&G===2)rows.push({k:-1,idx:[],name:'Ambas (middle)',houses:[],stake:actualTotal,ret:cents(actualTotal+both),profit:both,mid:true});
+  // theoretical result with exact stakes (no cents, no rounding): only when the calculator split the whole total itself
+  const sumP=res.sumPct/100;
+  let theo=null;
+  if(!hasManual&&!split&&totalInv>0&&sumP>0){
+    const t=totalInv/sumP-totalInv;
+    theo={profit:t,diff:cents(profit-t),pct:t/totalInv*100};
+  }
+  // margin: how far the tightest odds can drop before the surebet stops being one (others unchanged)
+  let margin=null;
+  if(res.isSurebet&&!split){
+    valid.forEach((o,i)=>{
+      const rest=sumP-1/po[i];if(rest>=1)return;
+      const be=1/(1-rest),drop=(1-be/po[i])*100;
+      if(!margin||drop<margin.drop)margin={i,house:o.house||('Casa '+(i+1)),odd:po[i],be,drop};
+    });
+  }
+  // checks
+  const warn=[];
+  const bad=outcomes.filter(o=>o.odd>0&&o.odd<=1&&!o.sels);
+  if(bad.length)warn.push({t:'bad',m:`${bad.length===1?'Una cuota es':bad.length+' cuotas son'} 1,00 o menos: no cuenta${bad.length===1?'':'n'} en el cálculo.`});
+  if(res.isSurebet&&profit<0)warn.push({t:'round',m:`El redondeo de los stakes convierte la sure en pérdida (${fmt(profit)} €). Cambia el redondeo o el total.`});
+  const losers=outs.filter(o=>o.profit<0);
+  if(res.isSurebet&&profit>=0&&losers.length)warn.push({t:'round',m:`Pierdes si sale ${losers.map(o=>esc(o.name)).join(', ')}.`});
+  const hk={};valid.forEach((o,i)=>{if(!o.house)return;const key=bkKey(o.house);(hk[key]=hk[key]||{h:o.house,gs:new Set()}).gs.add(g[i]);});
+  Object.values(hk).filter(x=>x.gs.size>1).forEach(x=>warn.push({t:'house',m:`${esc(x.h)} está en ${x.gs.size} resultados distintos: la casa puede anular o limitar la apuesta.`}));
+  if(!res.isSurebet&&!isMid)warn.push({t:'nosb',m:`La suma de probabilidades es ${fmt(res.sumPct)} %: hay que bajar de 100 % para ganar pase lo que pase.`});
+  return{outs,rows,theo,margin,warn,stakes,valid,actualTotal};
+}
+function sbaHtml(res,isMid,both){
+  const d=sbaData(res,isMid,both);
+  // closed by default (speed when registering), opens by itself when something needs a look
+  const open=localStorage.getItem('sb_sba')==='1'||d.warn.some(w=>w.t!=='nosb');
+  const tot=d.actualTotal||1;
+  const bar=d.valid.map((o,i)=>d.stakes[i]>0?`<i style="width:${(d.stakes[i]/tot*100).toFixed(2)}%;background:${SBA_COL[i%SBA_COL.length]}" title="${esc(o.house||'Casa '+(i+1))}: ${fmt(d.stakes[i])} €"></i>`:'').join('');
+  const legend=d.valid.map((o,i)=>`<span><b style="background:${SBA_COL[i%SBA_COL.length]}"></b>${esc(o.house||'Casa '+(i+1))} <em>${fmt(d.stakes[i])} € · ${fmt(d.stakes[i]/tot*100)} %</em></span>`).join('');
+  const maxAbs=Math.max(...d.rows.map(r=>Math.abs(r.profit)),0.01);
+  const rows=d.rows.map(r=>`<div class="sba-r${r.mid?' mid':''}"><div class="sba-n"><b>${esc(r.name)}</b>${r.houses.length?`<span>${r.houses.map(esc).join(' + ')}</span>`:'<span>las dos ganan</span>'}</div><div class="sba-v"><span>${fmt(r.ret)} €</span><b class="${r.profit>=0?'pos':'neg'}">${r.profit>=0?'+':''}${fmt(r.profit)} €</b></div><div class="sba-m"><i class="${r.profit>=0?'p':'n'}" style="width:${Math.max(2,Math.abs(r.profit)/maxAbs*100).toFixed(1)}%"></i></div></div>`).join('');
+  const kv=[];
+  if(d.theo){kv.push(['Beneficio teórico',`${d.theo.profit>=0?'+':''}${fmt(d.theo.profit)} € · ${fmt(d.theo.pct)} %`,'Con stakes exactos, sin céntimos ni redondeo']);
+    kv.push(['Diferencia por redondeo',`<span class="${d.theo.diff>=0?'pos':'neg'}">${d.theo.diff>=0?'+':''}${fmt(d.theo.diff)} €</span>`,'Beneficio garantizado real − teórico']);}
+  if(d.margin)kv.push(['Margen de seguridad',`${fmt(d.margin.drop)} %`,`La cuota de ${esc(d.margin.house)} (${fmt(d.margin.odd)}) puede bajar hasta ${fmt(d.margin.be)} antes de dejar de ser sure`]);
+  const kvHtml=kv.map(([l,v,h])=>`<div class="sba-kv"><div><span>${l}</span><small>${h}</small></div><b>${v}</b></div>`).join('');
+  const warnHtml=d.warn.length?`<div class="sba-w">${d.warn.map(w=>`<div class="sba-wi ${w.t}">${w.m}</div>`).join('')}</div>`:'';
+  return`<details class="card sba" id="sbaBox"${open?' open':''}><summary><span>Análisis</span><em>${d.warn.length?`<b class="sba-dot"></b>${d.warn.length} aviso${d.warn.length>1?'s':''}`:'Si sale cada lado, reparto y redondeo'}</em></summary>
+    ${warnHtml}
+    <div class="sba-sec"><div class="sba-h">Si sale…</div>${rows}</div>
+    <div class="sba-sec"><div class="sba-h">Reparto del stake</div><div class="sba-bar">${bar}</div><div class="sba-lg">${legend}</div></div>
+    ${kvHtml?`<div class="sba-sec">${kvHtml}</div>`:''}
+  </details>`;
+}
 function renderResult(){
   renderStakeChips();
   const panel=document.getElementById('resultPanel');
@@ -6104,10 +6213,12 @@ function renderResult(){
       ${isMid?`<div class="sr"><span class="sl">Profit if both win</span><span class="sv ${both>=0?'pos':'neg'}">${both>=0?'+':''}${fmt(both)} €</span></div>`:''}
       <div class="pw"><div class="pl"><span>Sum of implied probabilities</span><span>${fmt(sumPct)} %</span></div><div class="pt"><div class="pf ${sumPct>100?'over':''}" style="width:${bW}%"></div></div></div>
     </div>
+    ${sbaHtml(res,isMid,both)}
     ${midHint}${balWarn}${limWarn}<div id="dupWarn"></div>
     <button class="btn-reg" id="regBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v14a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>${isMid?'Register middle':isSurebet?'Register':'Register anyway (negative ROI)'} <kbd class="kbd">Enter</kbd></button>
     ${presetHitHtml(valid,stakes)}`;
   document.getElementById('regBtn').addEventListener('click',quickRegister);
+  const sbaB=document.getElementById('sbaBox');if(sbaB)sbaB.addEventListener('toggle',()=>localStorage.setItem('sb_sba',sbaB.open?'1':'0'));
   const fb=document.getElementById('fitBalBtn');if(fb)fb.addEventListener('click',fitToBalance);
   const fl=document.getElementById('fitLimBtn');if(fl)fl.addEventListener('click',()=>fitToBalance(true));
   const tm=document.getElementById('toMidBtn');if(tm)tm.addEventListener('click',()=>{setBetType('Middle');toast('Switched to Middle — press Register');});
@@ -6485,7 +6596,7 @@ function betsListShown(sub){
   return !!p&&p.style.display!=='none'&&!!s&&s.style.display!=='none';
 }
 function betsPageOf(kind,filter,list){
-  const k=filter+'|'+betsDay+'|'+betsFlag+'|'+betsFun;if(betsLimitKey[kind]!==k){betsLimitKey[kind]=k;betsLimit[kind]=BETS_PAGE;}
+  const k=filter+'|'+betsDay+'|'+betsFlag+'|'+betsFun+'|'+betsFKey();if(betsLimitKey[kind]!==k){betsLimitKey[kind]=k;betsLimit[kind]=BETS_PAGE;}
   return list.slice(0,betsLimit[kind]);
 }
 function betsMoreHtml(kind,total,shown){
@@ -6504,6 +6615,39 @@ function betsShowMore(kind){
   else if(kind==='sb')renderSurebets(document.getElementById('sbSearch').value);else renderNormals(document.getElementById('nbSearch').value);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bets-more]');if(b)betsShowMore(b.dataset.betsMore);});
+// My bets: status / bookmaker / order filters (kept per device; they only change what the list shows)
+const betsF=(()=>{try{return Object.assign({st:'',bk:'',sort:''},JSON.parse(localStorage.getItem('sb_betsf')||'{}'));}catch(e){return{st:'',bk:'',sort:''};}})();
+function betsFSave(){localStorage.setItem('sb_betsf',JSON.stringify(betsF));}
+function betsFKey(){return betsF.st+'|'+betsF.bk+'|'+betsF.sort;}
+function sbShownProfit(b){if(b.status==='anulada')return 0;const r=b.legs&&b.legs.length?sbResultProfit(b,b.winnerLeg!=null?b.winnerLeg:-1):null;return r!=null?r:(b.profit||0);}
+function betsFApply(kind,list){
+  let L=list;
+  if(betsF.st)L=L.filter(x=>x.status===betsF.st);
+  if(betsF.bk){const k=bkKey(betsF.bk);L=L.filter(x=>kind==='sb'?(x.legs||[]).some(l=>bkKey(l.house||'')===k):bkKey(x.house||'')===k);}
+  const pr=kind==='sb'?sbShownProfit:(n=>n.status==='anulada'?0:(n.profit||0)),sk=kind==='sb'?(b=>b.totalStake||0):(n=>n.stake||0);
+  const dt=x=>(x.date||'')+' '+(x.time||'');
+  if(betsF.sort==='old')L=L.slice().reverse();
+  else if(betsF.sort==='pdesc')L=L.slice().sort((a,b)=>pr(b)-pr(a));
+  else if(betsF.sort==='pasc')L=L.slice().sort((a,b)=>pr(a)-pr(b));
+  else if(betsF.sort==='stake')L=L.slice().sort((a,b)=>sk(b)-sk(a));
+  else if(betsF.sort==='date')L=L.slice().sort((a,b)=>dt(b)<dt(a)?-1:dt(b)>dt(a)?1:0);
+  return L;
+}
+function renderBetsFilt(kind,src){
+  const el=document.getElementById(kind+'Filt');if(!el)return;
+  const hs=new Map();src.forEach(x=>(kind==='sb'?(x.legs||[]).map(l=>l.house):[x.house]).forEach(h=>{if(h&&!hs.has(bkKey(h)))hs.set(bkKey(h),h);}));
+  const houses=[...hs.values()].sort((a,b)=>a.localeCompare(b));
+  if(betsF.bk&&!hs.has(bkKey(betsF.bk)))houses.unshift(betsF.bk);
+  const o=(v,l,cur)=>`<option value="${esc(v)}"${cur===v?' selected':''}>${esc(l)}</option>`;
+  const on=betsF.st||betsF.bk||betsF.sort;
+  el.innerHTML=`<select data-bf="st" aria-label="Estado">${o('','Todos los estados',betsF.st)}${o('pending','Pendientes',betsF.st)}${o('won','Ganadas',betsF.st)}${o('lost','Perdidas',betsF.st)}${o('anulada','Anuladas',betsF.st)}</select>`+
+    `<select data-bf="bk" aria-label="Casa">${o('','Todas las casas',betsF.bk)}${houses.map(h=>o(h,h,betsF.bk)).join('')}</select>`+
+    `<select data-bf="sort" aria-label="Orden">${o('','Más recientes',betsF.sort)}${o('date','Por fecha del partido',betsF.sort)}${o('old','Más antiguas',betsF.sort)}${o('pdesc','Más beneficio',betsF.sort)}${o('pasc','Menos beneficio',betsF.sort)}${o('stake','Mayor stake',betsF.sort)}</select>`+
+    (on?`<button type="button" class="bf-clear" data-bfclear>Quitar filtros</button>`:'');
+  el.classList.toggle('on',!!on);
+}
+document.addEventListener('change',e=>{const s=e.target.closest('[data-bf]');if(!s||!s.closest('.bf-row'))return;betsF[s.dataset.bf]=s.value;betsFSave();rerenderBets();});
+document.addEventListener('click',e=>{if(!e.target.closest('[data-bfclear]'))return;betsF.st='';betsF.bk='';betsF.sort='';betsFSave();rerenderBets();});
 function renderSurebets(filter=''){
   if(!betsListShown('page-surebets'))return;
   const myTw=twinInfo(D.bets);
@@ -6520,7 +6664,8 @@ function renderSurebets(filter=''){
     <div class="sc"><div class="sl2">Pending</div><div class="sv2 yel">${vBets.filter(b=>b.status==='pending').length}</div></div>
     <div class="sc sc-p"><div class="sl2">Surebet profit</div><div class="sv2 ${wonProfit>=0?'pos':'neg'}">${wonProfit>=0?'+':''}${fmt(wonProfit)} €</div></div>`;
   const list=document.getElementById('sbList');
-  const visible=bets.filter(b=>!isHidden('sb:'+b.id));
+  renderBetsFilt('sb',bets);
+  const visible=betsFApply('sb',bets.filter(b=>!isHidden('sb:'+b.id)));
   const hidden=bets.filter(b=>isHidden('sb:'+b.id));
   if(!visible.length&&!hidden.length){list.innerHTML=`<div class="card"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><p>${betsFlag?'No flagged surebets'+(betsDay==='all'?'.':' for '+betsDayLabel()+'.'):betsDay==='all'?'No surebets registered yet.':'No surebets for '+betsDayLabel()+'.'}</p></div></div>`;return;}
   const page=betsPageOf('sb',filter,visible);
@@ -6582,7 +6727,8 @@ function renderNormals(filter=''){
     ${boN?`<div class="sc sc-p"><div class="sl2">Supercuota profit · ${boN}</div><div class="sv2 ${boProfit>=0?'pos':'neg'}">${boProfit>=0?'+':''}${fmt(boProfit)} €</div></div>`:''}
     ${funN?`<div class="sc sc-p"><div class="sl2">Funbet profit · ${funN}</div><div class="sv2 ${funProfit>=0?'pos':'neg'}">${funProfit>=0?'+':''}${fmt(funProfit)} €</div></div>`:''}`;
   const list=document.getElementById('nbList');
-  const visible=items.filter(n=>!isHidden('nm:'+n.id));
+  renderBetsFilt('nb',items);
+  const visible=betsFApply('nb',items.filter(n=>!isHidden('nm:'+n.id)));
   const hidden=items.filter(n=>isHidden('nm:'+n.id));
   if(!visible.length&&!hidden.length){list.innerHTML=`<div class="card"><div class="empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><p>${betsFlag?'No flagged bets'+(betsDay==='all'?'.':' for '+betsDayLabel()+'.'):betsDay==='all'?'No bets registered yet.':'No bets for '+betsDayLabel()+'.'}</p></div></div>`;return;}
   const page=betsPageOf('nb',filter,visible);
