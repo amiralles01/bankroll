@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
-<script>(function(){var r=document.documentElement,t="light";try{t=localStorage.getItem("sb_theme")||"light";}catch(e){}var d=t==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t;r.dataset.theme=d==="dark"?"dark":"light";r.dataset.themePref=t;})();</script>
+<script>(function(){var r=document.documentElement,t="light";try{t=localStorage.getItem("sb_theme")||"light";}catch(e){}var d=t==="system"?(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):t;r.dataset.theme=d==="dark"?"dark":"light";r.dataset.themePref=t;})();var APP_LANG=(function(){try{return localStorage.getItem("sb_lang")||"es";}catch(e){return "es";}})(),APP_LOC_N=APP_LANG==="es"?"es-ES":"en-US",APP_LOC_D=APP_LANG==="es"?"es-ES":"en-GB";document.documentElement.lang=APP_LANG;</script>
 <style>
 :root{
   --bg:#0d1117;--surface:#161b22;--raised:#1c2330;--inp:#1a2233;
@@ -3723,6 +3723,7 @@ body{font-family:var(--font);font-feature-settings:"tnum" 1,"cv11" 1;-webkit-fon
 @media(max-width:1100px){.dash-act{grid-template-columns:1fr 1fr}.dash-act .dcard:first-child{grid-column:1/-1}}
 @media(max-width:820px){.dash-act{grid-template-columns:1fr}.dash-kpis .dk:nth-child(1),.dash-kpis .dk:nth-child(2){grid-column:1/-1;padding:18px}.dash-kpis .dk:nth-child(1) .dk-v,.dash-kpis .dk:nth-child(2) .dk-v{font-size:30px}.dash-head h2{font-size:19px}.dash-acts{width:100%}.dh-btn{flex:1;justify-content:center}}
 @media(min-width:821px){#subTabs{display:none!important}}
+.lg-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 </style>
 </head>
 <body>
@@ -3781,7 +3782,7 @@ body{font-family:var(--font);font-feature-settings:"tnum" 1,"cv11" 1;-webkit-fon
         <div class="profile-sub" id="sbSub">Synced with Google</div>
       </div>
     </div>
-    <div class="acct-menu" id="acctMenu"><button type="button" class="acct-row" id="acctProfit" data-profit-sw role="switch" aria-checked="true"><span>Show profit<small>Off: hides the daily and monthly profit (Profit tab) in your account</small></span><i class="acct-sw"></i></button><div class="acct-court"><span>Tema</span><small>Claro, oscuro o el del sistema</small><div class="th-opts"></div></div><div class="acct-court"><span>Background</span><small>The pitch behind the app · Auto: one per section</small><div class="ct-opts"></div></div></div>
+    <div class="acct-menu" id="acctMenu"><button type="button" class="acct-row" id="acctProfit" data-profit-sw role="switch" aria-checked="true"><span>Show profit<small>Off: hides the daily and monthly profit (Profit tab) in your account</small></span><i class="acct-sw"></i></button><div class="acct-court"><span>Tema</span><small>Claro, oscuro o el del sistema</small><div class="th-opts"></div></div><div class="acct-court"><span>Idioma</span><small>Language</small><div class="lg-opts"><button type="button" class="th-opt" data-lang-set="es">Español</button><button type="button" class="th-opt" data-lang-set="en">English</button></div></div><div class="acct-court"><span>Background</span><small>The pitch behind the app · Auto: one per section</small><div class="ct-opts"></div></div></div>
   </div>
 </aside>
 
@@ -4203,7 +4204,7 @@ body{font-family:var(--font);font-feature-settings:"tnum" 1,"cv11" 1;-webkit-fon
 </div>
 
 <nav class="tabbar" id="tabbar" aria-label="Main"><button class="tab" data-tab="bets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg><span>Bets</span></button><button class="tab" data-tab="pendientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><span>Pending</span><i class="tab-badge" id="tabPendCount"></i></button><button class="tab tab-new active" data-tab="calc"><span class="tab-fab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span><span>New bet</span></button><button class="tab" data-tab="profit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>Profit</span></button><button class="tab tab-np" data-tab="casas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg><span>Bookmakers</span></button><button class="tab" data-tab="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span>More</span></button></nav>
-<div class="more-sheet" id="moreSheet" role="menu"><button type="button" class="ms-item" data-ms="calculadoras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg>Calculators</button><button type="button" class="ms-item" data-ms="notas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg>Notes</button><button type="button" class="acct-row ms-sw" data-profit-sw role="switch" aria-checked="false"><span>Show profit</span><i class="acct-sw"></i></button><div class="acct-court"><span>Tema</span><small>Claro, oscuro o el del sistema</small><div class="th-opts"></div></div><div class="acct-court"><span>Background</span><small>The pitch behind the app · Auto: one per section</small><div class="ct-opts"></div></div></div>
+<div class="more-sheet" id="moreSheet" role="menu"><button type="button" class="ms-item" data-ms="calculadoras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/></svg>Calculators</button><button type="button" class="ms-item" data-ms="notas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg>Notes</button><button type="button" class="acct-row ms-sw" data-profit-sw role="switch" aria-checked="false"><span>Show profit</span><i class="acct-sw"></i></button><div class="acct-court"><span>Tema</span><small>Claro, oscuro o el del sistema</small><div class="th-opts"></div></div><div class="acct-court"><span>Idioma</span><small>Language</small><div class="lg-opts"><button type="button" class="th-opt" data-lang-set="es">Español</button><button type="button" class="th-opt" data-lang-set="en">English</button></div></div><div class="acct-court"><span>Background</span><small>The pitch behind the app · Auto: one per section</small><div class="ct-opts"></div></div></div>
 <div class="toast" id="toast"><span id="toastMsg"></span><button id="toastAct"></button></div>
 <div class="sync-bar" id="syncBar" role="status" aria-live="polite"></div>
 
@@ -4533,6 +4534,362 @@ body{font-family:var(--font);font-feature-settings:"tnum" 1,"cv11" 1;-webkit-fon
 </div>
 
 <script>
+const I18N_ES={
+"Price of each month":"Precio de cada mes",
+"Price of the earlier months":"Precio de los meses anteriores",
+"No money in any bookmaker yet.":"Aún no hay dinero en ninguna casa.",
+"No balance corrections here.":"No hay correcciones de saldo aquí.",
+"your categories · tap one for its sub-categories":"tus categorías · toca una para ver sus subcategorías",
+"locked in vs got · voided":"asegurado vs obtenido · anuladas",
+"Bets of the day":"Apuestas del día",
+"No bets in this period.":"No hay apuestas en este periodo.",
+"Some deposits/withdrawals have no date (typed by hand), so they aren't in any year here. Tap and type this year's withdrawn and deposited.":"Algunos depósitos/retiradas no tienen fecha (escritos a mano), así que no están en ningún año. Toca y escribe lo retirado y depositado de este año.",
+"Back to automatic":"Volver a automático",
+"Other names · not counted":"Otros nombres · no cuentan",
+"Bets saved under a name that isn't in Bookmakers (old names, typos…). That money already went through the real bookmaker's deposits, withdrawals and balance, so it isn't added again. If one of them is a real bookmaker you used, add it in Bookmakers with its totals.":"Apuestas guardadas con un nombre que no está en Bookmakers (nombres antiguos, erratas…). Ese dinero ya pasó por los depósitos, retiradas y saldo de la casa real, así que no se suma otra vez. Si alguno es una casa real que usaste, añádela en Bookmakers con sus totales.",
+"Money for you — Profit stays the same":"Dinero para ti — el beneficio no cambia",
+"New money from your pocket. Money coming from a bookmaker: record a withdrawal in that bookmaker and pick this bank — it arrives here when you confirm it.":"Dinero nuevo de tu bolsillo. Si viene de una casa: apunta una retirada en esa casa y elige este banco — llega aquí cuando la confirmas.",
+"Tip: mark the account where you keep your winnings as a bank (Edit → Bank account) to move money there.":"Consejo: marca como banco la cuenta donde guardas tus ganancias (Editar → Cuenta bancaria) para mover dinero allí.",
+"taken from this balance":"sacado de este saldo",
+"markup for a bookmaker":"margen para una casa",
+"No bookmakers yet — add them in Bookmakers":"Aún no hay casas — añádelas en Bookmakers",
+"Over the limit":"Por encima del límite",
+"Fit to limit":"Ajustar al límite",
+"Not enough balance":"Saldo insuficiente",
+"Fit to balance":"Ajustar al saldo",
+"No surebet":"No es surebet",
+"This is also a":"También es un",
+"No leg breakdown (pre-loaded surebet)":"Sin desglose por pata (surebet precargada)",
+"The start date must be before the end date.":"La fecha de inicio debe ser anterior a la de fin.",
+"Your profit, step by step":"Tu beneficio, paso a paso",
+"Not in bets":"Fuera de apuestas",
+"bookmakers' real money minus what your bets and costs say":"dinero real de las casas menos lo que dicen tus apuestas y costes",
+"Your money since you started":"Tu dinero desde que empezaste",
+"all bookmakers + bank, including money in pending bets":"todas las casas + banco, incluido el dinero en apuestas pendientes",
+"− Bankroll when you started":"− Bankroll al empezar",
+"doesn't lower your profit":"no baja tu beneficio",
+"− New money you put in":"− Dinero nuevo que metiste",
+"= What your bankroll earned":"= Lo que ganó tu bankroll",
+"= Not in bets":"= Fuera de apuestas",
+"No settled bets in this period.":"No hay apuestas liquidadas en este periodo.",
+"You have no categories yet. Make them in Bets → Categories.":"Aún no tienes categorías. Créalas en Apuestas → Categorías.",
+"Tap a card to hide or show it. Totals don't change.":"Toca una tarjeta para ocultarla o mostrarla. Los totales no cambian.",
+"No refund":"Sin reembolso",
+"This bet":"Esta apuesta",
+"+ Bet on this match":"+ Apuesta en este partido",
+"No other pending match that day":"No hay otro partido pendiente ese día",
+"Which match is it?":"¿Qué partido es?",
+"Withdrawals on the way":"Retiradas en camino",
+"marked, not resolved yet":"marcada, aún sin liquidar",
+"No leg breakdown.":"Sin desglose por pata.",
+"No bets with this filter.":"No hay apuestas con este filtro.",
+"result of these:":"resultado de estas:",
+"Bet credits":"Créditos de apuesta",
+"Moved to Unused":"Movida a Sin uso",
+"no bets yet":"sin apuestas aún",
+"Pending transfer to receive":"Transferencia pendiente de recibir",
+"Not limited anymore":"Ya no está limitada",
+"Only a label: it doesn't change the balance or Profit. New bet warns you when a stake here is over the max, and the Limited tab lists every limited bookmaker.":"Solo una etiqueta: no cambia el saldo ni el beneficio. Nueva apuesta te avisa si un stake aquí supera el máximo, y la pestaña Limitadas lista todas las casas limitadas.",
+"No movements recorded yet.":"Aún no hay movimientos.",
+"Bet results":"Resultados de apuestas",
+"Soonest to expire first. Tap a bookmaker to see, add or change its credits · Use opens a Freebet there.":"Primero las que caducan antes. Toca una casa para ver, añadir o cambiar sus créditos · Usar abre una Freebet allí.",
+"Whole bet":"Apuesta entera",
+"You have saved stakes for these odds":"Tienes stakes guardados para estas cuotas",
+"tap to load · applied automatically when the odds match":"toca para cargar · se aplica solo cuando coinciden las cuotas",
+"Link to":"Vincular a",
+"Checking the official stats and Opta…":"Comprobando las estadísticas oficiales y Opta…",
+"Open in Mail":"Abrir en Correo",
+"Not sent":"Sin enviar",
+"Looking for it on ESPN…":"Buscándolo en ESPN…",
+"Couldn't reach the results service.":"No se pudo conectar con el servicio de resultados.",
+"ESPN doesn't have this match.":"ESPN no tiene este partido.",
+"With a free API-Football key (Pending → Stats key) it can look up almost any football match.":"Con una clave gratuita de API-Football (Pendientes → Clave de estadísticas) puede buscar casi cualquier partido de fútbol.",
+"Your bets on it":"Tus apuestas en él",
+"ESPN has no live stats for this league, only the score and the goals.":"ESPN no tiene estadísticas en directo de esta liga, solo el marcador y los goles.",
+"Head to head":"Cara a cara",
+"Forward surebets to your bot and they land here ready to register. The token is kept only on this device.":"Reenvía surebets a tu bot y llegan aquí listas para registrar. El token se guarda solo en este dispositivo.",
+"Original bet amount":"Importe de la apuesta original",
+"Current odds of the opposite outcome":"Cuota actual del resultado contrario",
+"Free Bet value":"Valor de la freebet",
+"Bet odds":"Cuota de la apuesta",
+"· optional, to lock the profit":"· opcional, para asegurar el beneficio",
+"· yours, it's remembered":"· el tuyo, se recuerda",
+"Kelly fraction of bankroll":"Fracción Kelly del bankroll",
+"Implied probability of the odds":"Probabilidad implícita de la cuota",
+"Your estimated edge":"Tu ventaja estimada",
+"Overround above the fair {#}%":"Margen sobre el {#} % justo",
+"Guaranteed result no matter who wins":"Resultado garantizado gane quien gane",
+"Bet on the opposite side":"Apuesta al lado contrario",
+"Locked in, whatever happens":"Asegurado, pase lo que pase",
+"Bet with your money on the opposite side":"Apuesta con tu dinero al lado contrario",
+"If the freebet wins":"Si gana la freebet",
+"If the opposite side wins":"Si gana el lado contrario",
+"Margin of the two odds":"Margen de las dos cuotas",
+"The bookmaker doesn't give the freebet back, only the winnings":"La casa no devuelve la freebet, solo las ganancias",
+"{#} € (none of your money at risk)":"{#} € (nada de tu dinero en riesgo)",
+"Most it can convert (fair odds)":"Lo máximo que puede convertir (cuota justa)",
+"Add the opposite odds at another bookmaker to see how much you lock in for sure.":"Añade la cuota contraria en otra casa para ver cuánto aseguras.",
+"Lay stake at the exchange":"Stake lay en el exchange",
+"Liability (money you need at the exchange)":"Responsabilidad (dinero que necesitas en el exchange)",
+"If the bookmaker bet wins":"Si gana la apuesta en la casa",
+"If the lay wins":"Si gana el lay",
+"Not enough data yet to show performance.":"Aún no hay datos suficientes para mostrar el rendimiento.",
+"Your changes are kept on this device and upload by themselves.":"Tus cambios se guardan en este dispositivo y se suben solos.",
+"Not saved to the cloud":"Sin guardar en la nube",
+"Some older bets didn't load":"Algunas apuestas antiguas no cargaron",
+"Older bets can't be archived":"Las apuestas antiguas no se pueden archivar",
+"Over the limit:":"Por encima del límite:",
+"locked in":"asegurado",
+"Switched to Middle — press Register":"Cambiado a Middle — pulsa Registrar",
+"A surebet needs at least {#} outcomes.":"Una surebet necesita al menos {#} resultados.",
+"Outcome {#}: enter the odds (more than {#}).":"Resultado {#}: introduce la cuota (más de {#}).",
+"Outcome {#}: enter the stake.":"Resultado {#}: introduce el stake.",
+"Please enter the event.":"Introduce el evento.",
+"Other bets put back":"Otras apuestas restauradas",
+"Enter the amount":"Introduce el importe",
+"Software cost deleted (and removed from Profit)":"Coste de software borrado (y quitado del beneficio)",
+"Pick today or a day in the past":"Elige hoy o un día pasado",
+"Back to bet results only":"Volver solo a resultados de apuestas",
+"That card is already there":"Esa tarjeta ya está",
+"Delete this surebet?":"¿Borrar esta surebet?",
+"No surebets to export":"No hay surebets para exportar",
+"No bets to export":"No hay apuestas para exportar",
+"That file is not a backup (JSON)":"Ese archivo no es una copia de seguridad (JSON)",
+"No bets found in that file":"No hay apuestas en ese archivo",
+"Nothing missing: every bet in the backup is already in the app":"No falta nada: todas las apuestas de la copia ya están en la app",
+"Delete this entry?":"¿Borrar esta entrada?",
+"Enter a valid odds value (greater than {#}).":"Introduce una cuota válida (mayor que {#}).",
+"Enter the amount staked.":"Introduce el importe apostado.",
+"Put back as it was":"Dejar como estaba",
+"Add your bookmakers in Bookmakers first.":"Añade primero tus casas en Bookmakers.",
+"Enter the minimum odds, e.g. {#}":"Introduce la cuota mínima, p. ej. {#}",
+"\"Until\" is before \"From\".":"«Hasta» es anterior a «Desde».",
+"Enter what you got back at the bookmaker you cashed out (or tap Lost/Won/Stake back).":"Introduce lo que recuperaste en la casa del cash out (o toca Perdida/Ganada/Stake devuelto).",
+"Enter the amount received ({#} or more).":"Introduce el importe recibido ({#} o más).",
+"Void needs the odds of that selection":"Para anular hace falta la cuota de esa selección",
+"No bookmaker is marked as limited. To mark one: open it → More → Limited.":"Ninguna casa está marcada como limitada. Para marcar una: ábrela → Más → Limitada.",
+"No bookmaker has bet credits right now. To add them: open a bookmaker → More → Bet credits.":"Ninguna casa tiene créditos de apuesta ahora. Para añadirlos: abre una casa → Más → Créditos de apuesta.",
+"Enter the bookmaker name.":"Introduce el nombre de la casa.",
+"Write the amount":"Escribe el importe",
+"Write the monthly amount":"Escribe el importe mensual",
+"Stopped — no more charges from next month":"Parado — sin más cargos desde el mes que viene",
+"Cost deleted (and removed from Profit)":"Coste borrado (y quitado del beneficio)",
+"Delete this profile? Its bookmakers will become unassigned.":"¿Borrar este perfil? Sus casas quedarán sin asignar.",
+"Write at least a title or some content.":"Escribe al menos un título o algo de contenido.",
+"Delete this folder? Notes will move to \"No folder\" and its subfolders will move up a level.":"¿Borrar esta carpeta? Las notas pasarán a «Sin carpeta» y sus subcarpetas subirán un nivel.",
+"No bets in this view.":"No hay apuestas en esta vista.",
+"Delete this category? Bets will move to \"No category\" and its subcategories will move up a level.":"¿Borrar esta categoría? Las apuestas pasarán a «Sin categoría» y sus subcategorías subirán un nivel.",
+"That move would create a loop — pick a different parent.":"Ese movimiento crearía un bucle — elige otra carpeta padre.",
+"Saved — these stakes will be filled in automatically next time":"Guardado — la próxima vez estos stakes se rellenarán solos",
+"Fill in the first odds and stake first":"Rellena primero la primera cuota y su stake",
+"Add at least two odds with a stake":"Añade al menos dos cuotas con stake",
+"Preset loaded — pick the bookmakers":"Stakes cargados — elige las casas",
+"Odds and stakes loaded — pick the bookmakers":"Cuotas y stakes cargados — elige las casas",
+"Write the event first":"Escribe primero el evento",
+"Could not find {#} of your bookmakers with odds in that text":"No se encontraron {#} de tus casas con cuotas en ese texto",
+"Couldn't reach the results service — try again in a minute":"No se pudo conectar con el servicio de resultados — inténtalo en un minuto",
+"API-Football key removed from this device":"Clave de API-Football quitada de este dispositivo",
+"Type the team’s name":"Escribe el nombre del equipo",
+"Couldn't copy — select the text in the preview":"No se pudo copiar — selecciona el texto en la vista previa",
+"Marked as sent · the bet is flagged \"Claim sent\"":"Marcada como enviada · la apuesta lleva la marca «Reclamación enviada»",
+"Couldn't copy — select the text":"No se pudo copiar — selecciona el texto",
+"Back in the claims list":"De vuelta en la lista de reclamaciones",
+"That does not look like a bot token":"Eso no parece un token de bot",
+"Telegram connected — forward a surebet to your bot":"Telegram conectado — reenvía una surebet a tu bot",
+"Sign in first":"Inicia sesión primero",
+"Link code copied — paste it in the script (🔗 App)":"Código copiado — pégalo en el script (🔗 App)",
+"Copy this code":"Copia este código",
+"Enter valid odds (greater than {#}), probability ({#}-{#}%) and bankroll.":"Introduce cuota válida (mayor que {#}), probabilidad ({#}-{#} %) y bankroll.",
+"Enter a valid amount and odds (greater than {#}).":"Introduce un importe y una cuota válidos (mayor que {#}).",
+"Enter the freebet value and the odds (greater than {#}).":"Introduce el valor de la freebet y la cuota (mayor que {#}).",
+"Enter the stake, the back odds and the lay odds (greater than {#}).":"Introduce el stake, la cuota back y la cuota lay (mayor que {#}).",
+"Could not find the odds in that text":"No se encontraron las cuotas en ese texto",
+"Undo":"Deshacer",
+"Bets":"Apuestas",
+"Bookmaker {#}: {#} €":"Casa {#}: {#} €",
+"Bet365, William Hill… show {#} but pay {#}/{#} ({#}). Turn on so returns match to the cent.":"Bet365, William Hill… muestran {#} pero pagan {#}/{#} ({#}). Actívalo para que los retornos cuadren al céntimo.",
+"Equal return from {#}st stake":"Mismo retorno desde el 1.er stake",
+"E.g. Tennis {#} / {#}":"P. ej. Tenis {#} / {#}",
+"Gambling result · {#} Jan → {#} Dec {#}":"Resultado de juego · {#} ene → {#} dic {#}",
+"Stats bets (shots, shots on target, fouls, corners, cards) where the bookmaker's data source says lost and another one says won. Bet365 settles with Opta, Winamax with the official website (UEFA, LaLiga, Premier, Serie A, Bundesliga, Ligue {#}).":"Apuestas de estadísticas (tiros, tiros a puerta, faltas, córners, tarjetas) donde la fuente de la casa dice perdida y otra dice ganada. Bet365 liquida con Opta, Winamax con la web oficial (UEFA, LaLiga, Premier, Serie A, Bundesliga, Ligue {#}).",
+"Tap: result per calendar year for the tax return (Renta). Every bookmaker (Unused ones too), no bank accounts: withdrawn {#} € − deposited {#} € + balance {#} € (money in pending bets included).":"Toca: resultado por año natural para la declaración de la renta. Todas las casas (también las sin uso), sin cuentas bancarias: retirado {#} € − depositado {#} € + saldo {#} € (incluido el dinero en apuestas pendientes).",
+"Tap: your bankroll bookmaker by bookmaker. Every bookmaker and bank account (all profiles, Unused too), money in pending bets included":"Toca: tu bankroll casa por casa. Todas las casas y cuentas bancarias (todos los perfiles, también sin uso), incluido el dinero en apuestas pendientes",
+"The line ends at Total Profit: bets, Set balances and costs on their day, starting from 'Not in bets'. The bars are bets only.":"La línea acaba en el beneficio total: apuestas, ajustes de saldo y costes en su día, empezando desde «Fuera de apuestas». Las barras son solo apuestas.",
+"The return for {#} is filed between April and June {#}. Gambling losses only cancel gambling gains of the same year: if the year ends in minus, you declare {#} and nothing carries over.":"La declaración de {#} se presenta entre abril y junio de {#}. Las pérdidas de juego solo compensan ganancias de juego del mismo año: si el año acaba en negativo, declaras {#} y no se arrastra nada.",
+"Your bankroll today is at the top of Overview. Pick a start day to see, step by step, how much it has grown since then. From that day, each Set balance and bank expense also goes into its own month, instead of only into \"Not in bets\". Total Profit doesn't change.":"Tu bankroll de hoy está arriba en Bankroll. Elige un día de inicio para ver, paso a paso, cuánto ha crecido desde entonces. Desde ese día, cada ajuste de saldo y gasto del banco va también a su mes, en vez de solo a «Fuera de apuestas». El beneficio total no cambia.",
+"withdrawn − deposited + balance on {#} Dec − balance on {#} Jan":"retirado − depositado + saldo a {#} dic − saldo a {#} ene",
+"Home":"Local",
+"Away":"Visitante",
+"Draw":"Empate",
+"(optional — tells apart surebets of the same match)":"(opcional — distingue surebets del mismo partido)",
+"(optional)":"(opcional)",
+"(this year: the balance now, money in open bets included). That's what your accounts really did, even with bets you never logged. Your logged bets are shown next to it to see the difference.":"(este año: el saldo actual, incluido el dinero en apuestas abiertas). Es lo que de verdad hicieron tus cuentas, aunque haya apuestas que no apuntaste. Al lado ves lo apuntado para comparar.",
+"+ Add new profile…":"+ Añadir perfil…","+ Second category":"+ Segunda categoría",". Other spellings go after a slash:":". Otras formas de escribirlo, tras una barra:","= stake":"= stake",
+"A friend's money: if someone else deposited and lost money on your account, put it in \"Lost by someone else\". It isn't your loss, so it's added back.":"Dinero de otra persona: si alguien depositó y perdió dinero en tu cuenta, ponlo en «Perdido por otra persona». No es pérdida tuya, así que se suma de nuevo.",
+"Active":"Activas","Add":"Añadir","Add a category card":"Añadir tarjeta de categoría",
+"Add a free API-Football key so players' shots (and corners, cards, shots in leagues ESPN has no stats for) are marked too":"Añade una clave gratuita de API-Football para marcar también los tiros de jugadores (y córners, tarjetas y tiros en ligas sin estadísticas en ESPN)",
+"Add a team":"Añadir equipo","Add another bookmaker for this same outcome (one side split between bookmakers)":"Añadir otra casa para este mismo resultado (un lado repartido entre casas)",
+"Add bet":"Añadir apuesta","Add bookmaker":"Añadir casa","Add card":"Añadir tarjeta","Add folder":"Añadir carpeta","Add folder inside this category":"Añadir carpeta dentro de esta categoría","Add odds":"Añadir cuota","Add outcome":"Añadir resultado","Add profile":"Añadir perfil","Add selection":"Añadir selección",
+"Add the tools you pay for (BetHero, OddsJam, VPN…). They come off Total Profit but your daily earnings stay as they are.":"Añade las herramientas que pagas (BetHero, OddsJam, VPN…). Se restan del beneficio total, pero tus ganancias diarias no cambian.",
+"Add to a match you have:":"Añadir a un partido que ya tienes:","Add a selection on a match you have:":"Añadir una selección a un partido que ya tienes:","Add with details":"Añadir con detalles",
+"All":"Todas","All bets":"Todas","All bookmakers":"Todas las casas","All time":"Todo el historial","All your betting money now: bookmakers + bank, pending bets included":"Todo tu dinero de apuestas ahora: casas + banco, incluidas las pendientes",
+"Amount received (€)":"Importe recibido (€)","Amount staked (€)":"Importe apostado (€)","Arbitrage across bookmakers":"Arbitraje entre casas",
+"Average odds":"Cuota media","Average profit per surebet":"Beneficio medio por surebet","Average result of the days you bet, by weekday":"Resultado medio de los días que apuestas, por día de la semana","Average stake":"Stake medio",
+"Awaiting transfer":"Esperando transferencia","Back as":"Volver como","Background":"Fondo","Balance":"Saldo","Balance available":"Saldo disponible","Balance corrections":"Correcciones de saldo","Bank":"Banco","Bank account":"Cuenta bancaria",
+"Bankroll is the money you have now. Total Profit is what you have earned: putting money in or taking it out for yourself changes the bankroll, never the profit. Hidden bookmakers don't count.":"El bankroll es el dinero que tienes ahora. El beneficio total es lo que has ganado: meter dinero o sacarlo para ti cambia el bankroll, nunca el beneficio. Las casas ocultas no cuentan.",
+"Bankroll now":"Bankroll actual","Basketball":"Baloncesto","Best day":"Mejor día","Bet":"Apuesta","Bet details":"Detalles de la apuesta","Bets":"Apuestas",
+"Bets of the last {#} days compared with all your money now (bookmakers + bank, pending bets included)":"Apuestas de los últimos {#} días comparadas con todo tu dinero actual (casas + banco, pendientes incluidas)",
+"Bets only: costs and Set balances are on Overview. Wagered = your money placed (pending too, voids out); freebets go apart because they aren't your money. ROI = settled bets paid with your money.":"Solo apuestas: los costes y los ajustes de saldo están en Bankroll. Apostado = tu dinero en juego (también pendientes, sin anuladas); las freebets van aparte porque no son tu dinero. ROI = apuestas liquidadas con tu dinero.",
+"Bets result":"Resultado de apuestas","Bets result of the last {#} days ÷ bankroll now":"Resultado de los últimos {#} días ÷ bankroll actual","Bets result · All time":"Resultado de apuestas · Todo el historial","Bets result · Details":"Resultado de apuestas · Detalles",
+"Bets without a category":"Apuestas sin categoría","Bets you placed because the opportunity came up":"Apuestas que hiciste porque surgió la oportunidad","Bets you placed just because":"Apuestas hechas por diversión",
+"Biggest drop":"Mayor caída","Biggest loss":"Mayor pérdida","Biggest win":"Mayor ganancia","Blacklist":"Lista negra","Bonus bet, stake not returned":"Apuesta de bono, sin devolver el stake","Bookmaker":"Casa","Bookmaker {#}":"Casa {#}","Bookmakers":"Bookmakers",
+"Bookmakers you moved here, plus the ones with {#} € balance, nothing in play and no deposits or withdrawals in the last {#} days":"Casas que moviste aquí, más las que tienen {#} € de saldo, nada en juego y sin depósitos ni retiradas en los últimos {#} días",
+"Bookmakers {#} € − costs {#} €":"Casas {#} € − costes {#} €","Boosted odds, promo…":"Cuota mejorada, promo…","Boosted odds…":"Cuota mejorada…",
+"Bring back bets from a backup":"Recuperar apuestas de una copia","Brings back the bets that are in a backup file but not in the app. Nothing else changes.":"Recupera las apuestas que están en una copia de seguridad pero no en la app. No cambia nada más.",
+"By":"Por","By bookmaker":"Por casa","By bookmaker ›":"Por casa ›","By type":"Por tipo","By day":"Por día","Calculate":"Calcular","Calculators":"Calculadoras","Cancel":"Cancelar","Cards":"Tarjetas","Cash":"Efectivo","Cash out":"Cash out","Categories":"Categorías","Category":"Categoría","Category (optional)":"Categoría (opcional)",
+"Change sort order":"Cambiar orden","Check again":"Comprobar de nuevo","Check each bookmaker's yearly statement (deposits, withdrawals, balance) against this before filing, or show this sheet to whoever does your return.":"Compara con el extracto anual de cada casa (depósitos, retiradas, saldo) antes de presentar, o enseña esta hoja a quien te haga la declaración.",
+"Check results":"Comprobar resultados","Choose bookmaker…":"Elige casa…","Claims":"Reclamaciones","Clay":"Tierra batida","Clear":"Limpiar","Clear form":"Vaciar formulario","Close":"Cerrar","Combi":"Combinada","Combined odds":"Cuota combinada","Compact":"Compacta","Compact list":"Lista compacta",
+"Concept · e.g. BetHero":"Concepto · p. ej. BetHero","Confirm cash out":"Confirmar cash out","Content":"Contenido","Continue":"Continuar","Copy a summary of these stats":"Copiar un resumen de estas estadísticas","Count as surebet":"Contar como surebet",
+"Count its profit as Freebet — the bet stays as it is":"Contar su beneficio como Freebet — la apuesta no cambia","Count its profit as Funbet — the bet stays as it is":"Contar su beneficio como Funbet — la apuesta no cambia","Count its profit as Middle — the bet stays as it is":"Contar su beneficio como Middle — la apuesta no cambia",
+"Count its profit as No category — the bet stays as it is":"Contar su beneficio sin tipo — la apuesta no cambia","Count its profit as Normal — the bet stays as it is":"Contar su beneficio como Normal — la apuesta no cambia","Count its profit as Supercuota — the bet stays as it is":"Contar su beneficio como Supercuota — la apuesta no cambia","Count its profit as Surebet — the bet stays as it is":"Contar su beneficio como Surebet — la apuesta no cambia",
+"Counts as":"Cuenta como","Create":"Crear","Credits":"Créditos","Custom":"Otro","Daily P/L":"Resultado diario","Date":"Fecha","Days":"Días","Decimal odds":"Cuota decimal","Delete":"Borrar","Deposited":"Depositado","Detailed":"Detallada","Detailed cards":"Tarjetas detalladas","Details":"Detalles",
+"Download a full backup (JSON)":"Descargar copia de seguridad completa (JSON)","Drag a category onto another to nest it, or use ✎ to move it.":"Arrastra una categoría sobre otra para anidarla, o usa ✎ para moverla.","Drag a folder onto another to nest it, or use ✎ to move it.":"Arrastra una carpeta sobre otra para anidarla, o usa ✎ para moverla.","Drop here to move to the top level":"Suelta aquí para llevarla al nivel principal",
+"E.g. Real Betis":"P. ej. Real Betis","E.g. Winamax promo, boosted odds…":"P. ej. promo de Winamax, cuota mejorada…","E.g. their stats never match Opta":"P. ej. sus estadísticas nunca cuadran con Opta","Each bookmaker's result is":"El resultado de cada casa es",
+"Edit":"Editar","Edit bet":"Editar apuesta","Edit cards":"Editar tarjetas","Edit surebet":"Editar surebet","Edit this bet":"Editar esta apuesta","Ends ~":"Termina ~","Ends ~ (hour)":"Termina ~ (hora)","Enter":"Intro","Enter odds and stake to see the result":"Introduce cuotas y stake para ver el resultado","Enter on the last odds registers it":"Intro en la última cuota la registra",
+"Estimated kick-off":"Inicio estimado","Estimated probability of winning":"Probabilidad estimada de ganar","Event":"Evento","Every Set balance you made. Delete one that was a mistake: its bookmaker balance goes back and Profit stops counting it.":"Cada ajuste de saldo que hiciste. Borra el que fuera un error: el saldo de esa casa vuelve atrás y deja de contar en el beneficio.",
+"Every bookmaker with bet credits, in one list":"Todas las casas con créditos de apuesta, en una lista","Every month":"Cada mes","Everything you put into the bookmakers of this view, all time, and everything you took out. Bank accounts don't count.":"Todo lo que has metido en las casas de esta vista desde siempre, y todo lo que has sacado. Las cuentas bancarias no cuentan.",
+"Everything you staked in the last {#} days ÷ bankroll now: how many times your money went round":"Todo lo apostado en los últimos {#} días ÷ bankroll actual: cuántas veces ha rotado tu dinero",
+"Exact":"Exacto","Exchange (lay)":"Exchange (lay)","Expected profit":"Beneficio esperado","Expected value (fair odds)":"Valor esperado (cuota justa)","Export":"Exportar","Export / import JSON":"Exportar / importar JSON",
+"Fill in at least two odds with their stakes.":"Rellena al menos dos cuotas con sus stakes.","Fills the new bet with its match, market, date, category, bookmakers, outcomes, odds and stake. Change what's different and register.":"Rellena la nueva apuesta con su partido, mercado, fecha, categoría, casas, resultados, cuotas y stake. Cambia lo que sea distinto y registra.",
+"Find":"Buscar","Flag it: bookmaker error, may be re-settled, claim sent, to check…":"Márcala: error de la casa, puede re-liquidarse, reclamación enviada, por revisar…","Flag this bet":"Marcar esta apuesta","Folder":"Carpeta","Folder name":"Nombre de la carpeta","Folders":"Carpetas","Football":"Fútbol","Free Bet":"Freebet",
+"Free in bookmakers":"Libre en casas","Freebet amount (€)":"Importe de la freebet (€)","Freebet conversion if it wins":"Conversión de la freebet si gana","Freebet profit":"Beneficio en freebets","Freebet valid (days)":"Validez de la freebet (días)","Freebet value":"Valor de la freebet",
+"From":"Desde","From pending":"Desde pendientes","Gains":"Ganancias","Good to know":"Conviene saber","Grass":"Hierba","Grid":"Cuadrícula","Guaranteed profit:":"Beneficio garantizado:","Hard court":"Pista dura","Hide":"Ocultar",
+"Idle {#}+ days":"Inactivas {#}+ días","If both win":"Si ganan las dos","If both win · if only one wins:":"Si ganan las dos · si solo gana una:","If it loses":"Si pierde","If it loses:":"Si pierde:","If it wins {#} € · if it loses {#} €":"Si gana {#} € · si pierde {#} €","If it wins:":"Si gana:",
+"Implied probability":"Probabilidad implícita","Import":"Importar","Import and save":"Importar y guardar","In":"Entradas","In pending bets":"En apuestas pendientes","In play":"En juego","In the bank":"En el banco","It loses":"Pierde","Its own type":"Su propio tipo",
+"Join":"Unir","Join with other bets into one real surebet ⇄":"Unir con otras apuestas en una surebet real ⇄","Keeps the first stake and adjusts the rest so every outcome returns the same":"Mantiene el primer stake y ajusta el resto para que todos los resultados devuelvan lo mismo",
+"Kelly Criterion":"Criterio de Kelly","Last bet":"Última apuesta","Last month":"Mes pasado","Last {#} days":"Últimos {#} días","Leave empty to split the total automatically, or type a fixed stake":"Déjalo vacío para repartir el total automáticamente, o escribe un stake fijo",
+"Location":"Ubicación","Logged in the app":"Apuntado en la app","Longest green run":"Racha verde más larga","Longest red run":"Racha roja más larga",
+"Look up the scores and mark the winning leg as soon as it's decided (winner, totals, handicaps, {#}st set…)":"Busca los marcadores y marca la pata ganadora en cuanto se decide (ganador, totales, hándicaps, {#}.º set…)",
+"Losses":"Pérdidas","Lost":"Perdida","Low balance":"Saldo bajo","Lowest":"Menor","Main":"Principal","Make this leg a combi (several selections)":"Convertir esta pata en combinada (varias selecciones)","Manually import JSON":"Importar JSON a mano",
+"Mark as completed":"Marcar como completada","Mark as the winning outcome":"Marcar como resultado ganador","Market / line":"Mercado / línea","Match":"Partido","Middle":"Middle","Middles":"Middles","Minimum return":"Retorno mínimo",
+"Money & costs":"Dinero y costes","Money turned over":"Dinero movido","More":"Más","Less":"Menos","More: note, flag, cash out, void, hide":"Más: nota, marca, cash out, anular, ocultar","Most days with bets in a row that ended in a loss":"Máximo de días seguidos con apuestas que acabaron en pérdida","Most days with bets in a row that ended in profit":"Máximo de días seguidos con apuestas que acabaron en beneficio",
+"Move":"Mover","Move folder":"Mover carpeta","Multiples of":"Múltiplos de","Name":"Nombre","Name (optional)":"Nombre (opcional)","New bet":"Nueva apuesta","New category":"Nueva categoría","New folder":"Nueva carpeta","New note":"Nueva nota","New parent":"Nueva carpeta padre","New saved stakes":"Nuevos stakes guardados",
+"Next time these odds appear, these stakes are filled in automatically":"La próxima vez que salgan estas cuotas, estos stakes se rellenan solos","Next ›":"Siguiente ›","No bookmaker":"Sin casa","No category":"Sin categoría","No folder":"Sin carpeta","No live score? Pick the real match and it's remembered":"¿Sin marcador en directo? Elige el partido real y se recordará",
+"No presets yet. Save the odds you see often with the stakes you always use — New bet will suggest them automatically.":"Aún no hay stakes guardados. Guarda las cuotas que ves a menudo con los stakes que usas siempre — Nueva apuesta los sugerirá sola.",
+"No profile":"Sin perfil","No second category":"Sin segunda categoría","No teams yet. Add the ones you don't want to bet on and the app will warn you when one comes up.":"Aún no hay equipos. Añade aquellos en los que no quieres apostar y la app te avisará cuando aparezca uno.",
+"No-Vig & margin":"No-vig y margen","Normal":"Normal","Normal bet":"Apuesta normal","Normal bet profit":"Beneficio en normales","Normal bets":"Apuestas normales","Normal, freebets & combis":"Normales, freebets y combinadas","Note (optional)":"Nota (opcional)","Note title":"Título de la nota","Notes":"Notas","Notes (optional)":"Notas (opcional)","Now":"Ahora",
+"Odds":"Cuota","Odds you see often and the stakes you always use":"Cuotas que ves a menudo y los stakes que usas siempre","Odds {#} · Staked {#} €":"Cuota {#} · Apostado {#} €","Off: hides the daily and monthly profit (Profit tab) in your account":"Desactivado: oculta el beneficio diario y mensual en tu cuenta",
+"One payment":"Pago único","Only a reminder: it doesn't change the result, profit or balances.":"Solo un recordatorio: no cambia el resultado, el beneficio ni los saldos.","Only {#} failed?":"¿Solo falló {#}?","Only {#} selection fails":"Solo falla {#} selección","Opportunity":"Oportunidad",
+"Optional · Vinicius {#}+ shots":"Opcional · Vinicius {#}+ tiros","Out":"Salidas","Outcome":"Resultado","Outcome (optional) · e.g. Over":"Resultado (opcional) · p. ej. Más","Outcome {#} (e.g. Over {#} shots)":"Resultado {#} (p. ej. Más de {#} tiros)","Outcome {#} · Odds {#}":"Resultado {#} · Cuota {#}","Outcomes":"Resultados","Overdue":"Atrasadas","Overview":"Bankroll",
+"Paste":"Pegar","Paste JSON":"Pegar JSON","Paste JSON manually":"Pegar JSON a mano","Paste a bet as text (single or combi, with its boost)":"Pegar una apuesta como texto (simple o combinada, con su mejora)",
+"Paste the bet here: bookmaker, its selections (one per line: match · market · odds), total odds, boost %, stake and potential return. Combis included.":"Pega aquí la apuesta: casa, sus selecciones (una por línea: partido · mercado · cuota), cuota total, % de mejora, stake y posible retorno. Combinadas incluidas.",
+"Paste the surebet text here — your bookmakers and their odds are detected automatically.":"Pega aquí el texto de la surebet — tus casas y sus cuotas se detectan solas.","Paste the text of a surebet":"Pega el texto de una surebet",
+"Paste your JSON here and it's injected directly into your account (saved the same way as the rest of the app). Accepts an object like":"Pega aquí tu JSON y se guarda directamente en tu cuenta (igual que el resto de la app). Acepta un objeto como",
+"Pays with fractional odds":"Paga con cuotas fraccionarias","Pending":"Pendientes","Pending to receive":"Pendiente de recibir","Per day this month":"Por día este mes","Pick / market (optional)":"Selección / mercado (opcional)","Pick a start and end day":"Elige día de inicio y de fin","Pick any day":"Elige un día",
+"Pick one category, or tick several to add them up in one card. A category includes its subcategories. Totals don't change.":"Elige una categoría, o marca varias para sumarlas en una tarjeta. Una categoría incluye sus subcategorías. Los totales no cambian.",
+"Pick where it lives — or just drag it onto another one in the sidebar.":"Elige dónde va — o arrástrala sobre otra en la barra lateral.","Place":"Lugar","Plain":"Liso","Profile (owner)":"Perfil (titular)","Profit":"Beneficio","Profit by date range":"Beneficio por fechas","Profit factor":"Profit factor","Profit if both win":"Beneficio si ganan las dos","Profit if only one wins":"Beneficio si solo gana una","Profit if this side wins":"Beneficio si gana este lado","Profit per month":"Beneficio por mes",
+"Promos":"Promos","ROI (normal only)":"ROI (solo normales)","ROI if it wins":"ROI si gana","Ready to settle":"Listas para liquidar","Refund (€)":"Reembolso (€)","Refund if it loses":"Reembolso si pierde","Register":"Registrar","Register another bet on this match":"Registrar otra apuesta en este partido","Register in pending":"Registrar en pendientes","Register middle":"Registrar middle","Register surebet":"Registrar surebet","Remove flag":"Quitar marca","Renta":"Renta",
+"Result":"Resultado","Result = what each bookmaker paid you minus what you staked there. In a surebet one bookmaker wins and the others lose, so single bookmakers swing. The total is bets only: Total Profit (Overview) also takes off costs and adds money that isn't in any bet.":"Resultado = lo que te pagó cada casa menos lo que apostaste en ella. En una surebet una casa gana y las demás pierden, así que cada casa por separado oscila. El total es solo de apuestas: el beneficio total (Bankroll) también resta costes y suma dinero que no está en ninguna apuesta.",
+"Result per day":"Resultado por día","Result ÷ staked (settled bets)":"Resultado ÷ apostado (apuestas liquidadas)","Return":"Retorno","Return on bankroll":"Rentabilidad sobre el bankroll","Reuse a pending bet":"Reutilizar una apuesta pendiente","Reuse one of your pending bets":"Reutiliza una de tus apuestas pendientes","Rounding":"Redondeo","Same as last":"Igual que la última","Same match under another name? Join them":"¿El mismo partido con otro nombre? Únelos",
+"Save":"Guardar","Save changes":"Guardar cambios","Save flag":"Guardar marca","Save to pending":"Guardar en pendientes","Saved stakes":"Stakes guardados","Score, stats, goals and cards of this match":"Marcador, estadísticas, goles y tarjetas de este partido","Search bookmaker…":"Buscar casa…","Search by odds or name… e.g. {#}":"Buscar por cuota o nombre… p. ej. {#}","Search event or bookmaker…":"Buscar evento o casa…","Search event…":"Buscar evento…","Search match, market or bookmaker…":"Buscar partido, mercado o casa…","Search match, pick or bookmaker…":"Buscar partido, selección o casa…","Search notes…":"Buscar notas…",
+"See it bookmaker by bookmaker ›":"Verlo casa por casa ›","See the details":"Ver los detalles","See this day":"Ver este día","Select a category to add a folder inside it":"Selecciona una categoría para añadir una carpeta dentro","Select a start and/or end date to see the profit for that period.":"Elige una fecha de inicio y/o fin para ver el beneficio de ese periodo.","Selections":"Selecciones",
+"Share of what you staked":"Parte de lo apostado","Should have ended — ready to settle":"Debería haber terminado — lista para liquidar","Show profit":"Mostrar beneficio","Sign in with Google":"Entrar con Google","Single bet, own money":"Apuesta simple, dinero propio","Software costs":"Costes de software","Split into one bet per bookmaker ⇄":"Separar en una apuesta por casa ⇄","Spreadsheet for Excel / Google Sheets (the day filter applies)":"Hoja para Excel / Google Sheets (se aplica el filtro de día)",
+"Stake is not returned — only net winnings count":"El stake no se devuelve — solo cuenta la ganancia neta","Staked":"Apostado","Staked: {#} € · Min. return: {#} €":"Apostado: {#} € · Retorno mín.: {#} €","Start":"Inicio","Start counting from":"Empezar a contar desde","Stats":"Estadísticas",
+"Stats bets where the official website and Opta disagree in your favour: claim them with a ready-made email":"Apuestas de estadísticas donde la web oficial y Opta discrepan a tu favor: reclámalas con un correo ya hecho",
+"Stats key":"Clave de estadísticas","Subtracted from monthly and total Profit · never from daily earnings":"Se resta del beneficio mensual y total · nunca de las ganancias diarias","Sum of implied probabilities":"Suma de probabilidades implícitas","Surebet profit":"Beneficio en surebets","Surebet profit ÷ what you staked on the settled ones ({#} €)":"Beneficio en surebets ÷ lo apostado en las liquidadas ({#} €)","Surebets got":"Surebets obtenido","Surebets locked in":"Surebets asegurado",
+"Surebets, middles, normal bets and freebets — any of them can be a combi":"Surebets, middles, apuestas normales y freebets, sueltas o combinadas","Synced with Google":"Sincronizado con Google","Tap for this month's details: wagered, freebets, best day, bookmakers":"Toca para ver el detalle del mes: apostado, freebets, mejor día, casas","Tap to mark this as the outcome that happened":"Toca para marcar este como el resultado que salió",
+"Tap: your bankroll, bookmaker by bookmaker":"Toca: tu bankroll, casa por casa","Tax return (Renta)":"Declaración de la renta","Tax return (Renta) · {#}":"Declaración de la renta · {#}","Team":"Equipo","Team or bookmaker":"Equipo o casa","Teams you don't want to bet on":"Equipos en los que no quieres apostar","Telegram inbox settings":"Ajustes de la bandeja de Telegram",
+"The data each league's official website shows, and which one each bookmaker settles with":"Los datos que muestra la web oficial de cada liga, y con cuáles liquida cada casa","The pitch behind the app · Auto: one per section":"El fondo de la app · Auto: uno por sección",
+"This month":"Este mes","This month's profit":"Beneficio de este mes","This year":"Este año","Tick · just a reminder, it changes nothing":"Marca · solo un recordatorio, no cambia nada",
+"Tip: after a calculation, \"☆ Save these stakes\" remembers them — next time those odds appear the stakes fill in by themselves.":"Consejo: tras un cálculo, «☆ Guardar estos stakes» los recuerda — la próxima vez que salgan esas cuotas, los stakes se rellenan solos.",
+"Title":"Título","To":"Hasta","To declare":"A declarar","Today":"Hoy","Total":"Total","Total Profit":"Beneficio total","Total bankroll":"Bankroll total","Total entries":"Total de apuestas","Total min. return":"Retorno mín. total","Total profit":"Beneficio total","Total return if it wins":"Retorno total si gana","Total stake":"Stake total","Total surebets":"Total de surebets","Track how your bankroll grows":"Sigue cómo crece tu bankroll",
+"Two lines, both can win":"Dos líneas, pueden ganar las dos","Type":"Tipo","Unused":"Sin uso","View":"Ver","Void":"Anulada","Wagered":"Apostado","Welcome bonus, verified account…":"Bono de bienvenida, cuenta verificada…","What your surebets guaranteed when you placed them, next to what they really paid":"Lo que tus surebets garantizaban al hacerlas, junto a lo que pagaron de verdad",
+"When":"Cuándo","When a bet on one of these teams reaches New bet, Telegram or Pending, you'll see":"Cuando una apuesta de uno de estos equipos llegue a Nueva apuesta, Telegram o Pendientes, verás",
+"Where you keep your winnings. Money moved here from a bookmaker is not counted twice; withdrawals ask whether they are an expense (lowers Profit) or personal use (doesn't).":"Donde guardas tus ganancias. El dinero que llega aquí desde una casa no se cuenta dos veces; las retiradas preguntan si son un gasto (baja el beneficio) o uso personal (no lo baja).",
+"Where you staked":"Dónde apostaste","Where your betting money is right now":"Dónde está tu dinero de apuestas ahora","Which bookmaker":"Qué casa","Who counts the stats":"Quién cuenta las estadísticas","Who uses what":"Quién usa qué","Why (optional)":"Motivo (opcional)","Win rate":"Win rate","Won":"Ganada","Worst day":"Peor día","Write here…":"Escribe aquí…","Yes, refund due":"Sí, toca reembolso","Yesterday":"Ayer","Yesterday · overdue":"Ayer · atrasada","You have no notes yet.":"Aún no tienes notas.","Your bankroll":"Tu bankroll",
+"Your bets, bookmakers and profit — synced across devices.":"Tus apuestas, casas y beneficio — sincronizados en todos tus dispositivos.","Your current run of green or red days":"Tu racha actual de días verdes o rojos","Your gambling result per calendar year, for the tax return":"Tu resultado de juego por año natural, para la declaración","Your money at work":"Tu dinero trabajando","Your own money on a single outcome":"Tu dinero en un solo resultado",
+"a bet you place just because — kept apart from your opportunity bets":"una apuesta por diversión — se cuenta aparte de las de oportunidad","all active":"todas activas","all optional":"todo opcional","all optional — you can just type the total odds":"todo opcional — puedes poner solo la cuota total","all your money":"todo tu dinero","average margin when placed":"margen medio al apostar","average per weekday, €":"media por día de la semana, €","bank accounts in Bookmakers":"cuentas bancarias en Bookmakers",
+"boosted odds from a promo: its profit counts apart, so your normal bets show their real profitability":"cuota mejorada de una promo: su beneficio cuenta aparte para que tus normales muestren su rentabilidad real","bookmaker":"casa","comes back when they settle":"vuelve al liquidarse","day":"día","gains − losses of the year":"ganancias − pérdidas del año","in the account":"en la cuenta","last today":"última hoy","last yesterday":"última ayer","last {#} days":"últimos {#} días","last {#} days ago":"última hace {#} días",
+"logged in the app {#} €":"apuntado en la app {#} €","matches the money":"cuadra con el dinero","min. {#} €":"mín. {#} €","no expiry":"sin caducidad","no freebets used":"sin freebets usadas","out − in + balance · tap one to edit":"salidas − entradas + saldo · toca una para editar","placed in profit":"apostadas en beneficio",
+"promo: lose and you get a freebet or cash back — added by itself when you mark the bet lost":"promo: si pierdes te dan una freebet o reembolso — se añade sola al marcar la apuesta perdida","ready to bet":"listo para apostar","return {#} €":"retorno {#} €","settled bets, your money":"apuestas liquidadas, tu dinero","several selections in one bet — type each one's odds, or just the total":"varias selecciones en una apuesta — pon la cuota de cada una o solo la total",
+"staked":"apostado","staked · result · ROI":"apostado · resultado · ROI","stays filled after each registration":"se mantiene tras cada registro","under {#} € · all fine":"menos de {#} € · todo bien","up · all bookmakers":"arriba · todas las casas","won · {#} of {#}":"ganadas · {#} de {#}",
+"{#} bets":"{#} apuestas","{#} bets ·":"{#} apuestas ·","{#} bookmakers down":"{#} casas abajo","{#} bookmakers up":"{#} casas arriba","{#} bookmakers ·":"{#} casas ·","{#} day":"{#} día","{#} days":"{#} días","{#} pending · {#} €":"{#} pendientes · {#} €","{#} placed":"{#} apostadas","{#} settled":"{#} liquidadas","{#} with bets · {#} € per day":"{#} con apuestas · {#} € por día","{#} won of {#}":"{#} ganadas de {#}",
+"{#} € free · {#} € in bets":"{#} € libres · {#} € en apuestas","{#} € in play ({#})":"{#} € en juego ({#})","{#} € staked":"{#} € apostados","{#} € withdrawn":"{#} € retirados","· {#} € staked":"· {#} € apostados","· {#}% of staked · {#} pending":"· {#} % de lo apostado · {#} pendientes",
+"— you can include just one of the two keys — or a plain array of surebets.":"— puedes incluir solo una de las dos claves — o una lista simple de surebets.","‹ Prev":"‹ Anterior","≈ {#}% a year at this pace":"≈ {#} % al año a este ritmo","☆ Save these stakes for these odds":"☆ Guardar estos stakes para estas cuotas","⛔ Blacklist":"⛔ Lista negra",
+"green days · {#} of {#}":"días verdes · {#} de {#}","green in a row":"verdes seguidos","the mark is what your average odds ({#}) need to break even":"la marca es lo que tu cuota media ({#}) necesita para no perder","{#} bets of {#} still pending ({#} €): that money is in the balance.":"{#} apuestas de {#} siguen pendientes ({#} €): ese dinero está en el saldo.",
+"e.g. paid the {#} shots leg as won, waiting for them to correct it":"p. ej. pagó como ganada la pata de {#} tiros, esperando a que lo corrijan","The most the result fell from a high point before recovering (drawdown). Tap: those days":"Lo máximo que cayó el resultado desde un máximo antes de recuperarse (drawdown). Toca: esos días",
+"Overdue":"Atrasadas","Today · overdue":"Hoy · atrasada","Pending":"Pendientes","Won":"Ganada","Lost":"Perdida","Void":"Anulada",
+"Jan":"ene","Feb":"feb","Mar":"mar","Apr":"abr","May":"may","Jun":"jun","Jul":"jul","Aug":"ago","Sep":"sept","Oct":"oct","Nov":"nov","Dec":"dic",
+"Mon":"lun","Tue":"mar","Wed":"mié","Thu":"jue","Fri":"vie","Sat":"sáb","Sun":"dom",
+"Pending:":"Pendiente:","Edit":"Editar","Undo":"Deshacer","Saved":"Guardado","Settle":"Liquidar","Resolve":"Liquidar","Mark":"Marcar","Cash out":"Cash out","Flag":"Marcar","Note":"Nota","Notes":"Notas","Delete":"Borrar","Copy":"Copiar","Open":"Abrir","Done":"Hecho","Back":"Atrás","OK":"Vale"
+};
+const I18N_ES_RX=[
+ [/^Delete this (.+?) from (.+)\?$/,'¿Borrar este $1 de $2?'],
+ [/^(\d+) bets? joined to (.+)$/,'$1 apuestas unidas a $2'],
+ [/^Saved · time updated on (\d+) other bets? of this match$/,'Guardado · hora actualizada en $1 apuestas más de este partido'],
+ [/^Placed (\d+) bets? in a category$/,'$1 apuestas colocadas en una categoría'],
+ [/^(.+) is already on your blacklist$/,'$1 ya está en tu lista negra'],
+ [/^(.+) added to your blacklist$/,'$1 añadido a tu lista negra'],
+ [/^(.+) removed from your blacklist$/,'$1 quitado de tu lista negra'],
+ [/^(.+): not limited$/,'$1: sin limitar'],
+ [/^(.+): bet credits used up$/,'$1: créditos de apuesta agotados'],
+ [/^(.+): (.+) € of bet credits$/,'$1: $2 € en créditos de apuesta'],
+ [/^(\d+) more of this match marked too$/,'$1 más de este partido marcadas también'],
+ [/^Linked to (.+)$/,'Vinculada a $1'],
+ [/^(\d+) bookmakers? set to 0 €$/,'$1 casas puestas a 0 €'],
+ [/^(.+) filled in — now the market and the odds$/,'$1 rellenado — ahora el mercado y las cuotas'],
+ [/^Middle saved(.*)$/,'Middle guardado$1'],[/^Saved(.+)$/,'Guardado$1'],
+ [/^Tap: sort the bookmakers from the lowest balance\. Bookmakers with less than your usual surebet stake \((.+?) €, the middle stake of your last (\d+) days\): (.*)$/,(m,a,d,l)=>'Toca: ordena las casas desde el saldo más bajo. Casas con menos que tu stake habitual de surebet ('+a+' €, el stake medio de tus últimos '+d+' días): '+(l==='none'?'ninguna':l)],
+ [/^(.*) · ends ~(\d+)h$/,'$1 · termina ~$2 h'],
+ [/^(.*) · overdue$/,'$1 · atrasada'],
+ [/^(.*) · ends ~$/,'$1 · termina ~'],
+ [/^✓ (.+) won — real profit$/,'✓ Ganó $1 — beneficio real'],
+ [/^(\S+) (\d+) Dec · overdue$/,'$1 $2 dic · atrasada'],
+ [/^Fill in (.+) · ends ~(\d+)h — then type the market and odds$/,'Rellenar $1 · termina ~$2 h — después escribe el mercado y las cuotas'],
+ [/^Copy everything from your last bet except the odds:\s*(.*)$/,'Copiar todo de tu última apuesta salvo las cuotas: $1'],
+ [/^Normal · (.+)$/,'Normal · $1'],
+ [/^(\d+) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(.*)$/,(m,d,mo,rest)=>d+' '+({Jan:'ene',Feb:'feb',Mar:'mar',Apr:'abr',May:'may',Jun:'jun',Jul:'jul',Aug:'ago',Sep:'sept',Oct:'oct',Nov:'nov',Dec:'dic'})[mo]+rest.replace(/ (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/g,(x,mm)=>' '+({Jan:'ene',Feb:'feb',Mar:'mar',Apr:'abr',May:'may',Jun:'jun',Jul:'jul',Aug:'ago',Sep:'sept',Oct:'oct',Nov:'nov',Dec:'dic'})[mm]).replace(' · ends ~',' · termina ~')],
+ [/^(January|February|March|April|May|June|July|August|September|October|November|December) (\d+)( profit)?$/,(m,mo,y,p)=>(p?'Beneficio de ':'')+({January:'enero',February:'febrero',March:'marzo',April:'abril',May:'mayo',June:'junio',July:'julio',August:'agosto',September:'septiembre',October:'octubre',November:'noviembre',December:'diciembre'})[mo]+' '+y],
+];
+// ══════════════════════════════════════════
+//  LANGUAGE: Spanish by default, English kept as the base text. Screen text is translated as it is drawn
+//  (exact phrases, phrases with numbers, and a few patterns). Data you type is never translated or changed.
+// ══════════════════════════════════════════
+const I18N_ON=APP_LANG==='es';
+const I18N_NUM=/(?<![A-Za-z\d])[-+−]?\d(?:[\d.,]*\d)?/g;
+const I18N_SKIP='script,style,textarea,input,select option[data-raw],[data-noi18n],[contenteditable="true"],.note-body,.nc-body';
+const I18N_MEMO=new Map();
+function i18nT(t){
+  if(!I18N_ON||!t)return t;
+  const hit=I18N_MEMO.get(t);if(hit!==undefined)return hit;
+  const out=i18nT0(t);if(I18N_MEMO.size>20000)I18N_MEMO.clear();I18N_MEMO.set(t,out);return out;
+}
+function i18nT0(t){
+  const m=t.match(/^(\s*)([\s\S]*?)(\s*)$/),core=m[2];if(!core||!/[A-Za-z]/.test(core))return t;
+  let r=I18N_ES[core];
+  if(r==null){const nums=core.match(I18N_NUM);if(nums){const k=core.replace(I18N_NUM,'{#}');const tp=I18N_ES[k];if(tp!=null){let i=0;r=tp.replace(/\{#\}/g,()=>nums[i++]);}}}
+  if(r==null){for(const [rx,to] of I18N_ES_RX){if(rx.test(core)){r=core.replace(rx,to);break;}}}
+  return r==null?t:m[1]+r+m[3];
+}
+function i18nNode(n){
+  if(n.nodeType===3){const p=n.parentElement;if(!p||p.closest(I18N_SKIP))return;const v=n.nodeValue,r=i18nT(v);if(r!==v)n.nodeValue=r;return;}
+  if(n.nodeType!==1||n.closest&&n.closest(I18N_SKIP)&&!/^(INPUT|TEXTAREA)$/.test(n.tagName))return;
+  for(const a of ['placeholder','title','aria-label']){const v=n.getAttribute&&n.getAttribute(a);if(v){const r=i18nT(v);if(r!==v)n.setAttribute(a,r);}}
+  if(/^(INPUT|TEXTAREA)$/.test(n.tagName))return;
+  if(n.tagName==='OPTION'){const v=n.textContent,r=i18nT(v);if(r!==v)n.textContent=r;return;}
+  const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let x;
+  while(x=w.nextNode()){if(x.nodeType===3)i18nNode(x);else{if(x.matches&&x.matches(I18N_SKIP)&&!/^(INPUT|TEXTAREA)$/.test(x.tagName))continue;for(const a of ['placeholder','title','aria-label']){const v=x.getAttribute(a);if(v){const r=i18nT(v);if(r!==v)x.setAttribute(a,r);}}}}
+}
+if(I18N_ON){
+  document.documentElement.lang='es';
+  const run=()=>{i18nNode(document.body);new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData')i18nNode(m.target);else if(m.type==='attributes')i18nNode(m.target);else m.addedNodes.forEach(i18nNode);}}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']});};
+  if(document.body)run();else document.addEventListener('DOMContentLoaded',run);
+  const _c=window.confirm.bind(window),_a=window.alert.bind(window),_p=window.prompt.bind(window);
+  const tm=s=>typeof s==='string'?s.split('\n').map(i18nT).join('\n'):s;
+  window.confirm=m=>_c(tm(m));window.alert=m=>_a(tm(m));window.prompt=(m,d)=>_p(tm(m),d);
+}
+
+
 // ══════════════════════════════════════════
 //  STORE — Firestore-backed
 // ══════════════════════════════════════════
@@ -5381,7 +5738,7 @@ function dataYears(){
 function dtPersList(){const cy=todayLocalISO().slice(0,4);return DT_PERS.slice(0,2).concat(dataYears().filter(x=>x!==cy).map(x=>['y'+x,x]),DT_PERS.slice(2));}
 const isDtPer=v=>DT_PERS.some(p=>p[0]===v)||/^y\d{4}$/.test(v||'');
 function dtChipsHtml(cur,attr){return dtPersList().map(([k,l])=>`<button class="bkb-chip${cur===k?' on':''}" ${attr}="${k}">${l}</button>`).join('');}
-function dtDayLabel(d){return new Date(d+'T00:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+function dtDayLabel(d){return new Date(d+'T00:00:00').toLocaleDateString(APP_LOC_D,{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
 const dtCatColor=k=>(PROFIT_CATS.find(x=>x[0]===k)||[])[2]||'#999';
 // result over time inside the period: a bar per day (≤ 45 days), per week (≤ 30 weeks) or per month. A bar opens its own details.
 function dtBuckets(days,from,to){
@@ -5426,7 +5783,7 @@ function dashHtml(rows,s,o){
       <div class="th-pace st-pace">
         ${it('ROI',pc(s.roi),'settled bets, your money',cl(s.roi||0),o.sheet?'':'statROI')}
         ${it('Wagered',eur(s.cash),s.free?`${eur(s.cash+s.free)} with freebets`:'no freebets used','',o.sheet?'':'statWagered')}
-        ${it('Bets',s.n.toLocaleString('en-US'),s.open?`${s.open} pending · ${eur(s.openStake)}`:'all settled')}
+        ${it('Bets',s.n.toLocaleString(APP_LOC_N),s.open?`${s.open} pending · ${eur(s.openStake)}`:'all settled')}
       </div></div>${o.oneDay?'':dtChartHtml(dtBuckets(s.days,o.from,o.to))}</div></div>`;
   // ── by type: share of what you staked + a row per type
   const cats=DT_CATS.filter(([k])=>s.cat[k].n),tot=s.cash+s.free||1;
@@ -5487,7 +5844,7 @@ function dashHtml(rows,s,o){
   const kv=(l,v,c='',id='')=>`<div class="st-kv"><span>${l}</span><b class="${c}"${id?` id="${id}"`:''}>${v}</b></div>`;
   const cards=[];const idf=x=>o.sheet?'':x;
   if(s.sb.n||s.sb.voids){const b=s.sb,m=b.mN?b.mSum/b.mN:null,inP=b.mN?b.mPos/b.mN*100:null;
-    cards.push(`<div class="card st-card st-focus" style="--c:${dtCatColor('surebet')}"><div class="ch"><span class="ct"><i class="pc-dot"></i>Surebets</span><span class="st-hint">${b.n.toLocaleString('en-US')} placed</span></div><div class="cb">
+    cards.push(`<div class="card st-card st-focus" style="--c:${dtCatColor('surebet')}"><div class="ch"><span class="ct"><i class="pc-dot"></i>Surebets</span><span class="st-hint">${b.n.toLocaleString(APP_LOC_N)} placed</span></div><div class="cb">
       <div class="st-big"><b class="${cl(m||0)}"${o.sheet?'':' id="statAvgCLV"'}>${m==null?'—':pc(m,2)}</b><span>average margin when placed</span></div>
       ${meter(inP,'var(--green)')}<div class="st-mlab"><span${o.sheet?'':' id="statBeatCLV"'}>${inP==null?'—':fmt(inP,0)+'%'}</span> placed in profit${b.mN&&b.mN-b.mPos?` · ${b.mN-b.mPos} at a small loss`:''}</div>
       ${kv('Average stake',b.n?fmt(b.stake/b.n,0)+' €':'—','',idf('statAvgBet'))}${kv('Average profit per surebet',b.setN?sg(b.setPl/b.setN):'—',b.setN?cl(b.setPl/b.setN):'',idf('statAvgSb'))}${b.voids?kv('Voided',b.voids):''}</div></div>`);}
@@ -5919,11 +6276,11 @@ function legRes(l,fb,withSels){
 function fractionLabel(house,odd){if(!(odd>1)||!isFractionalHouse(house))return '';const f=fractionFor(odd);return f?(Math.floor(f.v*10000)/10000).toFixed(4).replace(/0+$/,''):'';}
 // one shared formatter per number of decimals: toLocaleString builds a new one on every call, which made long lists slow
 const _nf=new Map();
-function fmt(n,d=2){let f=_nf.get(d);if(!f){f=new Intl.NumberFormat('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});_nf.set(d,f);}let v=Number(n);if(Math.abs(v)<0.5*Math.pow(10,-d))v=0;return f.format(v);} // never '-0.00'
+function fmt(n,d=2){let f=_nf.get(d);if(!f){f=new Intl.NumberFormat(APP_LOC_N,{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:APP_LANG==='es'?'always':true});_nf.set(d,f);}let v=Number(n);if(Math.abs(v)<0.5*Math.pow(10,-d))v=0;return f.format(v);} // never '-0.00'
 function hourOnly(t){return t&&/^\d{1,2}/.test(t)?String(parseInt(t,10)).padStart(2,'0')+':00':'';}
 function esc(s){return(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function catName(id){if(!id)return'';const c=D.categories.find(x=>x.id===id);return c?c.name:'';}
-const _dfShort=new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric'}),_dfMemo=new Map();
+const _dfShort=new Intl.DateTimeFormat(APP_LOC_D,{day:'2-digit',month:'short',year:'numeric'}),_dfMemo=new Map();
 function fmtDate(d){if(!d)return '';let r=_dfMemo.get(d);if(r==null){r=_dfShort.format(new Date(d+'T00:00:00'));if(_dfMemo.size>5000)_dfMemo.clear();_dfMemo.set(d,r);}return r;}
 
 // ══════════════════════════════════════════
@@ -7155,7 +7512,7 @@ function bankrollCardHtml(all){
         <small>bets ${sg(bets)}${corr?` · balance corrections ${sg(corr)}`:''}${exp?` · bank expenses ${sg(exp)}`:''}${cost?` · monthly costs ${sg(cost)}`:''}${sw?` · software ${sg(sw)}`:''}</small></span><b>${sg(sinceSum)}</b></div>
       ${Math.abs(gap)>=0.005?`<div class="br-row"><span>Not in bets <small>bookmakers' real money minus what your bets and costs say</small></span><b>${sg(gap)}</b></div>`:''}
       <div class="br-row br-tot"><span>= Total profit</span><b class="${total>=0?'pos':'neg'}">${sg(total)}</b></div>
-      <div class="br-sub"><b>Your money since you started</b> <small>(${started.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})} ${started.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})})</small></div>
+      <div class="br-sub"><b>Your money since you started</b> <small>(${started.toLocaleDateString(APP_LOC_D,{day:'2-digit',month:'short'})} ${started.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})})</small></div>
       <div class="br-row"><span>Bankroll now <small>all bookmakers + bank, including money in pending bets</small></span><b>${fmt(now)} €</b></div>
       <div class="br-row"><span>− Bankroll when you started</span><b>${fmt(t.b0||0)} €</b></div>
       ${Math.abs(drawn)>=0.005?`<div class="br-row"><span>+ Taken out for personal use <small>doesn't lower your profit</small></span><b>${fmt(drawn)} €</b></div>`:''}
@@ -8275,7 +8632,7 @@ function convAfter(msg,undo){
 // ══════════════════════════════════════════
 function fmtCompact(n){
   const abs=Math.abs(n||0);
-  if(abs>=1000)return(n/1000).toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1})+'k';
+  if(abs>=1000)return(n/1000).toLocaleString(APP_LOC_N,{minimumFractionDigits:1,maximumFractionDigits:1})+'k';
   return fmt(n||0,0);
 }
 function emptyStateHtml(msg){
@@ -8415,7 +8772,7 @@ function pendDayLabel(iso){
   if(isNaN(d))return iso;
   const o={weekday:'short',day:'numeric',month:'short'};
   if(d.getFullYear()!==new Date().getFullYear())o.year='numeric';
-  return d.toLocaleDateString('en-GB',o);
+  return d.toLocaleDateString(APP_LOC_D,o);
 }
 // the estimated end (date + "ends ~" time) has already passed → it can be settled
 function pendEnded(item){
@@ -8510,7 +8867,7 @@ function pendTimeHtml(item,withDate,kind,st){
   const ended=pendEnded(item);
   st=st||pendStart(kind||(item.legs?'sb':'nm'),item);
   const t=pendStartLabel(st);
-  const d=withDate&&item.date?new Date(item.date+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';
+  const d=withDate&&item.date?new Date(item.date+'T00:00:00').toLocaleDateString(APP_LOC_D,{day:'numeric',month:'short'}):'';
   const label=[d,t].filter(Boolean).join(' ')||'—';
   return `<span class="pc-time${ended?' done':''}" title="${ended?'Should have ended — ready to settle':st&&st.real?'Kick-off (ESPN)':'Estimated kick-off'}">${ended?PEND_IC.check:''}${label}</span>`;
 }
@@ -8553,7 +8910,7 @@ function pendCompactHtml(kind,item,tw){
   if(kind==='wd'){
     const w=item;
     return `<div class="pc-row wd">
-      <span class="pc-time">${w.date?new Date(w.date+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'—'}</span>
+      <span class="pc-time">${w.date?new Date(w.date+'T00:00:00').toLocaleDateString(APP_LOC_D,{day:'numeric',month:'short'}):'—'}</span>
       <div class="pc-ev"><b>Withdrawal – ${esc(w.casaName)}</b><span class="pc-sub">${w.dest||'Bookmaker'} ${wdAgeHtml(w.date)}</span></div>
       <span class="pc-profit">${fmt(w.amount)} €</span>
       <div class="pc-legs"><button class="btn-reject pc-act" data-cancel-wd="${w.cid}:${w.hid}" title="Cancel this withdrawal: the money goes back to ${esc(w.casaName)}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>Cancel</button><button class="btn-accept pc-act" data-confirm-wd="${w.cid}:${w.hid}">${PEND_IC.check}Confirm received</button></div>
@@ -8655,7 +9012,7 @@ function pendBoardMatch(group,tw,withDate){
   const ended=group.every(x=>pendEnded(x.item));
   let st=null;group.forEach(x=>{const s=pendStart(x.kind,x.item);if(s&&(!st||(s.real&&!st.real)||(s.real===st.real&&s.m<st.m)))st=s;});
   const t=pendStartLabel(st);
-  const d=withDate&&first.date?new Date(first.date+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';
+  const d=withDate&&first.date?new Date(first.date+'T00:00:00').toLocaleDateString(APP_LOC_D,{day:'numeric',month:'short'}):'';
   const mx=group.find(x=>mxOk(x.item)),mxk=mx?mx.kind+':'+mx.item.id:'';
   const jk=(first.date||'')+'|'+matchName(first.event||'');
   return `<section class="pb-match${isLive?' lv-on':''}">
@@ -8836,7 +9193,7 @@ function pendWdFullHtml(w){
 }
 // one line for several withdrawals of the same bookmaker and day
 function pendWdGroupHtml(g){
-  const open=pendWdOpen.has(g.key),day=g.date?new Date(g.date+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'—';
+  const open=pendWdOpen.has(g.key),day=g.date?new Date(g.date+'T00:00:00').toLocaleDateString(APP_LOC_D,{day:'numeric',month:'short'}):'—';
   const sub=`${g.dest||'several destinations'} · ${open?'tap to close':'tap to see them'}`;
   const btns=`<button class="btn-void pc-act" data-wdg-toggle="1">${open?'Hide':'Show'} ${g.n}</button><button class="btn-accept pc-act" data-confirm-wdg="${esc(g.key)}" title="Confirm the ${g.n} withdrawals at once"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Confirm all</button>`;
   if(pendView==='compact')return `<div class="pc-row wd wdg${open?' open':''}" data-wdg="${esc(g.key)}" role="button" tabindex="0" aria-expanded="${open}">
@@ -11501,7 +11858,7 @@ function renderMatchPicks(){
   ['q-mpick','nf-mpick'].forEach(id=>{const el=document.getElementById(id);if(!el)return;
     if(!L.length){el.innerHTML='';return;}
     const today=todayISO();
-    el.innerHTML=`<span class="mp-l">${id==='nf-mpick'&&nfIsCombi()?'Add a selection on a match you have:':'Add to a match you have:'}</span>`+L.slice(0,max).map(m=>{const it=m.item,t=it.time?String(parseInt(it.time,10)).padStart(2,'0')+'h':'',d=it.date&&it.date!==today?new Date(it.date+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'';
+    el.innerHTML=`<span class="mp-l">${id==='nf-mpick'&&nfIsCombi()?'Add a selection on a match you have:':'Add to a match you have:'}</span>`+L.slice(0,max).map(m=>{const it=m.item,t=it.time?String(parseInt(it.time,10)).padStart(2,'0')+'h':'',d=it.date&&it.date!==today?new Date(it.date+'T00:00:00').toLocaleDateString(APP_LOC_D,{day:'numeric',month:'short'}):'';
       return `<button type="button" class="mp-chip" data-mpick="${esc(m.k)}" style="--mc:${matchHue(it.event)}" title="Fill in ${esc(it.event)}${d?' · '+d:''}${t?' · ends ~'+t:''} — then type the market and odds"><i></i><b>${esc(it.event)}</b>${[d,t].filter(Boolean).length?`<small>${[d,t].filter(Boolean).join(' ')}</small>`:''}${m.n>1?`<span class="mp-n">${m.n}</span>`:''}</button>`;}).join('')
       +(L.length>6?`<button type="button" class="mp-more" data-mpick-all>${mpickAll?'Fewer':'+'+(L.length-6)+' more'}</button>`:'');
   });
@@ -13400,7 +13757,7 @@ function mxRender(){
   // hero
   const T=M?M.teams:[{name:parts[0]},{name:parts[1]}];
   const status=!M?(c.busy?'Looking for the match…':''):M.st==='in'?`<span class="lv-tag"><i class="lv-dot"></i>LIVE${M.clock?' '+esc(M.sport==='tennis'?'Set '+Math.max(T[0].ls.length,1):M.clock):''}</span>`:
-    M.st==='post'?`<span class="mx-st">${M.bad?esc(M.clock||'Stopped'):'Finished'}</span>`:`<span class="mx-st">${!isNaN(M.start)?new Date(M.start).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Not started'}</span>`;
+    M.st==='post'?`<span class="mx-st">${M.bad?esc(M.clock||'Stopped'):'Finished'}</span>`:`<span class="mx-st">${!isNaN(M.start)?new Date(M.start).toLocaleString(APP_LOC_D,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'Not started'}</span>`;
   const big=M&&M.sport!=='tennis'&&M.st!=='pre'&&T[0].score!=null?`<div class="mx-score">${T[0].score}<i>–</i>${T[1].score}</div>`:M&&M.sport==='tennis'&&M.st!=='pre'?`<div class="mx-score">${T[0].ls.filter((x,k)=>arSetDone(x.v,(T[1].ls[k]||{}).v)&&x.v>(T[1].ls[k]||{}).v).length}<i>–</i>${T[1].ls.filter((x,k)=>arSetDone(x.v,(T[0].ls[k]||{}).v)&&x.v>(T[0].ls[k]||{}).v).length}</div>`:`<div class="mx-score mx-vs">vs</div>`;
   h+=`<div class="total-hero mx-hero"><div class="mx-top"><span>${esc(M&&M.league||'')}</span>${status}</div>
     <div class="mx-teams"><div class="mx-team">${logo(T[0])}<b>${esc(T[0].name||parts[0])}</b>${T[0].rec?`<small>${esc(T[0].rec)}</small>`:''}</div>${big}<div class="mx-team">${logo(T[1])}<b>${esc(T[1].name||parts[1])}</b>${T[1].rec?`<small>${esc(T[1].rec)}</small>`:''}</div></div>`;
@@ -13464,7 +13821,7 @@ function mxRender(){
         M.lineups.map((L,i)=>L?`<div><div class="mx-tn">${esc(T[i].name)}</div>${L.xi.map(pl).join('')}${L.subs.length?`<div class="mx-bench">Bench</div>${L.subs.map(pl).join('')}`:''}</div>`:'<div></div>').join('')+`</div></details>`;
     }
   }
-  h+=`<div class="bks-note st-note mx-foot"><span>${M?`Data from ${M.src}${M.venue?' · '+esc(M.venue):''}${M.att?' · '+Number(M.att).toLocaleString('en-US')+' fans':''}`:''}</span><span>${c.at?'Updated '+new Date(c.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+(M&&M.st==='in'?(c.af?' · new data every 20 min at most, to save requests':' · every minute'):''):''}${M&&!c.busy?` <button class="btn-s" ${c.af?'data-mx-af':'data-mx-retry'}>Refresh</button>`:c.busy&&M?' <i class="mx-spin"></i>':''}</span></div>`;
+  h+=`<div class="bks-note st-note mx-foot"><span>${M?`Data from ${M.src}${M.venue?' · '+esc(M.venue):''}${M.att?' · '+Number(M.att).toLocaleString(APP_LOC_N)+' fans':''}`:''}</span><span>${c.at?'Updated '+new Date(c.at).toLocaleTimeString(APP_LOC_D,{hour:'2-digit',minute:'2-digit'})+(M&&M.st==='in'?(c.af?' · new data every 20 min at most, to save requests':' · every minute'):''):''}${M&&!c.busy?` <button class="btn-s" ${c.af?'data-mx-af':'data-mx-retry'}>Refresh</button>`:c.busy&&M?' <i class="mx-spin"></i>':''}</span></div>`;
   const body=document.getElementById('mx-body'),y=body.scrollTop;
   const open=body.querySelector('.mx-lu')&&body.querySelector('.mx-lu').open;
   body.innerHTML=h;body.scrollTop=y;if(open&&body.querySelector('.mx-lu'))body.querySelector('.mx-lu').open=true;
@@ -15102,6 +15459,9 @@ function applyTheme(){
   document.querySelectorAll('.th-opts').forEach(o=>{o.innerHTML=THEMES.map(([k,l,ic])=>`<button type="button" class="th-opt${themePick===k?' on':''}" data-theme-set="${k}" aria-pressed="${themePick===k}">${ic}${l}</button>`).join('');});
   if(typeof curPage!=='undefined'&&curPage==='profit'&&typeof renderProfit==='function')try{renderProfit();}catch(e){}
 }
+
+document.querySelectorAll('[data-lang-set]').forEach(b=>b.classList.toggle('on',b.dataset.langSet===APP_LANG));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang-set]');if(!b)return;e.stopPropagation();if(b.dataset.langSet===APP_LANG)return;try{localStorage.setItem('sb_lang',b.dataset.langSet);}catch(err){}location.reload();},true);
 if(themeMQ&&themeMQ.addEventListener)themeMQ.addEventListener('change',()=>{if(themePick==='system')applyTheme();});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-theme-set]');if(!b)return;e.stopPropagation();themePick=b.dataset.themeSet;try{localStorage.setItem('sb_theme',themePick);}catch(err){}applyTheme();},true);
 applyTheme();
