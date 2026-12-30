@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Each person only reaches their own folder: users/<email with @ and . turned into _>
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null
+        && request.auth.token.email_verified == true
+        && userId == request.auth.token.email.lower().replace('[@.]', '_');
+    }
+    // Everything else (bot state, etc.) is closed to the app; GitHub Actions use the admin key, which skips rules.
+  }
+}
