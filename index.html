@@ -3550,6 +3550,17 @@ input[type=date],input[type=time]{color-scheme:dark}
 .mv-r.pend{opacity:.85}
 @media(max-width:1100px){.mv-ks{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:820px){.mv-sel select,.mv-sel input,.mv-dates input{font-size:16px}.mv-sel select,.mv-sel input{flex:1 1 calc(50% - 8px);max-width:none}.mv-ks{grid-template-columns:repeat(2,minmax(0,1fr))}.mv-r{grid-template-columns:58px minmax(0,1fr) auto;padding:10px 12px;gap:10px}.mv-k b{font-size:17px}}
+
+/* ── Phase 6: comfortable touch targets on phones (visual size unchanged where it matters) ── */
+@media(max-width:820px){
+  .rpb,.stk-chip,.win-btn,.bks-per button,.mv-per button{min-height:36px}
+  .cb-tg,.sp-tg,#catAddBtn,#notaFolderAddBtn,.cat2-add,.link-btn{position:relative}
+  .cb-tg::after,.sp-tg::after,#catAddBtn::after,#notaFolderAddBtn::after,.cat2-add::after,.link-btn::after{content:'';position:absolute;inset:-8px}
+  .bk-tick{position:relative}
+  .bk-tick::before{content:'';position:absolute;inset:-10px}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+  button,a,[role=button],select,label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+}
 </style>
 </head>
 <body>
