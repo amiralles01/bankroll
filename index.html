@@ -3750,6 +3750,16 @@ html[data-theme="light"] .cal-cell.cal-pos .cal-amt{color:color-mix(in srgb,var(
 html[data-theme="light"] .cal-cell.cal-neg .cal-amt{color:color-mix(in srgb,var(--red) 80%,var(--text))}
 .q-bar-info{color:var(--muted)!important}
 html[data-theme="light"] .q-bar-info .pos{color:color-mix(in srgb,var(--green) 80%,var(--text))}
+/* ── v6 · Fase 5: bookmakers ── */
+.bk-tile::before{display:none}
+.bk-tile{border:1px solid var(--border);box-shadow:none;transition:border-color .15s,box-shadow .15s,transform .15s}
+@media(hover:hover){.bk-tile:hover{transform:none;border-color:var(--border2);box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 16px -6px rgba(16,24,40,.12)}}
+.bkt-bal{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.bk-tile.zer .bkt-bal{color:var(--muted)}
+.bkt-bar{left:12px;right:12px;bottom:8px;height:4px;border-radius:99px;background:var(--sunken)}
+.bkt-bar i{background:var(--accent);border-radius:99px}
+.bk-tile{padding-bottom:20px}
+@media(max-width:600px){#casasStats{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px}#casasStats .sl2{white-space:normal}#casasStats .sv2{font-size:20px}}
 </style>
 </head>
 <body>
@@ -4561,6 +4571,55 @@ html[data-theme="light"] .q-bar-info .pos{color:color-mix(in srgb,var(--green) 8
 
 <script>
 const I18N_ES={
+"+ Deposit":"+ Depositar",
+"− Withdraw":"− Retirar",
+"Add deposit":"Añadir depósito",
+"All types":"Todos los tipos",
+"Date of the last bet placed here":"Fecha de la última apuesta hecha aquí",
+"Day":"Día",
+"E.g. only football, odds cut":"P. ej. solo fútbol, cuotas recortadas",
+"First month it was paid":"Primer mes que se pagó",
+"Flag it (bookmaker error, may be re-settled…)":"Márcala (error de la casa, puede re-liquidarse…)",
+"From ING":"Desde ING",
+"From this month":"Desde este mes",
+"From your pocket":"De tu bolsillo",
+"History":"Historial",
+"In pending bets ({#})":"En apuestas pendientes ({#})",
+"Leaves the bankroll — Profit unchanged":"Sale del bankroll — el beneficio no cambia",
+"Limited?":"¿Limitada?",
+"Mark as limited":"Marcar como limitada",
+"Max stake now (optional)":"Stake máximo ahora (opcional)",
+"Monthly costs":"Costes mensuales",
+"Monthly costs — charged to Profit every month on the day you choose":"Costes mensuales — se cargan al beneficio cada mes el día que elijas",
+"Move it to the Unused list (it stays there until you bring it back)":"Pasarla a la lista Sin uso (se queda ahí hasta que la recuperes)",
+"Move to Unused":"Pasar a Sin uso",
+"Moves money from your bank — Profit unchanged":"Mueve dinero desde tu banco — el beneficio no cambia",
+"New money in — Profit unchanged":"Dinero nuevo — el beneficio no cambia",
+"Pending transfer":"Transferencia pendiente",
+"Received from bookmakers":"Recibido de las casas",
+"Set balance":"Ajustar saldo",
+"Stays in your bankroll — Profit unchanged":"Se queda en tu bankroll — el beneficio no cambia",
+"Taken out for personal use":"Sacado para uso personal",
+"Tap to type the real totals from the bookmaker's website":"Toca para escribir los totales reales de la web de la casa",
+"The result of the bets you logged here":"El resultado de las apuestas que apuntaste aquí",
+"To ING":"A ING",
+"To personal use":"A uso personal",
+"Withdrawn":"Retirado",
+"Won · Lost":"Ganadas · Perdidas",
+"all time":"todo el historial",
+"balance":"saldo",
+"count against Profit":"cuentan contra el beneficio",
+"doesn't lower Profit":"no baja el beneficio",
+"matches Bet results":"cuadra con los resultados",
+"out − in + balance":"salidas − entradas + saldo",
+"Withdrawn {#} − deposited {#} + balance {#} + pending {#}: what your bets here really made you, logged or not. Hacienda counts it without the others' part.":"Retirado {#} − depositado {#} + saldo {#} + pendiente {#}: lo que de verdad te han dado tus apuestas aquí, apuntadas o no. Hacienda lo cuenta sin la parte de otros.",
+"Mayor stake":"Mayor stake",
+"Deposit":"Depositar",
+"Withdraw":"Retirar",
+"Deposited":"Depositado",
+"Confirm received":"Confirmar recibido",
+"Limited":"Limitada",
+"Unused":"Sin uso",
 "Outcome {#}: odds missing or not above {#}":"Resultado {#}: falta la cuota o no es mayor que {#}",
 "Outcome {#}: stake missing":"Resultado {#}: falta el stake",
 "Outcome {#}: no bookmaker":"Resultado {#}: sin casa",
@@ -4858,6 +4917,11 @@ const I18N_ES={
 "Pending:":"Pendiente:","Edit":"Editar","Undo":"Deshacer","Saved":"Guardado","Settle":"Liquidar","Resolve":"Liquidar","Mark":"Marcar","Cash out":"Cash out","Flag":"Marcar","Note":"Nota","Notes":"Notas","Delete":"Borrar","Copy":"Copiar","Open":"Abrir","Done":"Hecho","Back":"Atrás","OK":"Vale"
 };
 const I18N_ES_RX=[
+ [/^Did (.+) limit your stakes\?$/,'¿$1 te ha limitado los stakes?'],
+ [/^Every bet at (.+)$/,'Todas las apuestas en $1'],
+ [/^From (.+)$/,'Desde $1'],[/^To (.+)$/,'A $1'],
+ [/^last bet (today|yesterday|(\d+) days ago) · (\d+) this month$/,(m,w,d,n)=>'última apuesta '+(w==='today'?'hoy':w==='yesterday'?'ayer':'hace '+d+' días')+' · '+n+' este mes'],
+ [/^last bet (today|yesterday|(\d+) days ago)$/,(m,w,d)=>'última apuesta '+(w==='today'?'hoy':w==='yesterday'?'ayer':'hace '+d+' días')],
  [/^Outcome (\d+): "(.+)" is not in Bookmakers$/,'Resultado $1: «$2» no está en Bookmakers'],
  [/^"(.+)" is not in Bookmakers$/,'«$1» no está en Bookmakers'],
  [/^Delete this (.+?) from (.+)\?$/,'¿Borrar este $1 de $2?'],
