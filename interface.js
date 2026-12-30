@@ -80,3 +80,22 @@ for (const id of ['m-odd','m-stake']) {
   input.addEventListener('input',()=>check(false));
   new MutationObserver(()=>check(false)).observe(document.getElementById('addModal'),{attributes:true,attributeFilter:['style']});
 }
+const ledgerFold = document.querySelector('.ledger-fold');
+function showTools(open) {
+  ledgerFold.setAttribute('aria-expanded',String(open));
+}
+showTools(false);
+ledgerFold.addEventListener('click',()=>showTools(ledgerFold.getAttribute('aria-expanded')!=='true'));
+new MutationObserver(()=>{
+  if(document.querySelector('.ledger-fold ~ .ni.active')) showTools(true);
+}).observe(ledgerFold.parentElement,{subtree:true,attributes:true,attributeFilter:['class']});
+document.querySelectorAll('.book-filter').forEach(button=>{
+  button.addEventListener('click',()=>{
+    button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')!=='true'));
+  });
+});
+document.getElementById('betsDays').addEventListener('click',e=>{
+  if(e.target.id==='betsDayPick' && e.target.showPicker){
+    try { e.target.showPicker(); } catch { /* use the browser's own date control */ }
+  }
+});

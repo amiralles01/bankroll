@@ -4,7 +4,7 @@ La primera lectura responde cuánto tengo, cuánto queda disponible y qué parte
 
 ## Sistema
 
-- Manrope para importes destacados y títulos. IBM Plex Sans para controles y datos. Las fuentes latinas se sirven localmente desde fonts con licencias OFL.
+- IBM Plex Sans para títulos, controles e importes, con cifras tabulares en las columnas financieras. La fuente se sirve localmente con licencia OFL.
 - En bankroll.css, reutilizar --bg, --raised, --text, --muted, --accent y --border. Reservar --green y --red para el resultado firmado. En el mapa, el color identifica el evento y el subrayado señala la selección.
 - Usar superficies continuas y separadores solo entre grupos distintos. Reservar paneles elevados para edición contextual. Mantener el saldo alineado con los importes de detalle y utilizar cifras tabulares.
 - En escritorio el inspector comparte el campo visual con la selección. En móvil se coloca inmediatamente debajo y conserva la selección al girar el dispositivo.
@@ -12,7 +12,7 @@ La primera lectura responde cuánto tengo, cuánto queda disponible y qué parte
 
 ## Posiciones
 
-positions.js consume registros visibles, sin escribirlos. Prioriza importes mayores y limita el mapa a tres eventos por página. El subtotal de página se distingue del saldo global. Las líneas discontinuas indican selecciones sin inversión monetaria. Los importes de apuestas gratuitas y las partes ya cobradas se excluyen del dinero en juego.
+positions.js consume registros visibles, sin escribirlos. Ordena por fecha y hora y ofrece una lista con detalle y un mapa alternativo de tres eventos por página. El subtotal de página se distingue del saldo global. Las líneas discontinuas indican selecciones sin inversión monetaria. Los importes de apuestas gratuitas y las partes ya cobradas se excluyen del dinero en juego.
 
 Los escenarios usan nmShownProfit, sbResultProfit y coPartProfit. Son estimaciones condicionadas al resultado indicado. Una apuesta combinada o un middle puede tener condiciones adicionales. No inferir un beneficio garantizado a partir de un escenario. Si los importes del libro de cuentas difieren, conservar la conciliación visible.
 
