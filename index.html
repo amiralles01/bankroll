@@ -3791,6 +3791,24 @@ html[data-theme="light"] .q-bar-info .pos{color:color-mix(in srgb,var(--green) 8
 .total-hero .th-sub-label{display:inline-flex;align-items:center;gap:6px}
 .mc-head{flex-wrap:wrap;row-gap:4px}
 @media(max-width:600px){.mc-month{white-space:normal;flex-wrap:wrap}}
+/* ── v6 · Fase 9: riesgo y control ── */
+.rk header{gap:10px}.rk header small{margin-right:auto}
+.rk-goal{display:flex;flex-direction:column;gap:8px;padding:4px 0 14px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.rk-goal.empty{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;color:var(--muted);font-size:13.5px}
+.rk-gh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.rk-gh span{font-size:13px;color:var(--muted)}.rk-gh b{font-size:20px;font-variant-numeric:tabular-nums}.rk-gh small{color:var(--muted);font-size:12.5px;margin-right:auto}
+.rk-gbar{height:8px;border-radius:99px;background:var(--sunken);overflow:hidden}.rk-gbar i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.rk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.rk-r{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0}
+.rk-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:var(--green)}
+.rk-r.warn .rk-dot{background:var(--amber,var(--yellow))}.rk-r.bad .rk-dot{background:var(--red)}
+.rk-r.warn{border-color:color-mix(in srgb,var(--amber,var(--yellow)) 35%,var(--border))}.rk-r.bad{border-color:color-mix(in srgb,var(--red) 35%,var(--border))}
+.rk-i{flex:1;min-width:0;display:flex;flex-direction:column}.rk-i b{font-size:13.5px;font-weight:650}.rk-i span{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk-v{font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media print{html.print-dash body *{visibility:hidden}html.print-dash #dashBox,html.print-dash #dashBox *{visibility:visible}
+ html.print-dash #dashBox{position:absolute;left:0;top:0;width:100%}html.print-dash .df,html.print-dash .dash-acts,html.print-dash .dlink,html.print-dash .dh-btn,html.print-dash .dtip{display:none!important}
+ html.print-dash .dcard{break-inside:avoid;box-shadow:none}html.print-dash{background:#fff}
+ html.print-dash .dash-kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}html.print-dash .dk{grid-column:auto!important}html.print-dash .dk-v{font-size:22px!important}
+ html.print-dash .dash-act{grid-template-columns:repeat(2,minmax(0,1fr))!important}html.print-dash .dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}html.print-dash .dcard.wide{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -15501,6 +15519,7 @@ function renderDash(){
     <div class="dash-sum">Mostrando <b>${m.n}</b> apuestas de ${esc(r.label)}${dashF.bk?` en <b>${esc(((D.casas||[]).find(x=>String(x.id)===String(dashF.bk))||{}).name||'')}</b>`:''} · resultado <b class="${dCls(m.R)}">${dSign(m.R)}</b></div>
     ${dashActivityHtml(g)}
     <div class="dash-grid">
+      ${riskHtml(g)}
       <section class="dcard wide"><header><h3>Evolución</h3><div class="dseg" role="group"><button type="button" class="${dashEvo==='profit'?'on':''}" data-devo="profit">Beneficio acumulado</button><button type="button" class="${dashEvo==='br'?'on':''}" data-devo="br">Bankroll</button></div></header>${evo}</section>
       <section class="dcard"><header><h3>Beneficio diario</h3><small>${lastDays.length<m.days.length?'últimos 60 días con apuestas':'días con apuestas liquidadas'}</small></header>${daily}</section>
       <section class="dcard"><header><h3>Beneficio mensual</h3></header>${monthly}</section>
@@ -15515,6 +15534,62 @@ function renderDash(){
       <section class="dcard wide"><header><h3>Comparación con el periodo anterior</h3>${pr?`<small>${dDay(pr.from)} → ${dDay(pr.to)}</small>`:''}</header><div class="dcmp">${cmp}</div></section>
     </div><div class="dtip" id="dashTip" role="tooltip" hidden></div>`;
 }
+// Fase 9 · Riesgo y control: read-only checks over data the app already has (nothing is saved except the monthly goal, on this device).
+function riskGoal(){const v=parseFloat(localStorage.getItem('sb_goal')||'');return v>0?v:null;}
+function riskData(g){
+  const br=g.br,tot=br.total>0?br.total:0,out=[];
+  const lvl=(v,a,b)=>v>=b?'bad':v>=a?'warn':'ok';
+  // 1. exposure: money in pending bets vs bankroll
+  const expo=tot?br.play/tot*100:0;
+  out.push({k:'expo',l:'Exposición',v:fmt(expo,0)+' %',s:`${fmt(br.play)} € en apuestas pendientes de ${fmt(tot)} €`,lv:lvl(expo,35,60),
+    tip:'Parte del bankroll que está ahora en apuestas sin resolver. Aviso desde el 35 %, alto desde el 60 %.'});
+  // 2. concentration: biggest bookmaker (banks apart) vs bankroll
+  const hs=br.rows.filter(r=>!r.bank&&r.total>0.004),top=hs[0];
+  const conc=top&&tot?top.total/tot*100:0;
+  out.push({k:'conc',l:'Concentración',v:top?fmt(conc,0)+' %':'—',s:top?`en ${top.c.name} (${fmt(top.total)} €)`:'sin dinero en casas',lv:top?lvl(conc,40,60):'ok',
+    tip:'Lo que pesa la casa con más dinero sobre todo tu bankroll. Si esa casa te limita o tarda en pagar, es lo que queda bloqueado. Aviso desde el 40 %.'});
+  // 3. biggest pending exposure in a single bookmaker
+  const tp=[...br.rows].filter(r=>!r.bank&&r.play>0.004).sort((a,b)=>b.play-a.play)[0];
+  out.push({k:'hexp',l:'Mayor riesgo en una casa',v:tp?fmt(tp.play)+' €':'0,00 €',s:tp?`pendiente en ${tp.c.name}`:'nada pendiente',lv:tp&&tot?lvl(tp.play/tot*100,15,30):'ok',
+    tip:'El dinero pendiente más grande dentro de una sola casa. Aviso si supera el 15 % del bankroll.'});
+  // 4. unusual stakes: pending bets with a stake over 3× your usual (median of the last 90 days)
+  const since=shiftedISO(-90),st=[];
+  visibleNormals().forEach(n=>{if(n.date>=since&&n.type!=='Freebet'&&n.stake>0)st.push(+n.stake);});
+  visibleBets().forEach(b=>{if(b.date>=since)(b.legs||[]).forEach(l=>{if(l.stake>0)st.push(+l.stake);});});
+  st.sort((a,b)=>a-b);const med=st.length?st[Math.floor(st.length/2)]:0;
+  const big=[];if(med>0){visibleNormals().forEach(n=>{if(n.status==='pending'&&n.stake>3*med&&n.type!=='Freebet')big.push(n.event);});
+    visibleBets().forEach(b=>{if(b.status==='pending'&&(b.legs||[]).some(l=>l.stake>3*med*1.0001))big.push(b.event);});}
+  out.push({k:'big',l:'Stakes poco habituales',v:String(big.length),s:med?`más de 3× tu stake típico (${fmt(med,0)} €)`:'aún no hay datos',lv:big.length?'warn':'ok',list:big,
+    tip:'Apuestas pendientes con un stake más de 3 veces tu stake típico de los últimos 90 días. Suele ser un error al escribir.'});
+  // 5. possible duplicates among pending bets (same event, bookmaker, odds and stake)
+  const seen=new Map(),dup=[];
+  visibleNormals().filter(n=>n.status==='pending').forEach(n=>{const k=['n',String(n.event||'').trim().toLowerCase(),n.house,n.odd,n.stake,n.pick||''].join('|');if(seen.has(k))dup.push(n.event);else seen.set(k,1);});
+  visibleBets().filter(b=>b.status==='pending').forEach(b=>{const k=['s',String(b.event||'').trim().toLowerCase(),...(b.legs||[]).map(l=>[l.house,l.odd,l.stake,l.result||''].join(':'))].join('|');if((b.legs||[]).length&&seen.has(k))dup.push(b.event);else seen.set(k,1);});
+  out.push({k:'dup',l:'Posibles duplicadas',v:String(dup.length),s:'mismo partido, casa, cuota y stake',lv:dup.length?'warn':'ok',list:dup,
+    tip:'Apuestas pendientes exactamente iguales a otra (mismo evento, casa, cuota, stake y selección). Puede ser correcto si las hiciste dos veces.'});
+  // 6. pending bets to review (⚠ Revisar)
+  const rev=[...visibleBets().filter(b=>betIssues(b,'sb').length).map(b=>b.event),...visibleNormals().filter(n=>betIssues(n,'nm').length).map(n=>n.event)];
+  out.push({k:'rev',l:'Para revisar',v:String(rev.length),s:'les falta cuota, stake o casa',lv:rev.length?'warn':'ok',list:rev,tip:'Las mismas apuestas que llevan «⚠ Revisar» en la lista.'});
+  // 7. overdue: pending bets whose day passed more than 2 days ago
+  const od=shiftedISO(-2),late=[...visibleBets().filter(b=>b.status==='pending'&&b.date&&b.date<od).map(b=>b.event),...visibleNormals().filter(n=>n.status==='pending'&&n.date&&n.date<od).map(n=>n.event)];
+  out.push({k:'late',l:'Pendientes atrasadas',v:String(late.length),s:'su día pasó hace más de 2 días',lv:late.length?'warn':'ok',list:late,tip:'Apuestas que siguen pendientes aunque su partido fue hace más de 2 días. Revisa si la casa ya pagó.'});
+  return out;
+}
+function riskHtml(g){
+  const it=riskData(g),goal=riskGoal(),nw=it.filter(x=>x.lv!=='ok').length;
+  const gp=goal?Math.max(0,Math.min(100,g.month/goal*100)):0;
+  const goalHtml=goal?`<div class="rk-goal"><div class="rk-gh"><span>Objetivo del mes</span><b class="${dCls(g.month)}">${dSign(g.month)}</b><small>de ${fmt(goal,0)} € · ${fmt(gp,0)} %</small><button type="button" class="dlink" data-rkgoal>Cambiar</button></div><div class="rk-gbar"><i style="width:${gp.toFixed(1)}%"></i></div></div>`
+    :`<div class="rk-goal empty"><span>Ponte un objetivo de beneficio para este mes y verás aquí cómo vas.</span><button type="button" class="dh-btn" data-rkgoal>Poner objetivo</button></div>`;
+  const row=x=>`<div class="rk-r ${x.lv}" data-tip="${esc(x.tip+(x.list&&x.list.length?' · '+x.list.slice(0,6).join(', ')+(x.list.length>6?'…':''):''))}"><i class="rk-dot"></i><div class="rk-i"><b>${esc(x.l)}</b><span>${esc(x.s)}</span></div><b class="rk-v">${esc(x.v)}</b></div>`;
+  return `<section class="dcard wide rk"><header><h3>Riesgo y control</h3><small>${nw?`${nw} aviso${nw>1?'s':''}`:'todo en orden'}</small><button type="button" class="dlink" data-rkpdf>Informe PDF</button></header>
+    ${goalHtml}<div class="rk-grid">${it.map(row).join('')}</div></section>`;
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-rkgoal]')){const cur=riskGoal();const v=prompt(APP_LANG==='es'?'Objetivo de beneficio para este mes (€). Déjalo vacío para quitarlo.':'Profit goal for this month (€). Leave empty to remove it.',cur?String(cur):'');
+    if(v===null)return;const n=parseFloat(String(v).replace(',','.'));if(n>0)localStorage.setItem('sb_goal',String(n));else localStorage.removeItem('sb_goal');renderDash();return;}
+  if(e.target.closest('[data-rkpdf]')){document.documentElement.classList.add('print-dash');setTimeout(()=>{window.print();},50);}
+});
+window.addEventListener('afterprint',()=>document.documentElement.classList.remove('print-dash'));
 // header: greeting + today + quick actions
 function dashHeadHtml(){
   const h=new Date().getHours(),hi=h<6?'Buenas noches':h<14?'Buenos días':h<21?'Buenas tardes':'Buenas noches';
