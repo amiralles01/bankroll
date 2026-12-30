@@ -3920,6 +3920,13 @@ button.mv-r:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
 .lim-f{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--border)}.lim-f span{display:flex;flex-direction:column;min-width:0}.lim-f b{font-size:14px;font-weight:600}.lim-f small{font-size:12px;color:var(--muted)}
 .lim-f input{width:110px;font-size:16px;text-align:right}.lim-actions{display:flex;justify-content:flex-end;margin-top:12px}.lim-rests{display:flex;gap:8px;flex-wrap:wrap}.lim-on{color:var(--blue)}
 #limBan{grid-column:1/-1!important}
+.bx-more{display:flex;gap:16px;flex-wrap:wrap;margin-top:14px;font-size:13px}
+.draft-ban{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--yellow) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--yellow) 35%,var(--border));grid-column:1/-1}
+.draft-ban span{display:flex;flex-direction:column;flex:1 1 220px;min-width:0}.draft-ban b{font-size:14px}.draft-ban small{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#draftBan{grid-column:1/-1!important}
+.tpl-m{max-width:520px;width:calc(100% - 24px);max-height:86vh;overflow:auto}.tpl-l{display:flex;flex-direction:column}
+.tpl-r{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}.tpl-use{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:none;background:none;font:inherit;color:inherit;padding:11px 4px;cursor:pointer;min-height:48px}
+.tpl-use b{font-size:14px;font-weight:600}.tpl-use small{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.tpl-use:hover b{color:var(--accent)}
 </style>
 </head>
 <body>
@@ -4005,7 +4012,7 @@ button.mv-r:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
       <div style="display:flex;flex-direction:column;gap:13px">
         <div class="card tg-card" id="tgCard" style="display:none"></div>
         <div class="card" id="nfCard" style="display:none">
-          <div class="ch"><span class="ct" id="nfTitle">Bet details</span><span style="font-size:11.5px;color:var(--faint)" id="nfHelp"></span><button class="tool" id="reuseBtnNf" style="margin-left:auto" title="Reuse one of your pending bets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>From pending</span></button><button class="tool" id="nfPasteBtn" title="Paste a bet as text (single or combi, with its boost)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg><span>Paste</span></button></div>
+          <div class="ch"><span class="ct" id="nfTitle">Bet details</span><span style="font-size:11.5px;color:var(--faint)" id="nfHelp"></span><button class="tool" id="tplBtnNf" style="margin-left:auto" title="Tus plantillas de apuesta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg></button><button class="tool" id="reuseBtnNf" title="Reuse one of your pending bets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>From pending</span></button><button class="tool" id="nfPasteBtn" title="Paste a bet as text (single or combi, with its boost)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg><span>Paste</span></button></div>
           <div class="cb nf-grid">
             <div class="q-paste" id="nfPasteWrap" style="display:none;margin-bottom:0"><textarea id="nfPaste" rows="4" placeholder="Paste the bet here: bookmaker, its selections (one per line: match · market · odds), total odds, boost %, stake and potential return. Combis included."></textarea></div>
             <div><label class="fl">Event</label><input type="text" id="nf-event" placeholder="Spain vs Portugal" autocomplete="off"><div class="mpick" id="nf-mpick"></div></div>
@@ -4052,6 +4059,7 @@ button.mv-r:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
             <span class="ct" id="sbCalcTitle">Surebet</span>
             <div class="sbx-tools">
               <button class="tool" id="repBtn" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg><span>Same as last</span></button>
+              <button class="tool" id="tplBtn" title="Tus plantillas de apuesta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg><span>Plantillas</span></button>
               <button class="tool" id="reuseBtn" title="Reuse one of your pending bets"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span>From pending</span></button>
               <button class="tool" id="qPasteBtn" title="Paste the text of a surebet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg><span>Paste</span></button>
               <button class="tool" id="tgSetBtn" title="Telegram inbox settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg><span>Telegram</span><i class="tool-dot"></i></button>
@@ -4450,6 +4458,7 @@ button.mv-r:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
       <div><label class="fl">Notes (optional)</label><input type="text" id="m-notes" placeholder="Boosted odds…"></div>
       <div><label class="fl">Category (optional)</label><select id="m-category"><option value="">No category</option></select><div class="cat2-w"><button type="button" class="cat2-add" data-cat2add="m-category">+ Second category</button><select id="m-category2" class="cat2-sel" data-cat2sel="m-category" hidden><option value="">No second category</option></select></div></div>
     </div>
+    <div class="bx-more" id="m-more"><button type="button" class="dlink" data-bx-dup="nm">Duplicar como apuesta nueva</button><button type="button" class="dlink" data-bx-tpl="nm">Guardar como plantilla</button></div>
     <div style="display:flex;gap:9px;margin-top:18px">
       <button class="btn-s" id="m-cancel" style="flex:1">Cancel</button>
       <button class="btn-reg" id="m-save" style="flex:2">Save to pending</button>
@@ -4478,6 +4487,7 @@ button.mv-r:hover{background:color-mix(in srgb,var(--accent) 5%,transparent)}
       <div><label class="fl">Category (optional)</label><select id="sbr-category"><option value="">No category</option></select><div class="cat2-w"><button type="button" class="cat2-add" data-cat2add="sbr-category">+ Second category</button><select id="sbr-category2" class="cat2-sel" data-cat2sel="sbr-category" hidden><option value="">No second category</option></select></div></div>
       <div><label class="fl">Note (optional)</label><input type="text" id="sbr-notes" placeholder="E.g. Winamax promo, boosted odds…" maxlength="200" autocomplete="off"></div>
     </div>
+    <div class="bx-more" id="sbr-more"><button type="button" class="dlink" data-bx-dup="sb">Duplicar como apuesta nueva</button><button type="button" class="dlink" data-bx-tpl="sb">Guardar como plantilla</button></div>
     <div style="display:flex;gap:9px;margin-top:18px">
       <button class="btn-s" id="sbr-cancel" style="flex:1">Cancel</button>
       <button class="btn-reg" id="sbr-save" style="flex:2">Register in pending</button>
@@ -5242,7 +5252,7 @@ const byIdDesc=(a,b)=>(+b.id||0)-(+a.id||0);
 // cheap "untouched since" test); fd = the same for every other field, taken whole. loc and docs =
 // which document holds each bet, parts = archive part → h, rev = the main document's revision,
 // seen = device → the newest {s, t} of its saves this device has seen in data.sync.
-const SYNC_LISTS={casas:'id',notes:'id',notesFolders:'id',categories:'id',bkProfiles:'id',presets:'id',tgInbox:'uid',software:'id',promoRules:'id',blacklist:'id',reminders:'id'};
+const SYNC_LISTS={casas:'id',notes:'id',notesFolders:'id',categories:'id',bkProfiles:'id',presets:'id',tgInbox:'uid',software:'id',promoRules:'id',blacklist:'id',reminders:'id',betTemplates:'id'};
 const SYNC_INTERNAL=new Set(['bets','normals','arc','rev','sync']);
 const SYNC_COLLS=['bets','normals'];
 function syncBase(){
@@ -7276,7 +7286,7 @@ function applySbEd(b){
   return changed;
 }
 function readSbrHouses(){return [...document.querySelectorAll('#sbr-legs [data-legi]')].map(i=>i.value.trim());}
-function openSbEditModal(id){
+function openSbEditModal(id){setTimeout(()=>{try{bxShow();}catch(e){}},0);
   if(convDraft&&convDraft.bet.id!==id)convDraft=null;
   const b=sbById(id);if(!b)return;
   const draft=!!convDraft;
@@ -8461,7 +8471,7 @@ function updateNormalPreview(){
   } else preview.style.display='none';
 }
 ['m-type','m-odd','m-stake'].forEach(id=>document.getElementById(id).addEventListener('input',updateNormalPreview));
-function openNormalModal(id){
+function openNormalModal(id){setTimeout(()=>{try{bxShow();}catch(e){}},0);
   if(!id){goNewBet(null,presetCategoryForNewBet);presetCategoryForNewBet=null;return;} // creation lives in the unified New bet page
   editingNormalId=id||null;
   const n=id?D.normals.find(x=>x.id===id):null;
@@ -16104,7 +16114,7 @@ function navTo(page){
     {const hk=page==='profit'?'profit:'+profitTab:page,hm=PAGE_HEAD[hk];if(hm){document.getElementById('pgTitle').textContent=hm[0];document.getElementById('pgSub').textContent=hm[1];}}
     renderSubTabs(page,profitTab);
     if(page==='profit')document.getElementById('page-profit').dataset.tab=profitTab;
-    if(page==='calc'){renderTodaySub();try{limRenderBanner();}catch(e){}}
+    if(page==='calc'){renderTodaySub();try{limRenderBanner();draftRenderBanner();}catch(e){}}
     if(page==='calc')setBetType(newBetType);
     else if(page==='bets'){renderSurebets(document.getElementById('sbSearch').value);renderNormals(document.getElementById('nbSearch').value);}
     else if(page==='profit')renderProfit();
@@ -16172,6 +16182,7 @@ function gsActions(){
     {l:'Descargar copia de seguridad',s:'Archivo con todos tus datos',run:()=>{const blob=new Blob([JSON.stringify(D,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`surebets_backup_${todayLocalISO()}.json`;document.body.appendChild(a);a.click();a.remove();}},
     {l:'Descargar el archivo de cierre del año',s:'Todo + resumen del año',run:()=>downloadYearClose()},
     {l:'Cambiar entre tema claro y oscuro',s:'Solo en este dispositivo',run:()=>{const d=document.documentElement.dataset.theme==='dark';themePick=d?'light':'dark';try{localStorage.setItem('sb_theme',themePick);}catch(e){}applyTheme();}},
+    {l:'Plantillas de apuesta',s:'Las apuestas que repites',run:()=>{navTo('calc');openTpl();}},
     {l:'Límites y descanso',s:'Juego responsable: límites de pérdida, de dinero en juego y descansos',run:()=>openLimits()},
     {l:'Atajos de teclado',s:'Lista de teclas',k:'?',run:()=>gsHelp()}];
   if(!hideProfit)A.splice(5,0,{l:'Informe PDF del Panel',s:'Imprimir o guardar en PDF',run:()=>{navTo('profit:dash');document.documentElement.classList.add('print-dash');setTimeout(()=>window.print(),80);}});
@@ -16395,12 +16406,80 @@ function limSaveForm(){
 }
 document.addEventListener('click',e=>{if(e.target.closest('[data-lim-open]'))openLimits();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const el=document.getElementById('limModal');if(el&&el.style.display!=='none')el.style.display='none';}});
+// ═══ Registro: borrador automático, duplicar una apuesta y plantillas ═══
+// The current New bet form as a bet-like object that applyBetTemplate() can load back
+function formSnap(){
+  const v=id=>{const el=document.getElementById(id);return el?el.value:'';};
+  if(sbMode()){
+    const legs=outcomes.map(o=>({house:o.house||'',result:o.result||'',odd:+o.odd||0,...(o.grp?{g:+String(o.grp).replace(/\D/g,'')||0}:{}),...(o.sels?{sels:o.sels.map(x=>({name:x.name||'',odd:+x.odd||0}))}:{})}));
+    return {kind:'sb',b:{mid:newBetType==='Middle'?1:0,legs,totalStake:+totalInv||0,event:v('q-event'),market:v('q-market'),date:v('q-date'),time:v('q-hour'),categoryId:v('q-cat')?+v('q-cat'):null,cat2:(typeof getCat2==='function'?getCat2('q-cat'):null)}};
+  }
+  const combi=typeof nfIsCombi==='function'?nfIsCombi():nfCombi;
+  return {kind:'nm',b:{type:newBetType==='Freebet'?'Freebet':'Normal',event:v('nf-event'),pick:v('nf-pick'),stake:parseFloat(v('nf-stake'))||'',odd:parseFloat(v('nf-odd'))||0,date:v('nf-date'),time:v('nf-time'),notes:v('nf-notes'),house:v('nf-house'),
+    categoryId:v('nf-category')?+v('nf-category'):null,cat2:(typeof getCat2==='function'?getCat2('nf-category'):null),fun:nfFun?1:0,boost:nfSuper?1:0,...(combi?{combi:1,selections:(nfSels||[]).map(x=>({ev:x.ev||'',name:x.name||'',odd:+x.odd||0}))}:{})}};
+}
+function snapMeaningful(L){if(!L)return false;const b=L.b;if((b.event||'').trim())return true;
+  if(L.kind==='nm')return !!((b.pick||'').trim()||b.house||b.stake||(b.selections||[]).some(x=>x.name||x.odd));
+  return (b.legs||[]).some(l=>(l.result||'').trim()||(l.house&&!/^(Bookmaker|Casa) \d$/.test(l.house)));}
+const DRAFT_SID=Math.random().toString(36).slice(2);
+let draftT=null;
+function draftSaveSoon(){clearTimeout(draftT);draftT=setTimeout(()=>{try{const L=formSnap();if(snapMeaningful(L))localStorage.setItem('sb_draft',JSON.stringify({at:Date.now(),sid:DRAFT_SID,last:(lastBet()||{b:{id:0}}).b.id,L}));else localStorage.removeItem('sb_draft');}catch(e){}},700);}
+function draftGet(){try{const d=JSON.parse(localStorage.getItem('sb_draft')||'null');if(!d||!d.L)return null;if(Date.now()-d.at>7*864e5){localStorage.removeItem('sb_draft');return null;}return d;}catch(e){return null;}}
+function draftClear(){clearTimeout(draftT);try{localStorage.removeItem('sb_draft');}catch(e){}const el=document.getElementById('draftBan');if(el)el.remove();}
+// after a bet is registered the draft is done
+function draftCheckRegistered(){const d=draftGet();if(!d)return;const lb=lastBet();if(lb&&lb.b.id>d.last&&d.sid===DRAFT_SID)draftClear();}
+function draftAgo(at){const m=Math.round((Date.now()-at)/6e4);return m<60?`hace ${Math.max(1,m)} min`:m<1440?`hace ${Math.round(m/60)} h`:`hace ${Math.round(m/1440)} días`;}
+function draftRenderBanner(){
+  const host=document.getElementById('nbTypes');if(!host)return;let el=document.getElementById('draftBan');const d=draftGet();
+  if(!d||d.sid===DRAFT_SID||snapMeaningful(formSnap())){if(el)el.remove();return;}
+  const b=d.L.b,what=d.L.kind==='sb'?(b.mid?'Middle':'Surebet'):(b.type==='Freebet'?'Freebet':'Normal');
+  if(!el){el=document.createElement('div');el.id='draftBan';el.className='draft-ban';host.parentNode.insertBefore(el,host);}
+  el.innerHTML=`<span><b>Tienes una apuesta a medias</b><small>${esc(what)}${b.event?' · '+esc(b.event):''} · ${draftAgo(d.at)}</small></span><button type="button" class="dh-btn pri" data-draft-load>Recuperar</button><button type="button" class="dlink" data-draft-drop>Descartar</button>`;
+}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-draft-load]')){const d=draftGet();if(!d)return;document.getElementById('draftBan').remove();applyBetTemplate(d.L,true);d.sid=DRAFT_SID;try{localStorage.setItem('sb_draft',JSON.stringify(d));}catch(_){}toast('Borrador recuperado: revisa y registra');return;}
+  if(e.target.closest('[data-draft-drop]')){const old=localStorage.getItem('sb_draft');draftClear();toast('Borrador descartado','Deshacer',()=>{try{localStorage.setItem('sb_draft',old);}catch(_){}draftRenderBanner();});return;}
+});
+['input','change'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(!t.closest)return;if(t.closest('#sbCalcCard,#nfCard,#page-calc')&&!t.closest('.modal-ov'))draftSaveSoon();},true));
+document.addEventListener('click',e=>{if(e.target.closest('#page-calc #outcomesList,#page-calc [data-bt],#page-calc .nbt,#nf-sels'))draftSaveSoon();},true);
+// duplicate the bet open in its Edit window, as a new bet with the same odds
+function bxCurrent(kind){if(kind==='sb'){const id=editingSbId;const b=id&&!(convDraft&&convDraft.bet.id===id)?D.bets.find(x=>x.id===id):null;return b?{kind:'sb',b}:null;}const n=editingNormalId?D.normals.find(x=>x.id===editingNormalId):null;return n?{kind:'nm',b:n}:null;}
+function bxShow(){const sb=document.getElementById('sbr-more'),nm=document.getElementById('m-more');if(sb)sb.style.display=bxCurrent('sb')?'':'none';if(nm)nm.style.display=bxCurrent('nm')?'':'none';}
+document.addEventListener('click',e=>{
+  const d=e.target.closest('[data-bx-dup]');if(d){const L=bxCurrent(d.dataset.bxDup);if(!L)return;const copy=JSON.parse(JSON.stringify(L.b));copy.date=todayISO();
+    document.getElementById(L.kind==='sb'?'sbr-cancel':'m-cancel').click();navTo('calc');applyBetTemplate({kind:L.kind,b:copy},true);toast('Duplicada en Nueva apuesta: cambia lo que sea distinto y registra');return;}
+  const t=e.target.closest('[data-bx-tpl]');if(t){const L=bxCurrent(t.dataset.bxTpl);if(!L)return;tplSave(L);return;}
+},true);
+// Templates: saved setups (bookmakers, market, category, stake), without event, odds or date. Synced (D.betTemplates).
+function betTemplates(){if(!Array.isArray(D.betTemplates))D.betTemplates=[];return D.betTemplates;}
+function tplClean(L){const b=JSON.parse(JSON.stringify(L.b));const keep=L.kind==='sb'?{mid:b.mid?1:0,legs:(b.legs||[]).map(l=>({house:l.house||'',result:l.result||'',...(l.g!=null?{g:l.g}:{}),...(l.sels?{sels:l.sels.map(x=>({name:x.name||''}))}:{})})),totalStake:b.totalStake||0,market:b.market||'',categoryId:b.categoryId??null,cat2:b.cat2||null}
+  :{type:b.type==='Freebet'?'Freebet':'Normal',pick:b.pick||'',stake:b.stake||'',house:b.house||'',categoryId:b.categoryId??null,cat2:b.cat2||null,fun:b.fun?1:0,boost:b.boost?1:0,notes:b.notes||'',...(isCombi(b)?{combi:1,selections:(b.selections||[]).map(x=>({ev:'',name:x.name||''}))}:{})};
+  return {kind:L.kind,b:keep};}
+function tplDefaultName(L){const b=L.b;return L.kind==='sb'?[(b.mid?'Middle':'Surebet'),b.market,(b.legs||[]).map(l=>l.house).filter(Boolean).join(' / ')].filter(Boolean).join(' · '):[b.type==='Freebet'?'Freebet':'Normal',b.pick,b.house,b.stake?b.stake+' €':''].filter(Boolean).join(' · ');}
+function tplSave(L){const T=tplClean(L);const name=prompt('Nombre de la plantilla',tplDefaultName(T).slice(0,60));if(name===null)return;
+  betTemplates().unshift({id:Date.now(),name:(name.trim()||tplDefaultName(T)).slice(0,80),kind:T.kind,b:T.b,at:Date.now()});save();toast('Plantilla guardada: la tienes en Nueva apuesta → Plantillas');tplPaint();}
+function openTpl(){let el=document.getElementById('tplModal');
+  if(!el){el=document.createElement('div');el.id='tplModal';el.className='modal-ov';el.style.cssText='display:none;position:fixed;inset:0;z-index:300;align-items:center;justify-content:center';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Plantillas');document.body.appendChild(el);
+    el.addEventListener('click',e=>{if(e.target===el||e.target.closest('[data-tpl-x]')){el.style.display='none';return;}
+      const u=e.target.closest('[data-tpl-use]');if(u){const t=betTemplates().find(x=>x.id===+u.dataset.tplUse);if(!t)return;el.style.display='none';t.used=(t.used||0)+1;save();
+        applyBetTemplate({kind:t.kind,b:Object.assign(JSON.parse(JSON.stringify(t.b)),{event:'',date:todayISO(),time:''})},false);toast(`Plantilla «${t.name}»: escribe el evento y las cuotas`);return;}
+      const d=e.target.closest('[data-tpl-del]');if(d){const L=betTemplates(),i=L.findIndex(x=>x.id===+d.dataset.tplDel);if(i<0)return;const [t]=L.splice(i,1);save();tplPaint();toast('Plantilla borrada','Deshacer',()=>{betTemplates().splice(Math.min(i,betTemplates().length),0,t);save();tplPaint();});return;}
+      if(e.target.closest('[data-tpl-form]')){const L=formSnap();if(!snapMeaningful(L)&&!(L.kind==='sb'?(L.b.legs||[]).some(l=>l.house):L.b.house)){toast('Rellena primero el formulario (casas, mercado, stake…)');return;}tplSave(L);}
+    });}
+  el.style.display='flex';tplPaint();}
+function tplPaint(){const el=document.getElementById('tplModal');if(!el||el.style.display==='none')return;const L=betTemplates().slice().sort((a,b)=>(b.used||0)-(a.used||0)||b.at-a.at);
+  el.innerHTML=`<div class="modal-inner dhow tpl-m"><div class="dhow-h"><h3>Plantillas</h3><button type="button" class="dhow-x" data-tpl-x aria-label="Cerrar">✕</button></div>
+    <p>Guarda las apuestas que repites (casas, mercado, categoría y stake). Al usar una solo te falta el evento y las cuotas.</p>
+    ${L.length?`<div class="tpl-l">${L.map(t=>`<div class="tpl-r"><button type="button" class="tpl-use" data-tpl-use="${t.id}"><b>${esc(t.name)}</b><small>${esc(tplDefaultName(t))}${t.used?` · usada ${t.used} ${t.used===1?'vez':'veces'}`:''}</small></button><button type="button" class="nf-a" data-tpl-del="${t.id}" aria-label="Borrar ${esc(t.name)}">Borrar</button></div>`).join('')}</div>`
+      :`<div class="nf-empty"><span>Aún no tienes plantillas. Guarda el formulario actual o, desde una apuesta guardada, «Guardar como plantilla».</span></div>`}
+    <div class="dw-foot"><button type="button" class="dh-btn" data-tpl-form>Guardar el formulario actual</button><button type="button" class="dh-btn pri" data-tpl-x>Cerrar</button></div></div>`;}
+document.getElementById('tplBtn').addEventListener('click',openTpl);document.getElementById('tplBtnNf').addEventListener('click',openTpl);
 function closeMoreSheet(){const m=document.getElementById('moreSheet');if(m)m.classList.remove('on');}
 document.getElementById('moreSheet').addEventListener('click',e=>{const b=e.target.closest('[data-ms]');if(!b)return;closeMoreSheet();navTo(b.dataset.ms);document.getElementById('pgBody').scrollTop=0;});
 document.addEventListener('click',e=>{if(!e.target.closest('#moreSheet,.tab[data-tab="more"]'))closeMoreSheet();});
 document.addEventListener('click',e=>{const m=document.getElementById('acctMenu');if(m.classList.contains('on')&&!e.target.closest('#acctMenu'))m.classList.remove('on');});
 
-function updateBadges(){try{if(typeof nfBadge==='function')setTimeout(()=>{nfBadge();if(curPage==='calc')limRenderBanner();},0);}catch(e){}
+function updateBadges(){try{if(typeof nfBadge==='function')setTimeout(()=>{nfBadge();draftCheckRegistered();if(curPage==='calc')limRenderBanner();},0);}catch(e){}
   document.getElementById('sbCount').textContent=visibleBets().length;
   document.getElementById('nbCount').textContent=visibleNormals().length;
   document.getElementById('betsCount').textContent=visibleBets().length+visibleNormals().length;
