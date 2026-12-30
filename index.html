@@ -3022,7 +3022,7 @@ html{-webkit-text-size-adjust:100%;touch-action:manipulation}
 
 /* ── Hide profit (switch in the account menu) ── */
 /* only the daily / monthly profit goes: the Profit tab (calendar, month bars, month cards) and today's "locked in"; every bet keeps its own figures */
-body.np .ni[data-page="profit"],body.np .tab[data-tab="profit"],body.np .today-sub .pv{display:none!important}
+body.np .ni[data-page="profit"],body.np .ni-profit,body.np .tab[data-tab="profit"],body.np .today-sub .pv{display:none!important}
 .tab.tab-np{display:none}
 @media(max-width:600px){body.np .tab.tab-np{display:flex}}
 .more-sheet{display:none}
@@ -3635,13 +3635,101 @@ body{font-family:var(--font);font-feature-settings:"tnum" 1,"cv11" 1;-webkit-fon
 .dk:first-child{background:var(--surface)!important}
 .nbt.active{background:var(--surface)!important}
 .pend-day-h::before{background:var(--tone,var(--border2))!important;box-shadow:none!important}
+
+/* ── v6 navigation: left sidebar on desktop (≥ 821px), icon rail when collapsed or on small laptops ── */
+@media(min-width:821px){
+  .app{flex-direction:row!important}
+  .sidebar{position:sticky!important;top:0;height:100vh;height:100dvh;width:248px!important;flex:0 0 248px;flex-direction:column!important;align-items:stretch!important;gap:0!important;
+    padding:14px 12px 12px!important;background:var(--surface)!important;border-right:1px solid var(--border)!important;color:var(--text);overflow:visible;z-index:30;transition:width var(--dur) var(--ease),flex-basis var(--dur) var(--ease)}
+  .sb-brand{display:flex;align-items:center;gap:10px;padding:4px 6px 16px!important;min-height:44px}
+  .sb-mark{width:30px;height:30px;flex:none}
+  .sb-word{font-size:17px!important;font-weight:700;letter-spacing:-.02em;color:var(--text)!important;display:flex;flex-direction:column;min-width:0;white-space:nowrap}
+  .sb-word small{display:block!important;font-size:11.5px;font-weight:500;color:var(--faint)!important;margin-top:2px;letter-spacing:0}
+  .nav-mini-btn{margin-left:auto;width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:var(--faint);cursor:pointer;flex:none}
+  .nav-mini-btn:hover{background:var(--hover);color:var(--text)}
+  .nav-mini-btn svg{width:17px;height:17px}
+  .nav{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:1px!important;flex:1;min-height:0;overflow-y:auto!important;overflow-x:hidden!important;padding:0!important;height:auto!important;scrollbar-width:thin}
+  .nav-group{display:block!important;margin:16px 10px 6px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+  .ni{display:flex!important;align-items:center;gap:10px;padding:0 10px!important;height:36px;margin:0!important;border-radius:8px;font-size:14px;font-weight:500;color:var(--muted)!important;background:transparent!important;white-space:nowrap;cursor:pointer;position:relative}
+  .ni svg{display:block!important;width:18px;height:18px;flex:none;opacity:1;color:var(--faint)}
+  .ni-l{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .ni:hover{background:var(--hover)!important;color:var(--text)!important}
+  .ni:hover svg{color:var(--muted)}
+  .ni.active{background:var(--adim)!important;color:var(--text)!important;font-weight:600}
+  .ni.active svg{color:var(--green)}
+  .ni.active::before{display:none!important}
+  .ni .nb{margin-left:auto;background:transparent;border:0;color:var(--faint);font-size:12px;font-weight:500;padding:0}
+  .ni.active .nb{background:transparent;color:var(--green)}
+  .ni.ni-primary{order:0!important;margin:0 0 6px!important;height:40px;justify-content:flex-start;background:var(--accent)!important;color:var(--on-solid)!important;font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,.08)}
+  .ni.ni-primary svg{color:var(--on-solid)!important}
+  .ni.ni-primary:hover{background:var(--accent-hi)!important}
+  .ni.ni-primary.active{box-shadow:var(--ring)!important}
+  .sb-account{margin:10px 0 0!important;padding:8px!important;border:1px solid var(--border)!important;border-radius:12px!important;background:var(--surface)!important;position:relative}
+  .sb-account .profile-info{display:block!important;min-width:0}
+  .sb-account .profile-block{display:flex;align-items:center;gap:10px;cursor:pointer}
+  .acct-menu{left:0!important;right:auto!important;top:auto!important;bottom:calc(100% + 8px)!important;width:280px!important;box-shadow:var(--shadow-lg)!important}
+  .main{flex:1;min-width:0;height:100vh;height:100dvh;overflow-y:auto}
+  html.nav-mini .sidebar{width:68px!important;flex-basis:68px}
+  html.nav-mini .sb-word,html.nav-mini .ni-l,html.nav-mini .ni .nb,html.nav-mini .nav-group,html.nav-mini .sb-account .profile-info{display:none!important}
+  html.nav-mini .sb-brand{flex-direction:column;gap:8px;padding:4px 0 12px!important}
+  html.nav-mini .nav-mini-btn{margin:0}
+  html.nav-mini .ni{justify-content:center;padding:0!important}
+  html.nav-mini .nav-group+.ni{margin-top:12px!important}
+  html.nav-mini .sb-account{padding:6px!important;display:flex;justify-content:center}
+}
+@media(min-width:821px) and (max-width:1100px){
+  .sidebar{width:68px!important;flex-basis:68px}
+  .sb-word,.ni-l,.ni .nb,.nav-group,.sb-account .profile-info,.nav-mini-btn{display:none!important}
+  .sb-brand{justify-content:center;padding:4px 0 12px!important}
+  .ni{justify-content:center;padding:0!important}
+  .nav-group+.ni{margin-top:12px!important}
+  .sb-account{padding:6px!important;display:flex;justify-content:center}
+}
+
+/* ── v6 Panel: header, hero figures, activity ── */
+.dash-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.dash-head h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--text)}
+.dash-head p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.dash-acts{display:flex;gap:8px;flex-wrap:wrap}
+.dh-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font:inherit;font-size:13.5px;font-weight:600;cursor:pointer;box-shadow:var(--lift)}
+.dh-btn:hover{background:var(--raised)}
+.dh-btn b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--ydim);color:var(--yellow);font-size:12px}
+.dh-btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-solid)}
+.dh-btn.pri:hover{background:var(--accent-hi)}
+.dh-btn svg{width:15px;height:15px}
+.dash-kpis .dk:nth-child(1),.dash-kpis .dk:nth-child(2){grid-column:span 2;padding:22px 24px}
+.dash-kpis .dk:nth-child(1) .dk-v,.dash-kpis .dk:nth-child(2) .dk-v{font-size:38px;letter-spacing:-.03em}
+.dash-act{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:var(--sp-3,12px)}
+.da-r{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0}
+.da-r+.da-r{border-top:1px solid var(--border)}
+.da-i{min-width:0}.da-i b{display:block;font-size:13.5px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.da-i span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.da-v{text-align:right;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.da-v b{font-size:13.5px;font-variant-numeric:tabular-nums;color:var(--text)}
+.da-v em{font-style:normal;font-size:11px;font-weight:600;color:var(--faint)}
+.da-v em.st-pending{color:var(--yellow)}.da-v em.st-won{color:var(--green)}.da-v em.st-lost{color:var(--red)}
+.da-v b.pos,.mvc-dep{color:var(--green)!important}.da-v b.neg,.mvc-exp{color:var(--red)!important}.mvc-tr{color:var(--blue)!important}.mvc-adj{color:var(--yellow)!important}
+.da-bar{display:flex;height:10px;border-radius:6px;overflow:hidden;gap:2px;background:var(--sunken);margin:4px 0 12px}
+.da-bar i{display:block;height:100%;min-width:3px}
+.da-leg{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-bottom:14px}
+.da-leg span{display:grid;grid-template-columns:8px 1fr;column-gap:7px;font-size:12px;color:var(--muted);align-items:center}
+.da-leg span i{width:8px;height:8px;border-radius:2px;grid-row:1/3}
+.da-leg b{grid-column:2;font-size:13.5px;color:var(--text);font-variant-numeric:tabular-nums}
+.da-leg small{display:none}
+.da-top div{display:grid;grid-template-columns:minmax(0,1fr) 70px auto;gap:10px;align-items:center;padding:4px 0;font-size:12.5px}
+.da-top span{color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.da-top i{display:block;height:6px;border-radius:4px;background:var(--sunken);overflow:hidden}.da-top u{display:block;height:100%;background:var(--accent);border-radius:4px}
+.da-top b{font-variant-numeric:tabular-nums;color:var(--text);font-weight:600}
+@media(max-width:1100px){.dash-act{grid-template-columns:1fr 1fr}.dash-act .dcard:first-child{grid-column:1/-1}}
+@media(max-width:820px){.dash-act{grid-template-columns:1fr}.dash-kpis .dk:nth-child(1),.dash-kpis .dk:nth-child(2){grid-column:1/-1;padding:18px}.dash-kpis .dk:nth-child(1) .dk-v,.dash-kpis .dk:nth-child(2) .dk-v{font-size:30px}.dash-head h2{font-size:19px}.dash-acts{width:100%}.dh-btn{flex:1;justify-content:center}}
+@media(min-width:821px){#subTabs{display:none!important}}
 </style>
 </head>
 <body>
 
 <div id="authScreen">
   <div class="auth-box">
-    <svg class="auth-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill:var(--accent)"/><g style="fill:var(--on-solid)"><rect x="5.5" y="20.2" width="13" height="4.4" rx="2.2"/><rect x="7" y="14.4" width="13" height="4.4" rx="2.2"/><rect x="5.5" y="8.6" width="13" height="4.4" rx="2.2"/></g><path d="M24.6 24.4V9.4M21.6 12.4l3-3 3 3" stroke="#1D4532" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="auth-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill:var(--accent)"/><g style="fill:var(--on-solid)"><rect x="7.5" y="17.5" width="4.2" height="7.5" rx="1.6"/><rect x="13.9" y="12.5" width="4.2" height="12.5" rx="1.6"/><rect x="20.3" y="7" width="4.2" height="18" rx="1.6"/></g></svg>
     <div class="auth-title">Bankroll</div>
     <div class="auth-sub">Your bets, bookmakers and profit — synced across devices.</div>
     <button class="auth-btn" id="googleLoginBtn">
@@ -3663,59 +3751,26 @@ body{font-family:var(--font);font-feature-settings:"tnum" 1,"cv11" 1;-webkit-fon
 <div class="app">
 <!-- ══ SIDEBAR ══ -->
 <aside class="sidebar" id="sidebar">
-  <div class="sb-brand"><svg class="sb-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill:var(--accent)"/><g style="fill:var(--on-solid)"><rect x="5.5" y="20.2" width="13" height="4.4" rx="2.2"/><rect x="7" y="14.4" width="13" height="4.4" rx="2.2"/><rect x="5.5" y="8.6" width="13" height="4.4" rx="2.2"/></g><path d="M24.6 24.4V9.4M21.6 12.4l3-3 3 3" stroke="#1D4532" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="sb-word">Bankroll<small>Bet tracker</small></div></div>
+  <div class="sb-brand"><svg class="sb-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill:var(--accent)"/><g style="fill:var(--on-solid)"><rect x="7.5" y="17.5" width="4.2" height="7.5" rx="1.6"/><rect x="13.9" y="12.5" width="4.2" height="12.5" rx="1.6"/><rect x="20.3" y="7" width="4.2" height="18" rx="1.6"/></g></svg><div class="sb-word">Bankroll<small>Control de bankroll</small></div><button type="button" class="nav-mini-btn" id="navMini" title="Contraer menú" aria-label="Contraer menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><line x1="9" y1="4" x2="9" y2="20"/></svg></button></div>
   <nav class="nav">
-    <div class="ni ni-primary active" data-page="calc">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
-      New bet
-    </div>
-    <div class="nav-group">Betting</div>
-    <div class="ni" data-page="bets">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-      My bets
-      <span class="nb" id="betsCount">0</span>
-    </div>
-    <div class="ni" data-page="pendientes">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      Pending
-      <span class="nb" id="pendCount">0</span>
-    </div>
-    <div class="ni ni-sub" data-page="categorias" hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41 11 3.83A2 2 0 0 0 9.59 3.24H4a1 1 0 0 0-1 1v5.59a2 2 0 0 0 .59 1.41l9.58 9.58a2 2 0 0 0 2.82 0l4.59-4.59a2 2 0 0 0 .01-2.82z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
-      Categories
-    </div>
-    <div class="ni ni-sub" data-page="blacklist" hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
-      Blacklist
-    </div>
-    <div class="nav-group">Money</div>
-    <div class="ni" data-page="profit">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-      Profit
-    </div>
-    <div class="ni" data-page="casas">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="10" y1="18" x2="10" y2="11"/><line x1="14" y1="18" x2="14" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
-      Bookmakers
-      <span class="nb" id="casasCount">0</span>
-    </div>
-    <div class="nav-group">Workspace</div>
-    <div class="ni ni-sub" data-page="perfil" hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      Profile
-    </div>
-    <div class="ni" data-page="calculadoras">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/><line x1="8" y1="19" x2="10" y2="19"/><line x1="14" y1="19" x2="16" y2="19"/></svg>
-      Calculators
-    </div>
-    <div class="ni ni-sub" data-page="presets" hidden>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-      Saved stakes
-      <span class="nb" id="presetsCount">0</span>
-    </div>
-    <div class="ni" data-page="notas">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg>
-      Notes
-    </div>
+    <div class="ni ni-primary active" data-page="calc" title="Nueva apuesta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg><span class="ni-l">Nueva apuesta</span></div>
+    <div class="nav-group">General</div>
+    <div class="ni ni-profit" data-page="profit:dash" title="Panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span class="ni-l">Panel</span></div>
+    <div class="ni ni-profit" data-page="perfil" title="Estadísticas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span class="ni-l">Estadísticas</span></div>
+    <div class="nav-group">Operativa</div>
+    <div class="ni" data-page="bets" title="Apuestas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="6" x2="20" y2="6"/><line x1="9" y1="12" x2="20" y2="12"/><line x1="9" y1="18" x2="20" y2="18"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg><span class="ni-l">Apuestas</span><span class="nb" id="betsCount">0</span></div>
+    <div class="ni" data-page="pendientes" title="Pendientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg><span class="ni-l">Pendientes</span><span class="nb" id="pendCount">0</span></div>
+    <div class="ni" data-page="casas" title="Bookmakers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 18v-7M9.5 18v-7M14.5 18v-7M19 18v-7"/><path d="M12 3l9 5H3z"/></svg><span class="ni-l">Bookmakers</span><span class="nb" id="casasCount">0</span></div>
+    <div class="nav-group">Finanzas</div>
+    <div class="ni ni-profit" data-page="profit:overview" title="Bankroll"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v14a2 2 0 0 0 2 2h15V7"/><circle cx="16" cy="14" r="1.2"/></svg><span class="ni-l">Bankroll</span></div>
+    <div class="ni" data-page="movimientos" title="Movimientos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h13l-3-3M17 17H4l3 3"/></svg><span class="ni-l">Movimientos</span></div>
+    <div class="ni ni-profit" data-page="profit:money" title="Dinero y costes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="7" y1="15" x2="10" y2="15"/></svg><span class="ni-l">Dinero y costes</span></div>
+    <div class="nav-group">Herramientas</div>
+    <div class="ni" data-page="calculadoras" title="Calculadoras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6.5" x2="16" y2="6.5"/><circle cx="8.5" cy="11.5" r=".6"/><circle cx="12" cy="11.5" r=".6"/><circle cx="15.5" cy="11.5" r=".6"/><circle cx="8.5" cy="15" r=".6"/><circle cx="12" cy="15" r=".6"/><circle cx="15.5" cy="15" r=".6"/><circle cx="8.5" cy="18.5" r=".6"/><circle cx="12" cy="18.5" r=".6"/><circle cx="15.5" cy="18.5" r=".6"/></svg><span class="ni-l">Calculadoras</span></div>
+    <div class="ni" data-page="presets" title="Stakes guardados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg><span class="ni-l">Stakes guardados</span><span class="nb" id="presetsCount">0</span></div>
+    <div class="ni" data-page="categorias" title="Categorías"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 11 3.8A2 2 0 0 0 9.6 3.2H4a1 1 0 0 0-1 1v5.6a2 2 0 0 0 .6 1.4l9.6 9.6a2 2 0 0 0 2.8 0l4.6-4.6a2 2 0 0 0 0-2.8z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg><span class="ni-l">Categorías</span></div>
+    <div class="ni" data-page="blacklist" title="Lista negra"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="5.6" y1="5.6" x2="18.4" y2="18.4"/></svg><span class="ni-l">Lista negra</span></div>
+    <div class="ni" data-page="notas" title="Notas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg><span class="ni-l">Notas</span></div>
   </nav>
   <div class="sb-account">
     <div class="profile-block">
@@ -14812,7 +14867,9 @@ function renderDash(){
     dashKpi('roi','ROI',dPct(roi),dCls(roi||0),dashF.bk||dashF.cat||dashF.type?'solo sin bookmaker, categoría ni tipo':r.from?'sobre el capital al inicio · aprox.':'sobre tu capital',filtered),
     dashKpi('yield','Yield',dPct(m.y,2),dCls(m.y||0),`${fmt(m.S,0)} € apostados`,filtered),
     dashKpi('n','Apuestas',String(m.n),'',`${m.nSet} liquidadas · ${m.nPend} pendientes`,filtered),
-    dashKpi('open','Capital comprometido',fmt(open)+' €','',filtered?`en ${m.nPend} pendientes${m.openFree?` · + ${fmt(m.openFree,0)} € en freebets`:''}`:'en apuestas pendientes',filtered)];
+    dashKpi('open','Capital comprometido',fmt(open)+' €','',filtered?`en ${m.nPend} pendientes${m.openFree?` · + ${fmt(m.openFree,0)} € en freebets`:''}`:'en apuestas pendientes',filtered),
+    dashKpi('free','Capital disponible',fmt(g.br.free)+' €','','libre en bookmakers para apostar'),
+    dashKpi('transit','Pendiente de recibir',fmt(g.br.transit)+' €','',g.br.transit?'retiradas aún no llegadas':'nada en camino')];
   // charts
   const cur=m.curve.map(p=>({y:p.cum,lab:dDay(p.d),tip:`${dDay(p.d)} · día ${dSign(p.v)} · acumulado ${dSign(p.cum)}`}));
   const hist=Object.entries(D.brHist&&typeof D.brHist==='object'?D.brHist:{}).filter(([d])=>(!r.from||d>=r.from)&&(!r.to||d<=r.to)).sort((a,b)=>a[0].localeCompare(b[0]))
@@ -14862,9 +14919,11 @@ function renderDash(){
     return row('Resultado',m.R,pm.R,dSign,1)+row('Yield',m.y||0,pm.y||0,v=>dPct(v,2),1)+row('Apostado',m.S,pm.S,v=>fmt(v,0)+' €',1)+row('Apuestas',m.n,pm.n,v=>String(v),1);})()
     :`<div class="dc-empty">Elige un periodo (este mes, 30 días…) para compararlo con el anterior de la misma duración.</div>`;
   box.innerHTML=`
+    ${dashHeadHtml()}
     <div class="dash-kpis">${kpis.join('')}</div>
     ${dashFiltersHtml()}
     <div class="dash-sum">Mostrando <b>${m.n}</b> apuestas de ${esc(r.label)}${dashF.bk?` en <b>${esc(((D.casas||[]).find(x=>String(x.id)===String(dashF.bk))||{}).name||'')}</b>`:''} · resultado <b class="${dCls(m.R)}">${dSign(m.R)}</b></div>
+    ${dashActivityHtml(g)}
     <div class="dash-grid">
       <section class="dcard wide"><header><h3>Evolución</h3><div class="dseg" role="group"><button type="button" class="${dashEvo==='profit'?'on':''}" data-devo="profit">Beneficio acumulado</button><button type="button" class="${dashEvo==='br'?'on':''}" data-devo="br">Bankroll</button></div></header>${evo}</section>
       <section class="dcard"><header><h3>Beneficio diario</h3><small>${lastDays.length<m.days.length?'últimos 60 días con apuestas':'días con apuestas liquidadas'}</small></header>${daily}</section>
@@ -14880,10 +14939,44 @@ function renderDash(){
       <section class="dcard wide"><header><h3>Comparación con el periodo anterior</h3>${pr?`<small>${dDay(pr.from)} → ${dDay(pr.to)}</small>`:''}</header><div class="dcmp">${cmp}</div></section>
     </div><div class="dtip" id="dashTip" role="tooltip" hidden></div>`;
 }
+// header: greeting + today + quick actions
+function dashHeadHtml(){
+  const h=new Date().getHours(),hi=h<6?'Buenas noches':h<14?'Buenos días':h<21?'Buenas tardes':'Buenas noches';
+  const nm=((document.getElementById('sbName')||{}).textContent||'').trim().split(/\s+/)[0];
+  const day=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+  const pn=visibleBets().filter(b=>b.status==='pending').length+visibleNormals().filter(n=>n.status==='pending').length;
+  return `<div class="dash-head"><div><h2>${esc(hi)}${nm&&nm!=='Surebets'?', '+esc(nm):''}</h2><p>${esc(day.charAt(0).toUpperCase()+day.slice(1))} · así va tu bankroll</p></div>
+    <div class="dash-acts"><button type="button" class="dh-btn pri" data-dgo="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Nueva apuesta</button>
+    <button type="button" class="dh-btn" data-dgo="pendientes">Pendientes${pn?` <b>${pn}</b>`:''}</button><button type="button" class="dh-btn" data-dgo="movimientos">Movimientos</button></div></div>`;
+}
+// recent activity: last bets, last money movements, where the money is
+function dashActivityHtml(g){
+  const items=[...visibleBets().map(b=>({k:'sb',x:b})),...visibleNormals().map(n=>({k:'nm',x:n}))].sort((a,b)=>(b.x.id||0)-(a.x.id||0)).slice(0,6);
+  const stTxt={pending:'Pendiente',won:'Ganada',lost:'Perdida',anulada:'Anulada'};
+  const bets=items.length?items.map(({k,x})=>{const p=k==='sb'?sbShownProfit(x):(x.status==='pending'?null:(x.profit||0));
+    const sub=k==='sb'?(x.legs||[]).map(l=>l.house).filter(Boolean).join(' / '):`${x.house||''}${x.odd?' · @'+fmt(x.odd):''}`;
+    const kind=k==='sb'?(x.mid?'Middle':'Surebet'):({fun:'Funbet',freebet:'Freebet',boost:'Supercuota',normal:isCombi(x)?'Combinada':'Normal'})[nmCat(x)];
+    return `<div class="da-r"><div class="da-i"><b>${esc(x.event||'(sin evento)')}</b><span>${esc(kind)} · ${esc(sub)}</span></div><div class="da-v"><em class="st-${x.status}">${stTxt[x.status]||''}</em>${p!=null&&x.status!=='pending'?`<b class="${p>0.004?'pos':p<-0.004?'neg':''}">${p>0?'+':''}${fmt(p)} €</b>`:`<b>${fmt(k==='sb'?(x.totalStake||0):(x.stake||0))} €</b>`}</div></div>`;}).join(''):'<div class="dc-empty">Aún no has registrado apuestas.</div>';
+  const mv=mvRows().slice(0,5);
+  const moves=mv.length?mv.map(m=>`<div class="da-r"><div class="da-i"><b>${esc(m.label)}</b><span>${esc(m.c.name)} · ${fmtDate(m.date)}${m.pending?' · pendiente':''}</span></div><div class="da-v"><b class="mvc-${m.cls}">${m.cls==='tr'?'':m.amt>0?'+':'−'}${fmt(Math.abs(m.amt))} €</b></div></div>`).join(''):'<div class="dc-empty">Sin depósitos ni retiradas todavía.</div>';
+  const br=g.br,tot=br.total||1;
+  const parts=[['Libre en casas',br.free,'var(--green)'],['En apuestas',br.play,'var(--amber)'],['En el banco',br.bank,'var(--blue)'],['De camino',br.transit,'var(--purple)']].filter(x=>x[1]>0.004);
+  const top=br.rows.filter(r=>r.total>0.004).slice(0,5);
+  const dist=br.total>0?`<div class="da-bar">${parts.map(([l,v,c])=>`<i style="width:${(v/tot*100).toFixed(2)}%;background:${c}" data-tip="${esc(l)}: ${fmt(v)} €"></i>`).join('')}</div>
+    <div class="da-leg">${parts.map(([l,v,c])=>`<span><i style="background:${c}"></i>${esc(l)}<b>${fmt(v)} €</b><small>${fmt(v/tot*100,0)} %</small></span>`).join('')}</div>
+    <div class="da-top">${top.map(r=>`<div><span>${esc(r.c.name)}${r.bank?' · banco':''}</span><i><u style="width:${(r.total/(top[0].total||1)*100).toFixed(1)}%"></u></i><b>${fmt(r.total,0)} €</b></div>`).join('')}</div>`:'<div class="dc-empty">Añade tus bookmakers para ver dónde está tu dinero.</div>';
+  return `<div class="dash-act">
+    <section class="dcard"><header><h3>Últimas apuestas</h3><button type="button" class="dlink" data-dgo="bets">Ver todas</button></header>${bets}</section>
+    <section class="dcard"><header><h3>Movimientos recientes</h3><button type="button" class="dlink" data-dgo="movimientos">Ver todos</button></header>${moves}</section>
+    <section class="dcard"><header><h3>Distribución del capital</h3><small>${fmt(br.total)} €</small></header>${dist}</section></div>`;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dgo]');if(!b||!b.closest('#dashBox'))return;navTo(b.dataset.dgo);const pb=document.getElementById('pgBody');if(pb)pb.scrollTop=0;});
 const DASH_HOW={
   br:['Bankroll actual','Todo tu dinero de apuestas ahora mismo: saldo libre de cada bookmaker + dinero en apuestas pendientes + cuentas de banco + retiradas que van de camino al banco. Es la misma cifra que la tarjeta Bankroll de Overview y que la cuenta Apuestas de Finanzas.','br'],
   total:['Beneficio neto total','Lo que de verdad han dado tus bookmakers (retirado − depositado + saldo + apuestas abiertas, lo que mira Hacienda) menos los costes (software, costes mensuales y gastos del banco). Es el Total Profit de Overview. No sigue los filtros.','total'],
   month:['Beneficio del mes','Resultado de las apuestas de este mes más los ajustes y menos los costes de este mes (los costes cuentan en el mes, nunca en un día). Igual que «This month» de Overview.','month'],
+  free:['Capital disponible','Saldo libre en tus bookmakers ahora mismo: lo que puedes apostar ya. No incluye el dinero en apuestas pendientes ni el del banco.','br'],
+  transit:['Pendiente de recibir','Retiradas de bookmakers hacia tu banco que aún no has marcado como recibidas. Siguen siendo tu dinero: cuentan en el bankroll.','br'],
   week:['Últimos 7 días','Resultado de las apuestas de hoy y los 6 días anteriores, sin costes ni ajustes. Igual que «Last 7 days» de Overview.','week'],
   roi:['ROI','Beneficio ÷ capital. Con todo el historial: beneficio neto total ÷ (bankroll actual − beneficio neto total), es decir, lo que has ganado sobre el dinero tuyo que sigue dentro. Con un periodo: resultado del periodo ÷ el bankroll que había al empezarlo (bankroll actual menos todo lo ganado desde entonces). Los depósitos y retiradas posteriores no se saben día a día, por eso en un periodo es aproximado. Con una bookmaker, categoría o tipo elegidos no se calcula: no tienen un capital propio sobre el que dividir.','roi'],
   yield:['Yield','Resultado de las apuestas liquidadas pagadas con tu dinero ÷ lo que apostaste en ellas × 100. Las freebets quedan fuera de los dos lados (no arriesgas dinero) y las anuladas no cuentan como apostado. Es lo que la pestaña Stats llama ROI.','yield'],
@@ -14954,6 +15047,10 @@ const pgMeta={
   presets:{title:'Saved stakes',sub:'The stakes you always use for some odds — filled in by themselves in New bet. Tap Edit to change one.'},
 };
 // pages that live inside another one, reached with the tabs at the top of it
+const PAGE_HEAD={calc:['Nueva apuesta','Surebets, middles, apuestas normales y freebets, sueltas o combinadas'],bets:['Apuestas','Todo lo que has registrado, por tipo'],pendientes:['Pendientes','Apuestas a la espera de resultado'],
+  'profit:dash':['Panel','Tu centro de control: bankroll, resultados y tendencias'],'profit:overview':['Bankroll','Tu dinero, el beneficio total y su evolución por meses'],perfil:['Estadísticas','Rendimiento detallado por tipo, bookmaker y categoría'],'profit:money':['Dinero y costes','Depósitos, retiradas, gastos y costes de software'],
+  casas:['Bookmakers','Saldo y actividad de cada casa'],movimientos:['Movimientos','Depósitos, retiradas, transferencias y correcciones de todas tus cuentas'],calculadoras:['Calculadoras','Kelly, no-vig, hedge, freebets y exchange'],presets:['Stakes guardados','Cuotas que ves a menudo con los stakes que usas siempre'],
+  categorias:['Categorías','Organiza tus apuestas por competición o estrategia'],blacklist:['Lista negra','Equipos en los que no quieres apostar'],notas:['Notas','Tus apuntes, organizados en carpetas']};
 const PAGE_GROUPS={
   bets:[['bets','All bets'],['categorias','Categories'],['blacklist','Blacklist']],
   profit:[['profit:dash','Panel'],['profit:overview','Overview'],['perfil','Stats'],['profit:money','Money & costs']],
@@ -15025,7 +15122,8 @@ function navTo(page){
     mergeProfitPages();
     curPage=page;
     try{applyCourt();}catch(e){}
-    const item=document.querySelector(`.ni[data-page="${GROUP_OF[page]||page}"]`);
+    const navKey=page==='profit'?'profit:'+profitTab:page;
+    const item=document.querySelector(`.ni[data-page="${navKey}"]`)||document.querySelector(`.ni[data-page="${GROUP_OF[page]||page}"]`);
     document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));if(item)item.classList.add('active');
     document.getElementById('phNewBet').style.display=(page==='calc'||page==='bets')?'none':'';
     const tabPages=hideProfit?['bets','pendientes','calc','casas']:['bets','pendientes','calc','profit'],tp=GROUP_OF[page]||page;
@@ -15038,6 +15136,7 @@ function navTo(page){
     const gm=pgMeta[GROUP_OF[page]||page];
     document.getElementById('pgTitle').textContent=gm.title;
     document.getElementById('pgSub').textContent=gm.sub;
+    {const hk=page==='profit'?'profit:'+profitTab:page,hm=PAGE_HEAD[hk];if(hm){document.getElementById('pgTitle').textContent=hm[0];document.getElementById('pgSub').textContent=hm[1];}}
     renderSubTabs(page,profitTab);
     if(page==='profit')document.getElementById('page-profit').dataset.tab=profitTab;
     if(page==='calc')renderTodaySub();
@@ -15056,6 +15155,10 @@ function navTo(page){
     if(window.innerWidth<600)closeSB();
 }
 document.querySelectorAll('.ni[data-page]').forEach(item=>item.addEventListener('click',()=>navTo(item.dataset.page)));
+// ── Sidebar: collapse to an icon rail on desktop (per device)
+(function(){const r=document.documentElement;try{if(localStorage.getItem('sb_nav')==='mini')r.classList.add('nav-mini');}catch(e){}
+  const b=document.getElementById('navMini');if(b)b.addEventListener('click',e=>{e.stopPropagation();const on=!r.classList.contains('nav-mini');r.classList.toggle('nav-mini',on);b.title=on?'Expandir menú':'Contraer menú';try{localStorage.setItem('sb_nav',on?'mini':'full');}catch(err){}});})();
+
 
 // ── Hide profit: one switch (eye in the header), remembered on this device. Hides the daily and monthly profit (Profit tab) ──
 let hideProfit=false;try{hideProfit=localStorage.getItem('sb_hide_profit')==='1';}catch(e){}
