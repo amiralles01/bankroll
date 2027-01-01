@@ -6506,7 +6506,7 @@ function gapParts(all){
   visibleNormals().forEach(n=>{const p=n.profit||0;if(!p)return;const st=n.status==='won'||n.status==='lost';
     if(!st){if(n.status!=='pending'&&n.status!=='anulada')noStatus+=p;return;}if(!bkKey(n.house))noHouse+=p;});
   const counted=new Set(trackedAdj().map(a=>a.casa+'|'+a.id));let adjOut=0;
-  visibleCasas().filter(c=>!isBank(c)).forEach(c=>(c.adjLog||[]).forEach(a=>{if(a.delta&&!counted.has(c.name+'|'+(a.id||0)))adjOut+=a.delta;}));
+  visibleCasas().filter(c=>!isBank(c)).forEach(c=>(c.adjLog||[]).forEach(a=>{if(a.delta&&!preArc(a.date)&&!counted.has(c.name+'|'+(a.id||0)))adjOut+=a.delta;}));
   const unk=unknown.reduce((a,x)=>a+x.v,0);
   // deposits / withdrawals the app never recorded as a movement (totals typed by hand), and money lost by someone else
   let cash=0,third=0;
@@ -6840,7 +6840,7 @@ function bkBetYears(){
 // money lost here by other people (a friend betting on your account) over every year: it isn't your loss
 const casaThird=c=>Object.values(c.rt||{}).reduce((a,o)=>a+(+(o&&o.third)||0),0);
 // what a bookmaker really made you, all time: withdrawn − deposited + what's in it now (balance + pending bets) + others' losses
-function casaReal(c,ledger){const cf=casaCashFlow(c),m=casaMoney(c,ledger);return +(cf.out-cf.in+m.balance+m.inPlay+casaThird(c)).toFixed(2);}
+function casaReal(c,ledger){const cf=casaCashFlow(c),m=casaMoney(c,ledger);return +(cf.out-cf.in+m.balance+m.inPlay+casaThird(c)-arcBase(c)).toFixed(2);}
 // One bookmaker in one year, counted by money: withdrawn − deposited + balance on 31 Dec − balance on 1 Jan (+ others' losses).
 // Works even with bets missing from the app. Every value can be typed by hand (c.rt[y] = {dep,wd,third}, c.yb[y] = balance on 31 Dec of y).
 function rentaCasa(c,y,ledgerY,betYears,cy){
@@ -6916,6 +6916,7 @@ function renderRenta(){
       ${it('Logged in the app',sg(r.logged),Math.abs(diff)>=0.01?`${sg(diff)} not logged`:'matches the money','')}
     </div></div></div>`;
   if(r.missing)h+=`<div class="rt-alert"><b>${r.missing} bookmaker${r.missing===1?'':'s'} counted by bets only.</b> Tap ${r.missing===1?'it':'each one'} and type the balance it had on 1 Jan ${r.y}${r.y===cy?'':` and 31 Dec ${r.y}`}, so the money says what you really made.</div>`;
+  if(D.archives&&D.archives[r.y])h+=`<div class="rt-alert"><b>${r.y} está archivado.</b> Sus apuestas ya no están en la app, así que estas cifras no sirven para la Renta de ${r.y}. El resumen está en bankroll_cierre_${r.y}.json; para verlo aquí: Dinero y costes → Volver a meter ${r.y}.</div>`;
   if(!r.rows.length)h+=`<div class="card st-card"><div class="cb"><div class="bk-hist-empty" style="padding:22px 0;text-align:center">Nothing recorded in ${r.y}.</div></div></div>`;
   else{
     const max=Math.max(...r.rows.map(x=>Math.abs(x.res)),0.01);
@@ -7002,7 +7003,7 @@ function realProfitInfo(all){
   if(!(dep>0))return null;
   const ledger=bookmakerLedger();
   // Hacienda = what the bookmakers report: withdrawn − deposited + balance (a friend's deposits count, they're in your name)
-  const third=+bk.reduce((a,c)=>a+casaThird(c),0).toFixed(2);
+  const third=+(bk.reduce((a,c)=>a+casaThird(c),0)-arcThird()).toFixed(2);
   const hac=+(bk.reduce((a,c)=>a+casaReal(c,ledger),0)-third).toFixed(2);
   const costs=+(-(all||[]).filter(e=>e.cat==='cost'||e.cat==='software'||e.cat==='expense').reduce((a,e)=>a+e.profit,0)).toFixed(2);
   const recorded=(all||[]).reduce((a,e)=>a+e.profit,0);
@@ -7186,6 +7187,18 @@ function unhideItem(key){if(D.hidden)delete D.hidden[key];save();}
 function visibleBets(){return D.bets.filter(b=>!isHidden('sb:'+b.id));}
 function visibleNormals(){return D.normals.filter(n=>!isHidden('nm:'+n.id));}
 function visibleCasas(){return D.casas.filter(c=>!isHidden('casa:'+c.id));}
+// ── Archived years («Archivar 2026»): the settled bets of a closed year leave the app; they live on in
+// bankroll_cierre_YYYY.json. D.archives {'2026':{year,cut:'2027-01-01',at,nb,nn,carry:{casaId:€},base:{casaId:€},third,net}}
+// carry = what those bets left in each bookmaker (so no balance moves); base = each bookmaker's real result
+// (withdrawn − deposited + balance) at that moment, so Bet results and Total Profit start again from 0.
+// Costs, corrections and money movements dated before cut stop showing too (their data stays: balances
+// need it). «Volver a meter 2026» with that file puts the bets back and drops the record.
+function arcYears(){return D.archives&&typeof D.archives==='object'?Object.values(D.archives).filter(a=>a&&a.cut).sort((a,b)=>a.cut<b.cut?-1:1):[];}
+function arcCut(){return arcYears().reduce((m,a)=>a.cut>m?a.cut:m,'');}
+function preArc(d){const c=arcCut();return !!(c&&d&&d<c);}
+function arcCarry(c){return cents(arcYears().reduce((s,a)=>s+(+(a.carry||{})[c.id]||0),0));}
+function arcBase(c){return cents(arcYears().reduce((s,a)=>s+(+(a.base||{})[c.id]||0),0));}
+function arcThird(){return cents(arcYears().reduce((s,a)=>s+(+a.third||0),0));}
 function moveLabel(c,h){
   const name=id=>(D.casas.find(x=>x.id===id)||{}).name||'bank';
   switch(moveKind(c,h)){
@@ -8154,6 +8167,7 @@ function mvRows(){
     if(k==='out-transfer'){const o=D.casas.find(x=>x.id===h.toId);if(o&&!isHidden('casa:'+o.id)&&(o.history||[]).some(x=>x.type==='dep'&&x.fromBank===c.id&&Math.abs(x.amount-h.amount)<0.005))return;}
     if(k==='in-transfer'){const o=D.casas.find(x=>x.id===h.fromId);if(o&&!isHidden('casa:'+o.id)&&(o.history||[]).some(x=>x.type==='wd'&&x.toBank===c.id&&Math.abs(x.amount-h.amount)<0.005))return;}
     const pend=h.type==='wd'&&h.status==='pending';
+    if(preArc(h.date)&&!pend&&!(k==='out-to-bank'&&!h.transferDone))return; // archived year
     let cls,label;
     if(k==='in-personal'){cls='dep';label=h.init?'Saldo inicial':'Depósito de tu bolsillo';}
     else if(k==='out-personal'){cls='wd';label='Retirada para ti';}
@@ -8164,7 +8178,7 @@ function mvRows(){
     else {cls='tr';label=`${mvName(h.fromId)} → ${c.name}`;}
     out.push({date:h.date||'',id:h.id||0,c,kind:k,cls,amt:h.type==='dep'?h.amount:-h.amount,label,pending:pend,note:h.note||''});
   }));
-  cs.forEach(c=>(c.adjLog||[]).forEach(a=>{if(a.delta)out.push({date:a.date||'',id:a.id||0,c,kind:'adj',cls:'adj',amt:a.delta,label:'Corrección de saldo',pending:false,note:''});}));
+  cs.forEach(c=>(c.adjLog||[]).forEach(a=>{if(a.delta&&!preArc(a.date))out.push({date:a.date||'',id:a.id||0,c,kind:'adj',cls:'adj',amt:a.delta,label:'Corrección de saldo',pending:false,note:''});}));
   return out.sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:(b.id-a.id));
 }
 // Activity centre: bets registered / settled, promo refunds and costs, next to the money moves (read-only)
@@ -8185,8 +8199,8 @@ function actRows(){
     if(rf)out.push({date:x.resolveDate||x.date||reg,id:(x.id||0)+0.7,c:null,cls:'ref',label:`Reembolso de promo · ${ev}`,sub:(rf.kind==='fb'?'en freebet':'en dinero')+(hs?' · '+hs:''),amt:+rf.amt||0,neutral:rf.kind==='fb',open:kind+':'+x.id,hs,note:''});
   };
   visibleBets().forEach(b=>one('sb',b));visibleNormals().forEach(n=>one('nm',n));
-  trackedCosts().forEach((k,i)=>out.push({date:k.date,id:i,c:null,cls:'cost',label:k.name||'Coste mensual',sub:k.casa?'pagado desde '+k.casa:'coste mensual',amt:k.profit,hs:k.casa||'',note:''}));
-  softwareCharges().forEach((k,i)=>out.push({date:k.date,id:i,c:null,cls:'cost',label:k.name||'Software',sub:'software',amt:k.profit,hs:'',note:''}));
+  trackedCosts().forEach((k,i)=>{if(!preArc(k.date))out.push({date:k.date,id:i,c:null,cls:'cost',label:k.name||'Coste mensual',sub:k.casa?'pagado desde '+k.casa:'coste mensual',amt:k.profit,hs:k.casa||'',note:''});});
+  softwareCharges().forEach((k,i)=>{if(!preArc(k.date))out.push({date:k.date,id:i,c:null,cls:'cost',label:k.name||'Software',sub:'software',amt:k.profit,hs:'',note:''});});
   return out;
 }
 function mvFiltered(){
@@ -8592,11 +8606,11 @@ function profitEntries(){
   const all=[];
   visibleBets().forEach(b=>{const rd=b.date||b.resolveDate;if(rd&&b.profit!==undefined)all.push({date:rd,profit:betProfit(b),cat:statCat('sb',b),cid:b.categoryId||null,cid2:b.cat2||null,rk:'sb',ref:b})});
   visibleNormals().forEach(n=>{const rd=n.date||n.resolveDate;if(rd&&n.profit!==undefined&&n.profit!==0)all.push({date:rd,profit:n.profit,cat:statCat('nm',n),cid:n.categoryId||null,cid2:n.cat2||null,rk:'nm',ref:n})});
-  trackedCosts().forEach(a=>all.push({date:a.date,profit:a.profit,cat:'cost'}));
-  softwareCharges().forEach(a=>all.push({date:a.date,profit:a.profit,cat:'software'}));
+  trackedCosts().forEach(a=>{if(!preArc(a.date))all.push({date:a.date,profit:a.profit,cat:'cost'});});
+  softwareCharges().forEach(a=>{if(!preArc(a.date))all.push({date:a.date,profit:a.profit,cat:'software'});});
   migrateBanks();ensureAdjLogs();
-  trackedAdj().forEach(a=>all.push({date:a.date,profit:a.profit,cat:'adjust'}));
-  trackedExpenses().forEach(a=>all.push({date:a.date,profit:a.profit,cat:'expense'}));
+  trackedAdj().forEach(a=>{if(!preArc(a.date))all.push({date:a.date,profit:a.profit,cat:'adjust'});});
+  trackedExpenses().forEach(a=>{if(!preArc(a.date))all.push({date:a.date,profit:a.profit,cat:'expense'});});
   return all;
 }
 function renderProfit(){
@@ -8666,7 +8680,7 @@ function renderProfit(){
   wireMonthChart();
   {const bh=document.getElementById('brHero');if(bh)bh.innerHTML=brHeroHtml();}
 
-  {const bb=document.getElementById('bankrollBox');if(bb)bb.innerHTML=bankrollCardHtml(all);else document.getElementById('totalHero').insertAdjacentHTML('beforeend',bankrollCardHtml(all));}
+  {const bb=document.getElementById('bankrollBox');if(bb)bb.innerHTML=yearArcCardHtml()+bankrollCardHtml(all);else document.getElementById('totalHero').insertAdjacentHTML('beforeend',bankrollCardHtml(all));}
   const visibleKeysDesc=[...visibleKeys].reverse();
   const hiddenKeysDesc=[...hiddenKeys].reverse();
 
@@ -8922,6 +8936,7 @@ function restoreFromBackup(text){
   let B;try{B=JSON.parse(text);}catch(e){toast('That file is not a backup (JSON)');return;}
   const bs=Array.isArray(B&&B.bets)?B.bets:[],ns=Array.isArray(B&&B.normals)?B.normals:[];
   if(!bs.length&&!ns.length){toast('No bets found in that file');return;}
+  if(unarchiveFrom(B))return; // bets of an archived year: «Volver a meter»
   const hb=new Set(D.bets.map(x=>x.id)),hn=new Set(D.normals.map(x=>x.id));
   const mb=bs.filter(x=>x&&x.id!=null&&!hb.has(x.id)),mn=ns.filter(x=>x&&x.id!=null&&!hn.has(x.id));
   if(!mb.length&&!mn.length){toast('Nothing missing: every bet in the backup is already in the app');return;}
@@ -8967,7 +8982,10 @@ function importManual(data){
     return false;
   }
 
-  let addedBets=0,addedNormals=0;
+  let addedBets=0,addedNormals=0,skipArc=0;
+  if(arcCut()){const old=x=>x&&x.status!=='pending'&&preArc(x.date);
+    [betsArr,normalsArr].forEach(a=>{if(Array.isArray(a))for(let i=a.length-1;i>=0;i--)if(old(a[i])){a.splice(i,1);skipArc++;}});
+    if(skipArc)toast(`${skipArc} apuestas liquidadas de un año archivado no se han metido: usa Dinero y costes → Volver a meter`);}
   if(betsArr){const before=D.bets.length;D.bets=mergeById(D.bets,betsArr);addedBets=D.bets.length-before;}
   if(normalsArr){const before=D.normals.length;D.normals=mergeById(D.normals,normalsArr);addedNormals=D.normals.length-before;}
 
@@ -10926,8 +10944,9 @@ function casaMoney(c,ledger){
   const deposited=c.amount||0, adj=c.balAdj||0;
   // a bank pays its monthly costs out of its own balance
   const costsPaid=isBank(c)?+costCharges(c).reduce((a,x)=>a-x.profit,0).toFixed(2):0;
-  const balance=+(deposited+e.settled+adj-e.inPlay-costsPaid).toFixed(2);
-  return {deposited,settled:+e.settled.toFixed(2),inPlay:+e.inPlay.toFixed(2),open:e.open,adj,costsPaid,balance};
+  const carry=arcCarry(c); // what the bets of archived years left here
+  const balance=+(deposited+e.settled+carry+adj-e.inPlay-costsPaid).toFixed(2);
+  return {deposited,settled:+e.settled.toFixed(2),inPlay:+e.inPlay.toFixed(2),open:e.open,adj,costsPaid,carry,balance};
 }
 // v7: a monogram per bookmaker (first letter, a hue from its name) — identity without logos
 function bkAv(n){n=String(n||'?').trim();let h=0;for(const ch of n.toLowerCase())h=(h*31+ch.charCodeAt(0))%360;const L=(n.match(/[A-Za-zÀ-ÿ0-9]/)||['?'])[0].toUpperCase();return `<span class="bk-av" style="--h:${h}" aria-hidden="true" data-l="${esc(L)}"></span>`;}
@@ -11103,7 +11122,7 @@ function renderCasas(filter=''){
     }else if(mode==='bets'){
       panelHtml=bkBetsPanelHtml(c);
     }else if(mode==='hist'){
-      const hist=(c.history||[]).slice().sort((a,b)=>(b.id||0)-(a.id||0));
+      const hist=(c.history||[]).filter(h=>!preArc(h.date)||(h.type==='wd'&&h.status==='pending')||(h.toBank&&!h.transferDone)).sort((a,b)=>(b.id||0)-(a.id||0));
       panelHtml=`<div class="bk-panel">
         <div class="bk-panel-title">Deposit / withdrawal history</div>
         ${!hist.length?`<div class="bk-hist-empty">No movements recorded yet.</div>`:`<div class="bk-hist-list">${hist.map(h=>{
@@ -11136,7 +11155,7 @@ function renderCasas(filter=''){
           const cell=(l,v,sub)=>`<div class="bk-cash${mode==='cash'?' on':''}" role="button" tabindex="0" data-bk-toggle="cash" data-cid="${c.id}" title="Tap to type the real totals from the bookmaker's website"><span>${l}${f.edited?' · edited':''} ${ed}</span><b>${fmt(v)} €</b>${sub?`<small class="bk-dir">${sub}</small>`:''}</div>`;
           return cell('Deposited',f.in,'all time')+cell('Withdrawn',f.out,f.pendOut?`${fmt(f.pendOut)} € on its way`:'all time')+
           `<div><span>In pending bets${mny.open?` (${mny.open})`:''}</span><b class="${mny.inPlay>0?'yel':''}">${fmt(mny.inPlay)} €</b></div>
-          <div title="Withdrawn ${fmt(f.out)} − deposited ${fmt(f.in)} + balance ${fmt(amt)} + pending ${fmt(mny.inPlay)}${th?` + ${fmt(th)} lost by others`:''}: what your bets here really made you, logged or not. Hacienda counts it without the others' part." class="pv"><span>Bet results</span><b class="${cl(real)}">${sg(real)}</b><small class="bk-dir">out − in + balance${th?` · +${fmt(th)} others`:''}</small></div>
+          <div title="Withdrawn ${fmt(f.out)} − deposited ${fmt(f.in)} + balance ${fmt(amt)} + pending ${fmt(mny.inPlay)}${th?` + ${fmt(th)} lost by others`:''}: what your bets here really made you, logged or not. Hacienda counts it without the others' part." class="pv"><span>Bet results</span><b class="${cl(real)}">${sg(real)}</b><small class="bk-dir">${arcBase(c)||arcCarry(c)?'desde el '+fmtDate(arcCut()):'out − in + balance'}${th?` · +${fmt(th)} others`:''}</small></div>
           <div class="pv" title="The result of the bets you logged here${mny.adj?` (balance corrections: ${sg(mny.adj)})`:''}"><span>Logged in the app</span><b class="${cl(mny.settled)}">${sg(mny.settled)}</b><small class="bk-dir">${Math.abs(nl)>=0.01?`${sg(nl)} not logged`:'matches Bet results'}</small></div>`;})()}
       </div>`}
       <div class="bk-actions">
@@ -16474,25 +16493,114 @@ function yearCloseSummary(y){
   return {year:y,createdAt:new Date().toISOString(),netProfit:cents(sum(()=>true)),betsResult:cents(m.R),bets:m.n,settled:m.nSet,pending:m.nPend,staked:cents(m.S),yield:m.y==null?null:Math.round(m.y*100)/100,
     bankrollNow:bankrollParts().total,note:'Archivo de cierre de Bankroll: copia completa de tus datos + resumen del año. Para volver a meter sus apuestas: Dinero y costes → Recuperar apuestas de una copia.',renta};
 }
-function downloadYearClose(y){
-  y=y||yearToClose();const sm=yearCloseSummary(y);
+function downloadYearClose(y,forArchive){
+  y=y||yearToClose();const sm=yearCloseSummary(y);if(forArchive)sm.archive=true;
   const blob=new Blob([JSON.stringify(Object.assign({},D,{yearClose:sm}),null,1)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`bankroll_cierre_${y}.json`;document.body.appendChild(a);a.click();a.remove();
   try{localStorage.setItem('sb_yclose_'+y,new Date().toISOString());}catch(e){}
   toast(`Cierre de ${y} descargado · ${dSign(sm.netProfit)}`);
   if(typeof renderDash==='function'&&curPage==='profit')try{renderDash();}catch(e){}
 }
-// shown on the Panel from 28 Dec to the end of January until that year's file is downloaded
+// ── Archive a closed year: the file first, then its settled bets leave the app (see arcYears)
+function arcYearToDo(){const y=+todayLocalISO().slice(0,4)-1;return D.archives&&D.archives[y]?null:y;}
+function arcItemsOf(y){const cut=(+y+1)+'-01-01',from=arcCut();
+  const old=x=>x&&x.status!=='pending'&&isoDay(x.date)&&x.date<cut&&(!from||x.date>=from);
+  return {cut,bets:D.bets.filter(old),normals:D.normals.filter(old)};}
+function arcBalances(){const L=bookmakerLedger(),m={};D.casas.forEach(c=>{const x=casaMoney(c,L);m[c.id]=cents(x.balance+x.inPlay);});return m;}
+function arcSameBal(a,b){return Object.keys(a).every(k=>Math.abs((a[k]||0)-(b[k]||0))<0.015);}
+function arcRefresh(){try{updateBadges();}catch(e){}['renderProfit','renderPendientes','renderCasas','renderSurebets','renderNormals','renderMovimientos'].forEach(f=>{try{if(typeof window[f]==='function')window[f]();}catch(e){}});try{if(curPage==='profit'&&typeof renderDash==='function')renderDash();}catch(e){}}
+function archiveYear(y){
+  y=+y;if(D.archives&&D.archives[y]){toast(`${y} ya está archivado`);return false;}
+  const {cut,bets,normals}=arcItemsOf(y);
+  if(!bets.length&&!normals.length){toast(`No hay apuestas liquidadas de ${y} en la app`);return false;}
+  const sB=new Set(bets),sN=new Set(normals),before=arcBalances();
+  const L=bookmakerLedger(x=>sB.has(x)||sN.has(x)),led=bookmakerLedger(),rest=bookmakerLedger(x=>!sB.has(x)&&!sN.has(x)),carry={},base={};let third=0;
+  // base = the real result up to the cut: what stays in the app (later bets, corrections from the cut on) keeps counting
+  D.casas.forEach(c=>{const k=bkKey(c.name||''),e=L.get(k),v=e?cents(e.settled):0;if(Math.abs(v)>=0.005)carry[c.id]=v;
+    if(!isBank(c)){const re=rest.get(k),late=(c.adjLog||[]).reduce((a,x)=>a+(x.date>=cut?(+x.delta||0):0),0);
+      const r=cents(casaReal(c,led)-(re?re.settled:0)-late);if(Math.abs(r)>=0.005)base[c.id]=r;if(!isHidden('casa:'+c.id))third+=casaThird(c);}});
+  const sm=yearCloseSummary(y),oldB=D.bets,oldN=D.normals;
+  if(!D.archives||typeof D.archives!=='object')D.archives={};
+  D.archives[y]={year:y,cut,at:new Date().toISOString(),nb:bets.length,nn:normals.length,carry,base,third:cents(third),net:sm.netProfit};
+  D.bets=oldB.filter(x=>!sB.has(x));D.normals=oldN.filter(x=>!sN.has(x));
+  if(!arcSameBal(before,arcBalances())){ // never: but if a balance would move, nothing is removed
+    D.bets=oldB;D.normals=oldN;delete D.archives[y];if(!Object.keys(D.archives).length)delete D.archives;
+    toast('No se ha quitado nada: algún saldo habría cambiado');return false;}
+  save();arcRefresh();
+  toast(`${y} archivado · ${bets.length+normals.length} apuestas fuera de la app`,'Deshacer',()=>{D.bets=oldB.filter(x=>sB.has(x)||D.bets.includes(x)).concat(D.bets.filter(x=>!oldB.includes(x)));D.normals=oldN.filter(x=>sN.has(x)||D.normals.includes(x)).concat(D.normals.filter(x=>!oldN.includes(x)));D.bets.sort(byIdDesc);D.normals.sort(byIdDesc);delete D.archives[y];if(!Object.keys(D.archives).length)delete D.archives;save();arcRefresh();});
+  return true;
+}
+// the file's bets of archived years come back and their records go (only when every balance stays the same)
+function unarchiveFrom(B){
+  const arcs=arcYears();if(!arcs.length)return false;
+  const bs=Array.isArray(B&&B.bets)?B.bets:[],ns=Array.isArray(B&&B.normals)?B.normals:[];
+  const hb=new Set(D.bets.map(x=>x.id)),hn=new Set(D.normals.map(x=>x.id));
+  let prev='';const hit=[];
+  arcs.forEach(a=>{const lo=prev,hi=a.cut;prev=a.cut;
+    const inR=x=>x&&x.id!=null&&x.status!=='pending'&&isoDay(x.date)&&x.date<hi&&(!lo||x.date>=lo);
+    const mb=bs.filter(x=>inR(x)&&!hb.has(x.id)),mn=ns.filter(x=>inR(x)&&!hn.has(x.id));
+    if(mb.length||mn.length)hit.push({a,mb,mn});});
+  if(!hit.length)return false;
+  const ys=hit.map(h=>h.a.year).join(', '),n=hit.reduce((s,h)=>s+h.mb.length+h.mn.length,0);
+  if(!confirm(`Volver a meter ${ys} en la app: ${n} apuestas de ese año vuelven a salir en Panel, Stats, Movimientos y Profit. Los saldos de tus casas no cambian. ¿Seguimos?`))return true;
+  const before=arcBalances(),oldB=D.bets,oldN=D.normals,oldA=JSON.parse(JSON.stringify(D.archives));
+  hit.forEach(h=>{D.bets=D.bets.concat(h.mb);D.normals=D.normals.concat(h.mn);delete D.archives[h.a.year];});
+  if(!Object.keys(D.archives).length)delete D.archives;
+  if(!arcSameBal(before,arcBalances())){D.bets=oldB;D.normals=oldN;D.archives=oldA;
+    alert(`Este archivo no tiene todas las apuestas de ${ys}, así que no se ha metido nada (los saldos habrían cambiado). Usa el archivo bankroll_cierre_${hit[0].a.year}.json que se descargó al archivar.`);return true;}
+  D.bets.sort(byIdDesc);D.normals.sort(byIdDesc);save();arcRefresh();
+  toast(`${ys} vuelve a estar en la app · ${n} apuestas`);
+  return true;
+}
+function arcPickFile(){const f=document.createElement('input');f.type='file';f.accept='.json,application/json';
+  f.onchange=()=>{const file=f.files&&f.files[0];if(!file)return;const rd=new FileReader();rd.onload=()=>{let B;try{B=JSON.parse(rd.result);}catch(e){toast('Ese archivo no es una copia (JSON)');return;}
+    if(!unarchiveFrom(B))toast('Ese archivo no tiene apuestas de los años archivados que falten en la app');};rd.readAsText(file);};f.click();}
+// two steps, each one a tap (iPhone only downloads on a tap): 1 download the file, 2 remove the year
+function openArchiveSheet(y){
+  y=+y||arcYearToDo();if(!y)return;const {bets,normals}=arcItemsOf(y),n=bets.length+normals.length;
+  let ov=document.getElementById('arcModal');if(ov)ov.remove();
+  ov=document.createElement('div');ov.id='arcModal';ov.className='modal-ov';ov.style.cssText='display:flex;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:300;align-items:center;justify-content:center';
+  ov.innerHTML=`<div class="modal-inner" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:20px;width:100%;max-width:480px;margin:16px;max-height:86vh;overflow:auto">
+    <div style="font-size:16px;font-weight:700;margin-bottom:6px">Archivar ${y}</div>
+    <div style="font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:14px">${n?`Se guardan en un archivo y se quitan de la app las <b>${n}</b> apuestas liquidadas de ${y}. Lo de ${y} deja de salir en Panel, Stats, Movimientos y Profit, y todo empieza de 0 en ${y+1}.<br><br>Los saldos de tus casas no cambian y las apuestas pendientes se quedan. Para volver a verlo: <b>Dinero y costes → Volver a meter ${y}</b>, con ese archivo.`:`No hay apuestas liquidadas de ${y} en la app.`}</div>
+    ${n?`<div style="display:flex;flex-direction:column;gap:9px">
+      <button type="button" class="btn-reg" id="arcDl">1 · Descargar bankroll_cierre_${y}.json</button>
+      <div id="arcHint" style="font-size:12px;color:var(--muted);display:none">Guárdalo en Archivos, iCloud o Drive. Sin él no podrás volver a ver ${y}.</div>
+      <button type="button" class="btn-s" id="arcGo" disabled style="opacity:.5">2 · Ya está guardado: quitar ${y} de la app</button>
+    </div>`:''}
+    <div style="display:flex;margin-top:12px"><button type="button" class="btn-s" id="arcClose" style="flex:1">Cancelar</button></div></div>`;
+  document.body.appendChild(ov);
+  ov.addEventListener('click',e=>{
+    if(e.target===ov||e.target.closest('#arcClose')){ov.remove();return;}
+    if(e.target.closest('#arcDl')){downloadYearClose(y,true);const g=ov.querySelector('#arcGo');g.disabled=false;g.style.opacity='';g.className='btn-reg';ov.querySelector('#arcHint').style.display='';return;}
+    if(e.target.closest('#arcGo')&&!e.target.closest('#arcGo').disabled){if(archiveYear(y))ov.remove();}
+  });
+}
+// Panel banner: from 28 Dec, download the year's file; from 1 Jan until it's archived, archive last year
 function yearCloseBannerHtml(){
-  const t=todayLocalISO(),md=t.slice(5);if(!(md>='12-28'||t.slice(5,7)==='01'))return '';
+  const t=todayLocalISO(),md=t.slice(5);
+  const ay=arcYearToDo();
+  if(ay&&!localStorage.getItem('sb_yarc_hide_'+ay)){const {bets,normals}=arcItemsOf(ay),n=bets.length+normals.length;
+    if(n)return `<div class="yc-ban"><div><b>Cierre del año ${ay}</b><span>Guarda ${ay} en un archivo y quítalo de la app: ${n} apuestas liquidadas dejan de salir y ${ay+1} empieza de 0. Tus saldos no cambian y lo puedes volver a meter cuando quieras.</span></div>
+    <div class="yc-acts"><button type="button" class="dh-btn pri" data-yc-arc="${ay}">Archivar ${ay}</button><button type="button" class="dh-btn" data-yc-dl="${ay}">Solo descargar</button><button type="button" class="dlink" data-yc-archide="${ay}">Ahora no</button></div></div>`;}
+  if(md<'12-28')return '';
   const y=yearToClose();if(localStorage.getItem('sb_yclose_'+y)||localStorage.getItem('sb_yclose_hide_'+y))return '';
-  const ny=y+1,yearOn=dashF.per==='year';
-  return `<div class="yc-ban"><div><b>Cierre del año ${y}</b><span>Descarga un archivo con todo lo de ${y} (apuestas, casas, movimientos y su resumen). Se puede volver a meter en la app cuando quieras.${t.slice(0,4)==String(ny)&&!yearOn?` Y si quieres, mira ${ny} desde cero.`:''}</span></div>
-    <div class="yc-acts"><button type="button" class="dh-btn pri" data-yc-dl="${y}">Descargar cierre de ${y}</button>${t.slice(0,4)==String(ny)&&!yearOn?`<button type="button" class="dh-btn" data-yc-year>Ver ${ny} desde cero</button>`:''}<button type="button" class="dlink" data-yc-hide="${y}">Ahora no</button></div></div>`;
+  return `<div class="yc-ban"><div><b>Cierre del año ${y}</b><span>Descarga un archivo con todo lo de ${y} (apuestas, casas, movimientos y su resumen). El 1 de enero podrás archivar ${y}: se quita de la app y ${y+1} empieza de 0.</span></div>
+    <div class="yc-acts"><button type="button" class="dh-btn pri" data-yc-dl="${y}">Descargar cierre de ${y}</button><button type="button" class="dlink" data-yc-hide="${y}">Ahora no</button></div></div>`;
+}
+// Dinero y costes: archive last year, or bring an archived one back
+function yearArcCardHtml(){
+  const arcs=arcYears(),ay=arcYearToDo(),n=ay?(()=>{const r=arcItemsOf(ay);return r.bets.length+r.normals.length;})():0;
+  if(!arcs.length&&!n)return '';
+  return `<div class="br-card yc-card" style="margin-bottom:14px"><div class="br-head"><b>Años cerrados</b><span>Un año archivado sale de la app (sus apuestas quedan en su archivo bankroll_cierre). Los saldos no cambian.</span></div>
+    ${arcs.map(a=>`<div class="br-row"><span>${a.year} archivado <small>${(a.nb||0)+(a.nn||0)} apuestas · ${fmtDate(String(a.at||'').slice(0,10))}${a.net!=null?` · resultado ${dSign(a.net)}`:''}</small></span><button type="button" class="btn-s" data-yc-back="${a.year}">Volver a meter ${a.year}</button></div>`).join('')}
+    ${n?`<div class="br-row"><span>${ay} <small>${n} apuestas liquidadas en la app</small></span><button type="button" class="btn-reg" style="width:auto;padding:8px 14px" data-yc-arc="${ay}">Archivar ${ay}</button></div>`:''}</div>`;
 }
 document.addEventListener('click',e=>{
   const d=e.target.closest('[data-yc-dl]');if(d){downloadYearClose(+d.dataset.ycDl);return;}
-  if(e.target.closest('[data-yc-year]')){dashF.per='year';try{localStorage.setItem('sb_dash',JSON.stringify(dashF));}catch(err){}statsPer='year';try{localStorage.setItem('sb_stats_per','year');}catch(err){}renderDash();return;}
+  const ar=e.target.closest('[data-yc-arc]');if(ar){openArchiveSheet(+ar.dataset.ycArc);return;}
+  if(e.target.closest('[data-yc-back]')){arcPickFile();return;}
+  const ah=e.target.closest('[data-yc-archide]');if(ah){try{localStorage.setItem('sb_yarc_hide_'+ah.dataset.ycArchide,'1');}catch(err){}renderDash();return;}
   const h=e.target.closest('[data-yc-hide]');if(h){try{localStorage.setItem('sb_yclose_hide_'+h.dataset.ycHide,'1');}catch(err){}renderDash();return;}
   if(e.target.closest('#brYearClose')){downloadYearClose();return;}
 });
@@ -16884,6 +16992,7 @@ function gsActions(){
     {l:'Ver el bankroll por casa',s:'Cuánto hay en cada bookmaker',run:()=>openBrModal()},
     {l:'Descargar copia de seguridad',s:'Archivo con todos tus datos',run:()=>{const blob=new Blob([JSON.stringify(D,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`surebets_backup_${todayLocalISO()}.json`;document.body.appendChild(a);a.click();a.remove();}},
     {l:'Descargar el archivo de cierre del año',s:'Todo + resumen del año',run:()=>downloadYearClose()},
+    {l:'Archivar el año pasado',s:'Lo guarda en un archivo y lo quita de la app',run:()=>{const y=arcYearToDo();if(y)openArchiveSheet(y);else toast('El año pasado ya está archivado');}},
     {l:'Cambiar entre tema claro y oscuro',s:'Solo en este dispositivo',run:()=>{const d=document.documentElement.dataset.theme==='dark';themePick=d?'light':'dark';try{localStorage.setItem('sb_theme',themePick);}catch(e){}applyTheme();}},
     {l:'Plantillas de apuesta',s:'Las apuestas que repites',run:()=>{navTo('calc');openTpl();}},
     {l:'Importar apuestas de un CSV o Excel',s:'Con vista previa y detección de duplicadas',run:()=>{navTo('bets');openImport();}},
