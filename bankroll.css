@@ -580,3 +580,11 @@ body #authScreen .auth-box{width:420px;max-width:94vw;background:none!important;
  #appRoot #pgBody .book-tools .tb input{flex-basis:100%!important}
  #appRoot #pgBody .book-tools .book-filter{margin-left:auto}
 }
+
+/* Phones: the account menu (profit switch, theme, language, background) opened upwards past the top of the
+   screen, so its first rows could not be reached. In the drawer it now opens in place, under your name, and the drawer scrolls to it. */
+@media (max-width:600px){
+ #appRoot #acctMenu{position:static!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;width:auto!important;margin-top:8px}
+ /* solid bottom bar: text scrolling underneath was showing through the labels */
+ #appRoot #tabbar.tabbar{background:var(--surface)!important}
+}
