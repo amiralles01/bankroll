@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Middles → Telegram (los mismos canales que las surebets)
 // @namespace    adrian.middles.telegram
-// @version      1.0.7
+// @version      1.0.8
 // @description  Lee los middles de BetHero Sports (página «Middles») y los reparte en los mismos canales de Telegram que el script de surebets, con las mismas reglas. Salen desde −1 % de Arb (roiMin en CONFIG). Script aparte: no toca el de surebets.
 // @author       Adrian
 // @match        https://betherosports.com/es/middles*
@@ -28,7 +28,7 @@
      y recarga la pestaña (cuando la cola está vacía): al arrancar se ejecuta la versión descargada en vez de esta.
      Además Tampermonkey instala la nueva versión por su cuenta (@updateURL) en su próxima comprobación.
      Los tokens de los bots NO están en este código: se guardan en Tampermonkey (ver SECRETOS_SEMILLA). */
-  const AUTO = { url: 'https://raw.githubusercontent.com/amiralles01/bankroll/main/userscripts/middles-telegram.user.js', version: '1.0.7', clave: 'auto_codigo_v1', fallo: 'auto_fallo_v1', vista: 'auto_version_vista_v1', cadaMin: 2, global: '__sbtgAuto_middles-telegram' };
+  const AUTO = { url: 'https://raw.githubusercontent.com/amiralles01/bankroll/main/userscripts/middles-telegram.user.js', version: '1.0.8', clave: 'auto_codigo_v1', fallo: 'auto_fallo_v1', vista: 'auto_version_vista_v1', cadaMin: 2, global: '__sbtgAuto_middles-telegram' };
   const autoVersionDe = (txt) => { const m = /\/\/ @version\s+([\d.]+)/.exec(String(txt || '').slice(0, 4000)); return m ? m[1] : ''; };
   const autoMasNueva = (a, b) => {
     const x = String(a || '').split('.').map(Number), y = String(b || '').split('.').map(Number);
@@ -606,7 +606,7 @@
 
   /* ═══════════════════ A partir de aquí no hace falta tocar nada ═══════════════════ */
 
-  const VERSION = '1.0.7';
+  const VERSION = '1.0.8';
   const MODO_CODIGO = CONFIG.MODO;
   const ZONAS = {
     segura: { num: '1', emoji: '🟢', nombre: 'NIVEL 1' },
@@ -1698,7 +1698,13 @@
 
   // "41m" → 41 · "1h 5m" → 65 · "1d 18h" → 2520 · "Tomorrow at 11:30" / vacío / en vivo → null
   function minutosParaEmpezar(txt) {
-    const t = String(txt || '').toLowerCase();
+    // v3.24.0 · BetHero ahora escribe «1 h 48 min» / «45 min»: las palabras se pasan a d / h / m antes de leer
+    const t = String(txt || '').toLowerCase()
+      .replace(/(\d)\s*(minutos?|minutes?|mins?)\b/g, '$1m')
+      .replace(/(\d)\s*(horas?|hours?|hrs?)\b/g, '$1h')
+      .replace(/(\d)\s*(d[i\u00ed]as?|days?)\b/g, '$1d')
+      .replace(/(\d)\s*(segundos?|seconds?|secs?|s)\b/g, '$1s')
+      .replace(/(\d[dhms])(?=\d)/g, '$1 ');
     if (!/\d\s*(d|h|m)\b/.test(t) || /[a-z]{3,}/.test(t.replace(/\b(min|mins|hrs?)\b/g, ''))) return null;
     let total = 0;
     const d = t.match(/(\d+)\s*d\b/), h = t.match(/(\d+)\s*h/), m = t.match(/(\d+)\s*m/);
